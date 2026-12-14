@@ -2,6 +2,8 @@
 
   python -m autopilot.run produce --channel weird_facts [--dry-run] [--force]
   python -m autopilot.run produce --plan-file queue/x.json   # plan written by the scheduled Claude task
+  python -m autopilot.run produce --plan-file queue/x.json --review   # render only (owner watches first)
+  python -m autopilot.run upload-rendered out/<channel>/<run>        # upload a reviewed render
   python -m autopilot.run check-plan queue/x.json
   python -m autopilot.run approve --issue 12
   python -m autopilot.run reject --issue 12 --reason "too slow"
@@ -12,6 +14,7 @@ import json
 import os
 import re
 import subprocess
+from pathlib import Path
 from datetime import datetime, timezone
 
 from .config import ASSETS_DIR, OUT_DIR, all_channels, append_record, history, load_channel
@@ -207,7 +210,8 @@ def _share_thumbnails(video_id: str, files: list) -> list[str]:
     return []
 
 
-def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str | None = None) -> None:
+def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str | None = None,
+            review: bool = False) -> None:
     from .render import render
     from .voice import narrate_cached as narrate
 
@@ -253,35 +257,53 @@ def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str |
         plan.description += "\n\nPhotos (Wikimedia Commons):\n" + "\n".join(lines)
     plan.description = _real_chapter_times(plan.description, plan.segments, durations)
     print(f"Rendered {video} ({sum(durations):.0f}s)")
-    if dry_run:
+    # Everything the upload step needs, so a reviewed render can be uploaded later without re-rendering.
+    (work / "upload.json").write_text(json.dumps({
+        "channel": channel.id, "video": video.name, "thumb": thumb.name if thumb else None,
+        "thumb_b": thumb_b.name if thumb_b else None, "title": plan.title, "description": plan.description,
+        "tags": plan.tags, "synthetic": plan.uses_realistic_ai_media, "seconds": round(sum(durations)),
+        "music": music, "voice": f"{channel.tts}:{channel.voice}", "alt_titles": plan.alt_titles,
+        "originality_note": plan.originality_note, "sources": plan.sources,
+    }, indent=1))
+    if dry_run or review:
         return
+    publish(work)
 
+
+def publish(work: Path) -> None:
+    """Upload a rendered video (out/<channel>/<run>/ with upload.json) privately and open its approval issue."""
+    work = Path(work)
+    m = json.loads((work / "upload.json").read_text())
+    channel = load_channel(m["channel"])
+    video = work / m["video"]
+    thumb = work / m["thumb"] if m.get("thumb") else None
+    thumb_b = work / m["thumb_b"] if m.get("thumb_b") else None
     from .youtube import upload_private
-    video_id, thumb_set = upload_private(channel, video, thumb, plan.title, plan.description, plan.tags,
-                              plan.uses_realistic_ai_media)
+    video_id, thumb_set = upload_private(channel, video, thumb, m["title"], m["description"], m["tags"],
+                                         m["synthetic"])
     append_record("history", channel.id, {
-        "video_id": video_id, "title": plan.title, "status": "awaiting_approval",
-        "synthetic": plan.uses_realistic_ai_media, "seconds": round(sum(durations)), "music": music,
-        "voice": f"{channel.tts}:{channel.voice}",
+        "video_id": video_id, "title": m["title"], "status": "awaiting_approval",
+        "synthetic": m["synthetic"], "seconds": m["seconds"], "music": m["music"], "voice": m["voice"],
     })
-    meta = {"channel": channel.id, "video_id": video_id, "synthetic": plan.uses_realistic_ai_media}
-    sources = "\n".join(f"- {u}" for u in plan.sources)
+    meta = {"channel": channel.id, "video_id": video_id, "synthetic": m["synthetic"]}
+    sources = "\n".join(f"- {u}" for u in m["sources"])
     thumbs = ""
     if thumb_b:
         urls = _share_thumbnails(video_id, [thumb, thumb_b])
         pics = " ".join(f"![{k}]({u})" for k, u in zip("AB", urls)) if urls else "(thumbnail.jpg and thumbnail-b.jpg in the run)"
         thumbs = (f"\n**Thumbnails** A (set) and B: {pics}\nRun both in Studio > Test & Compare: "
                   f"https://studio.youtube.com/video/{video_id}/edit\n")
-    body = f"""**{channel.name}** · {"Short" if channel.is_short else "Long video"} · {sum(durations) / 60:.1f} min
+    alt = m.get("alt_titles") or []
+    body = f"""**{channel.name}** · {"Short" if channel.is_short else "Long video"} · {m["seconds"] / 60:.1f} min
 
 ▶️ Watch (private): https://youtu.be/{video_id}
 ✏️ Edit in Studio: https://studio.youtube.com/video/{video_id}/edit
 {"" if thumb_set or channel.is_short else "⚠️ Custom thumbnail not set: verify the channel at https://www.youtube.com/verify, then upload thumbnail.jpg in Studio."}
 
-**Why it's original:** {plan.originality_note}
-{thumbs}{"" if not plan.alt_titles else chr(10) + "**Other titles** (swap in Studio, or run them as a title test): " + " · ".join(plan.alt_titles) + chr(10)}
+**Why it's original:** {m["originality_note"]}
+{thumbs}{"" if not alt else chr(10) + "**Other titles** (swap in Studio, or run them as a title test): " + " · ".join(alt) + chr(10)}
 **Description**
-{plan.description}
+{m["description"]}
 
 **Fact sources**
 {sources}
@@ -290,7 +312,7 @@ def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str |
 Reply **/approve** to schedule it, or **/reject your reason** to drop it (the reason trains the next videos).
 
 <!-- autopilot {json.dumps(meta)} -->"""
-    _gh("issue", "create", "--title", f"[{channel.name}] {plan.title}", "--body", body,
+    _gh("issue", "create", "--title", f"[{channel.name}] {m['title']}", "--body", body,
         "--label", "approval")
 
 
@@ -352,6 +374,9 @@ def main() -> None:
     pr.add_argument("--plan-file")
     pr.add_argument("--dry-run", action="store_true")
     pr.add_argument("--force", action="store_true")
+    pr.add_argument("--review", action="store_true", help="render only; upload later with upload-rendered")
+    ur = sub.add_parser("upload-rendered")
+    ur.add_argument("workdir")
     ap = sub.add_parser("approve")
     ap.add_argument("--issue", type=int, required=True)
     rj = sub.add_parser("reject")
@@ -366,7 +391,9 @@ def main() -> None:
     if a.cmd == "produce":
         if not (a.channel or a.plan_file):
             p.error("produce needs --channel or --plan-file")
-        produce(a.channel, a.dry_run, a.force, a.plan_file)
+        produce(a.channel, a.dry_run, a.force, a.plan_file, a.review)
+    elif a.cmd == "upload-rendered":
+        publish(Path(a.workdir))
     elif a.cmd == "narrate":
         from .render import leads_for
         from .voice import narrate_cached
