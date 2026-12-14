@@ -77,7 +77,7 @@ def report(channel) -> dict:
             return {"error": "refresh token lacks the yt-analytics.readonly scope or the YouTube "
                              "Analytics API is not enabled; see SETUP.md step 4"}
         raise
-    titles = {h["video_id"]: h["title"] for h in history(channel.id) if h.get("video_id")}
+    titles = {h["video_id"]: h.get("title", "") for h in history(channel.id) if h.get("video_id")}
     for v in videos:
         v["title"] = titles.get(v["video"], "")
     return {"window": f"{start}..{end}", "videos": videos, "traffic_sources": sources}
