@@ -1,0 +1,1485 @@
+{
+ "channel": "biz_explainers",
+ "research_notes": "Live Nation FY2025 results (Feb 19 2026): revenue $25.2B; Concerts rev $20.9B AOI $687M margin 3.3%; Ticketing rev $3.1B AOI $1.1B ($1,134.4M); Sponsorship rev $1.3B AOI $845M; 346M fee-bearing tickets; 159M fans. NY AG Apr 15 2026: jury found TM unlawfully maintains monopoly at major concert venues, LN monopoly in large amphitheaters, tied promotion; NYers overcharged $1.72/ticket; five-week trial; DOJ settled during trial, states rejected. Wikipedia US v Live Nation: filed May 23 2024; Judge Arun Subramanian; MTD denied Mar 14 2025; trial began Mar 2 2026; DOJ settlement Mar 5. liveindex: May 21 2026 34 AGs seek divestiture of TM and amphitheaters plus damages; no breakup ordered. Courthouse News headline: penalties phase into 2027. FTC Sep 18 2025 suit (C.D. Cal.): hidden prices, false ticket limits, brokers w/ fake accounts, double fees; $82.6B spent 2019-2024; 80%+ of major venues. TM Nov 19 2022: 3.5M preregistered, 3.5B system requests (4x peak), 2M+ tickets Nov 15, 900+ stadium shows. MBW: resale $20,000+. Wikipedia Ticketmaster: founded Oct 2 1976 Phoenix by Gadwa, Leffler, Gunn III, Nelson; Pearl Jam May 1994 complaint, DOJ closed 1995; merger announced Feb 2009, cleared Jan 2010 w/ Paciolan sale, AEG license, 10-yr anti-retaliation, extended 2020 to 2025; Tennessee AG probe Nov 16 2022.",
+ "plan": {
+  "title": "Ticketmaster Is a Monopoly. A Jury Just Agreed.",
+  "alt_titles": [
+   "How Ticketmaster Really Makes Money (It's Not the Shows)",
+   "Why Concert Ticket Fees Are So High (Follow the Profit)"
+  ],
+  "description": "A federal jury found in April 2026 that Ticketmaster unlawfully keeps a monopoly over ticketing at major US concert venues. This is how Ticketmaster and Live Nation really make money: concerts run at a 3.3% margin while ticketing earns about 36 cents on the dollar.\n\nHow Ticketmaster makes money, from a 1976 startup in Phoenix to the 2010 Live Nation merger, the Eras Tour crash, the FTC lawsuit and the verdict. Allegations in the FTC case are allegations, not findings. Margin and per-ticket figures marked 'my math' are my own calculations from Live Nation's 2025 results.\n\nChapters:\n0:00 Intro\n0:45 A ticket machine in Phoenix\n2:15 The merger\n3:30 The money machine\n5:30 The day it broke\n6:45 The government strikes back\n7:45 The verdict\n9:00 What happens now\n9:40 My verdict\n\nSources:\nhttps://www.sec.gov/Archives/edgar/data/1335258/000133525826000009/lyv-20251231.htm\nhttps://news.livenationentertainment.com/news/live-nation-entertainment-full-year-and-fourth-quarter-2025-results\nhttps://ag.ny.gov/press-release/2026/attorney-general-james-and-coalition-states-win-trial-against-live-nation-and\nhttps://en.wikipedia.org/wiki/United_States_v._Live_Nation_Entertainment\nhttps://liveindex.io/live-nation-ticketmaster-antitrust\nhttps://www.pbs.org/newshour/nation/ftc-sues-ticketmaster-saying-it-uses-illegal-tactics-to-make-fans-pay-more-for-live-events\nhttps://business.ticketmaster.com/press-release/taylor-swift-the-eras-tour-onsale-explained/\nhttps://www.musicbusinessworldwide.com/taylor-swift-crashed-ticketmasters-site-and-sold-2-million-tickets-to-meet-demand-she-would-have-had-to-play-900-stadium-shows/\nhttps://en.wikipedia.org/wiki/Ticketmaster\nhttps://www.yahoo.com/entertainment/ticketmaster-apologizes-taylor-swift-fans-213438790.html\nhttps://www.goodmorningamerica.com/culture/story/ticketmaster-cancels-general-ticket-sales-for-taylor-swifts-eras-tour-due-to-insufficient-remaining-ticket-inventory-93497475\n\nNarration is AI-generated. Visuals: stock footage and Wikimedia Commons images (credited below where used).",
+  "tags": [
+   "how ticketmaster makes money",
+   "ticketmaster monopoly",
+   "live nation",
+   "ticketmaster lawsuit",
+   "ticketmaster verdict",
+   "concert ticket fees",
+   "eras tour tickets",
+   "antitrust",
+   "business explained",
+   "how it makes money"
+  ],
+  "thumbnail_text": "*80%* OF VENUES",
+  "thumbnail_segment": 14,
+  "alt_thumbnail_text": "JURY SAYS *MONOPOLY*",
+  "alt_thumbnail_segment": 2,
+  "segments": [
+   {
+    "narration": "You've probably paid it. You find two tickets, you click buy, and the price jumps at checkout.",
+    "broll_query": "concert crowd",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "concert crowd phone lights",
+     "tag": "The checkout"
+    }
+   },
+   {
+    "narration": "So why does buying a concert ticket feel like getting robbed?",
+    "broll_query": "phone payment",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "Why does it feel"
+      },
+      {
+       "text": "like a *robbery*?"
+      }
+     ],
+     "bgBroll": "smartphone checkout screen"
+    }
+   },
+   {
+    "narration": "In April, a federal jury in New York gave its answer.",
+    "broll_query": "courthouse",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "Daniel Patrick Moynihan United States Courthouse",
+     "tag": "Manhattan, April 2026",
+     "move": "in"
+    }
+   },
+   {
+    "narration": "It found that Ticketmaster unlawfully keeps a monopoly over ticketing at major concert venues in America.",
+    "broll_query": "courtroom",
+    "on_screen": "MONOPOLY",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "Ticketmaster *unlawfully maintains a monopoly*",
+     "who": "Jury verdict, as described by the New York Attorney General",
+     "kicker": "April 15, 2026"
+    }
+   },
+   {
+    "narration": "According to the Federal Trade Commission, Ticketmaster handles primary ticketing for eighty percent or more of the big concert venues in the US.",
+    "broll_query": "stadium concert",
+    "on_screen": "80%+",
+    "chapter": "",
+    "visual": {
+     "type": "waffle",
+     "from": 0,
+     "to": 80,
+     "label": "Major US concert venues using Ticketmaster (FTC)",
+     "toLabel": "80%+"
+    }
+   },
+   {
+    "narration": "And from 2019 to 2024, fans spent more than eighty-two point six billion dollars on its tickets.",
+    "broll_query": "money counting",
+    "on_screen": "$82.6B",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$82.6 BILLION",
+     "label": "Spent on Ticketmaster tickets, 2019 to 2024",
+     "sub": "per the FTC's 2025 lawsuit",
+     "bgBroll": "money counting machine"
+    }
+   },
+   {
+    "narration": "But here's the strange part. The concerts themselves barely make money.",
+    "broll_query": "concert stage",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "empty concert stage lights",
+     "tag": "The strange part"
+    }
+   },
+   {
+    "narration": "The profit is hiding somewhere else. And once you see where, the high fees start to make a lot of sense.",
+    "broll_query": "ticket booth",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "The profit is"
+      },
+      {
+       "text": "*somewhere else*"
+      }
+     ],
+     "bgBroll": "ticket booth"
+    }
+   },
+   {
+    "narration": "To understand how we got here, we have to go back to a college campus in Arizona, in 1976.",
+    "broll_query": "old campus",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "timeline",
+     "from": 2026,
+     "to": 1976,
+     "label": "Back to the start"
+    }
+   },
+   {
+    "narration": "On October second, 1976, a small company called Ticketmaster was founded in Phoenix.",
+    "broll_query": "phoenix arizona",
+    "on_screen": "",
+    "chapter": "A ticket machine in Phoenix",
+    "visual": {
+     "type": "photo",
+     "image": "Phoenix Arizona skyline",
+     "tag": "Phoenix, 1976",
+     "move": "right"
+    }
+   },
+   {
+    "narration": "The founders were two college staffers, Peter Gadwa and Albert Leffler, along with Gordon Gunn the third and businessman Jerry Nelson.",
+    "broll_query": "old computer office",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "brands",
+     "items": [
+      "Peter Gadwa",
+      "Albert Leffler",
+      "Gordon Gunn III",
+      "Jerry Nelson"
+     ],
+     "cols": 2,
+     "tag": "The founders"
+    }
+   },
+   {
+    "narration": "Their idea was simple. Put tickets on a computer, so people could buy seats without lining up at one box office.",
+    "broll_query": "vintage computer",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "vintage computer terminal",
+     "tag": "Tickets on a computer"
+    }
+   },
+   {
+    "narration": "For venues, the pitch was hard to refuse. Ticketmaster brought the computers, the phone lines and the outlets. The venue just had to sign.",
+    "broll_query": "telephone office",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "old telephone office workers",
+     "tag": "Hard to refuse"
+    }
+   },
+   {
+    "narration": "And here is the part fans never saw. The fee on top of your ticket wasn't only Ticketmaster's money. Part of it could be shared with the venue.",
+    "broll_query": "box office",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "The fee isn't only"
+      },
+      {
+       "text": "*Ticketmaster's*"
+      }
+     ],
+     "bgBroll": "arena box office"
+    }
+   },
+   {
+    "narration": "It sounds boring. It turned into one of the most powerful businesses in entertainment.",
+    "broll_query": "city night",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "1976",
+     "label": "Ticketmaster founded",
+     "sub": "Phoenix, Arizona",
+     "bgBroll": "city traffic night"
+    }
+   },
+   {
+    "narration": "The trick was exclusive deals. A venue signs up, and for years, every ticket to that building goes through one company.",
+    "broll_query": "arena exterior",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "chain",
+     "steps": [
+      {
+       "label": "Venue signs deal"
+      },
+      {
+       "label": "Years of exclusivity",
+       "owned": true
+      },
+      {
+       "label": "Every ticket sold",
+       "owned": true
+      }
+     ],
+     "ownedText": "Ticketmaster",
+     "tag": "The exclusive deal"
+    }
+   },
+   {
+    "narration": "If you want to see a show in that arena, you buy from Ticketmaster. There is no second store.",
+    "broll_query": "arena entrance",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "Madison Square Garden exterior",
+     "tag": "One building. One seller.",
+     "move": "left"
+    }
+   },
+   {
+    "narration": "Not everyone liked that.",
+    "broll_query": "rock concert",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "rock concert crowd",
+     "tag": "Not everyone liked it"
+    }
+   },
+   {
+    "narration": "In May 1994, the band Pearl Jam complained to the Justice Department. The band said Ticketmaster had cut it out of venues during a fight over fees.",
+    "broll_query": "rock band stage",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "timeline",
+     "from": 1976,
+     "to": 1994,
+     "label": "Pearl Jam complains to the DOJ"
+    }
+   },
+   {
+    "narration": "Two band members even testified in front of Congress.",
+    "broll_query": "us capitol",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "United States Capitol",
+     "tag": "Testimony in the House",
+     "move": "up"
+    }
+   },
+   {
+    "narration": "Remember, this was a band at the top of the charts, picking a fight with the company that controlled the box office. And the band lost.",
+    "broll_query": "band silhouette",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "concert stage silhouette band",
+     "tag": "The band lost"
+    }
+   },
+   {
+    "narration": "The government looked into it. Then, in 1995, it closed the investigation without taking action.",
+    "broll_query": "government building",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "1995",
+     "label": "DOJ closes the case",
+     "sub": "no action taken",
+     "bgBroll": "government building",
+     "color": "red"
+    }
+   },
+   {
+    "narration": "So Ticketmaster kept growing. And fifteen years later, it made the move that people are still fighting about today.",
+    "broll_query": "concert entrance",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "busy concert entrance",
+     "tag": "Fifteen years later"
+    }
+   },
+   {
+    "narration": "In February 2009, Ticketmaster announced it would merge with Live Nation, the biggest concert promoter in the world.",
+    "broll_query": "concert stage",
+    "on_screen": "",
+    "chapter": "The merger",
+    "visual": {
+     "type": "versus",
+     "left": {
+      "name": "Ticketmaster",
+      "sub": "sells the tickets"
+     },
+     "right": {
+      "name": "Live Nation",
+      "sub": "puts on the shows"
+     },
+     "vs": "+"
+    }
+   },
+   {
+    "narration": "Think about what that means. The company that books the artist, and the company that sells you the ticket, become one company.",
+    "broll_query": "music festival",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "empire",
+     "center": "Live Nation Entertainment",
+     "nodes": [
+      {
+       "label": "Promotion",
+       "sub": "books the tours"
+      },
+      {
+       "label": "Venues",
+       "sub": "owns and runs buildings"
+      },
+      {
+       "label": "Ticketing",
+       "sub": "Ticketmaster"
+      },
+      {
+       "label": "Sponsorship",
+       "sub": "brands at shows"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "That's four businesses in one. Live Nation books the tour, can own or run the building, sells the ticket, and sells the brand deals around the show.",
+    "broll_query": "festival aerial",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "music festival aerial crowd",
+     "tag": "Four businesses, one owner"
+    }
+   },
+   {
+    "narration": "Two giants, one owner. The Justice Department approved it in January 2010.",
+    "broll_query": "office documents",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "timeline",
+     "from": 2009,
+     "to": 2010,
+     "label": "DOJ approves the merger"
+    }
+   },
+   {
+    "narration": "But it came with conditions. Ticketmaster had to sell off a ticketing business called Paciolan and license its software to a rival, AEG.",
+    "broll_query": "contract signing",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "ledger",
+     "title": "Conditions of the 2010 deal",
+     "rows": [
+      {
+       "year": "1",
+       "name": "Sell Paciolan"
+      },
+      {
+       "year": "2",
+       "name": "License software to AEG"
+      },
+      {
+       "year": "3",
+       "name": "No punishing venues for 10 years"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "And for ten years, it was not allowed to punish venues that chose a different ticket seller.",
+    "broll_query": "empty arena",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "10 YEARS",
+     "label": "Ban on retaliating against venues",
+     "sub": "extended in 2020 to 2025",
+     "bgBroll": "arena seats empty"
+    }
+   },
+   {
+    "narration": "In 2020, a new settlement stretched those rules by five more years, all the way to 2025.",
+    "broll_query": "gavel",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "gavel courtroom",
+     "tag": "Rules extended to 2025"
+    }
+   },
+   {
+    "narration": "Hold on to that idea. A venue that walks away from Ticketmaster might lose the shows. It's the heart of everything that comes next.",
+    "broll_query": "stadium night",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "Leave Ticketmaster?"
+      },
+      {
+       "text": "Maybe *lose the shows*"
+      }
+     ],
+     "bgBroll": "stadium night lights"
+    }
+   },
+   {
+    "narration": "So how does this company actually make money? Last year, Live Nation brought in twenty-five point two billion dollars in revenue.",
+    "broll_query": "concert crowd hands",
+    "on_screen": "$25.2B",
+    "chapter": "The money machine",
+    "visual": {
+     "type": "stat",
+     "value": "$25.2 BILLION",
+     "label": "Live Nation revenue, 2025",
+     "sub": "company results, Feb 2026",
+     "bgBroll": "concert crowd hands"
+    }
+   },
+   {
+    "narration": "A quick note on the numbers. Live Nation reports something called adjusted operating income. Think of it as profit from running the business, before some accounting items.",
+    "broll_query": "spreadsheet",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "Adjusted operating income"
+      },
+      {
+       "text": "= *profit* from running it"
+      }
+     ],
+     "bgBroll": "office spreadsheet"
+    }
+   },
+   {
+    "narration": "Almost all of it came from concerts. Twenty point nine billion dollars.",
+    "broll_query": "concert",
+    "on_screen": "$20.9B",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Live Nation revenue, 2025",
+     "unit": "$B",
+     "items": [
+      {
+       "label": "Concerts",
+       "value": 20.9,
+       "prefix": "$",
+       "at": "Twenty"
+      },
+      {
+       "label": "Ticketing",
+       "value": 3.1,
+       "prefix": "$"
+      },
+      {
+       "label": "Sponsorship",
+       "value": 1.3,
+       "prefix": "$"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "But concerts are an expensive business. You pay the artist, the crew, the trucks, the security, the lights.",
+    "broll_query": "stage crew",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "concert stage crew setup",
+     "tag": "Expensive business"
+    }
+   },
+   {
+    "narration": "After all that, concerts made six hundred eighty-seven million dollars in adjusted operating income. A margin of three point three percent.",
+    "broll_query": "stage lights",
+    "on_screen": "3.3%",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "3.3%",
+     "label": "Concerts margin, 2025",
+     "sub": "$687M on $20.9B of revenue",
+     "bgBroll": "stage lights",
+     "color": "red"
+    }
+   },
+   {
+    "narration": "Three cents of profit on every dollar. That's a grocery store margin.",
+    "broll_query": "grocery store",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "grocery store aisle",
+     "tag": "A grocery store margin"
+    }
+   },
+   {
+    "narration": "Now look at ticketing. Three point one billion dollars of revenue.",
+    "broll_query": "phone ticket",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$3.1 BILLION",
+     "label": "Ticketing revenue, 2025",
+     "bgBroll": "smartphone tickets"
+    }
+   },
+   {
+    "narration": "And one point one billion dollars of operating income from it.",
+    "broll_query": "money counting",
+    "on_screen": "$1.1B",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$1.1 BILLION",
+     "label": "Ticketing adjusted operating income, 2025",
+     "bgBroll": "money counting machine"
+    }
+   },
+   {
+    "narration": "By my math, that's about thirty-six cents of profit on every dollar. More than ten times the margin of the concerts.",
+    "broll_query": "concert crowd lights",
+    "on_screen": "~36% VS 3.3%",
+    "chapter": "",
+    "visual": {
+     "type": "versus",
+     "left": {
+      "name": "3.3%",
+      "sub": "Concerts margin"
+     },
+     "right": {
+      "name": "~36%",
+      "sub": "Ticketing margin",
+      "color": "red"
+     },
+     "vs": "VS"
+    }
+   },
+   {
+    "narration": "Then there's sponsorship. The brand names on the stage, the drinks deals, the bank logos. That made eight hundred forty-five million in operating income on one point three billion of revenue.",
+    "broll_query": "festival banners",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$845 MILLION",
+     "label": "Sponsorship operating income, 2025",
+     "sub": "on $1.3B revenue",
+     "bgBroll": "festival sponsor banners"
+    }
+   },
+   {
+    "narration": "Sponsorship grew eleven percent last year. Ticketing grew just three percent. But both stayed far more profitable than the concerts.",
+    "broll_query": "festival sponsor",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Revenue growth in 2025",
+     "unit": "%",
+     "items": [
+      {
+       "label": "Sponsorship",
+       "value": 11,
+       "prefix": "+"
+      },
+      {
+       "label": "Ticketing",
+       "value": 3,
+       "prefix": "+"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "And the whole company is getting bigger. A hundred fifty-nine million fans went to its shows in 2025. Its operating income jumped fifty-two percent, to one point three billion dollars.",
+    "broll_query": "stadium crowd",
+    "on_screen": "159M FANS",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "159 MILLION",
+     "label": "Fans at Live Nation shows, 2025",
+     "sub": "operating income up 52% to $1.3B",
+     "bgBroll": "stadium crowd night"
+    }
+   },
+   {
+    "narration": "Put it together. Concerts bring in more than eighty percent of the revenue. But ticketing and sponsorship bring in most of the profit.",
+    "broll_query": "festival crowd",
+    "on_screen": "~74%",
+    "chapter": "",
+    "visual": {
+     "type": "donut",
+     "value": 74,
+     "approx": true,
+     "title": "Share of segment operating income",
+     "sub": "ticketing + sponsorship, 2025 (my math)"
+    }
+   },
+   {
+    "narration": "So the shows are the bait. The fees and the brands are where the money is.",
+    "broll_query": "concert crowd",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "The show is the *bait*"
+      }
+     ],
+     "bgBroll": "concert crowd lights"
+    }
+   },
+   {
+    "narration": "Last year, Ticketmaster sold three hundred forty-six million fee-bearing tickets.",
+    "broll_query": "stadium crowd",
+    "on_screen": "346M",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "346 MILLION",
+     "label": "Fee-bearing tickets sold, 2025",
+     "bgBroll": "stadium crowd"
+    }
+   },
+   {
+    "narration": "Divide ticketing profit by that, and it's roughly three dollars of profit on every one of those tickets.",
+    "broll_query": "ticket scanning",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "~$3",
+     "label": "Ticketing profit per fee-bearing ticket",
+     "sub": "my math: $1.13B / 346M",
+     "bgBroll": "ticket scanning entrance"
+    }
+   },
+   {
+    "narration": "Three dollars doesn't sound like much. But it adds up fast when you control the front door to almost every big venue.",
+    "broll_query": "arena entrance",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "arena entrance crowd",
+     "tag": "The front door"
+    }
+   },
+   {
+    "narration": "Because every artist who wants to play a big arena in America has to deal with whoever controls those doors. And every fan who wants in has to pay the toll.",
+    "broll_query": "stadium gates",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "crowd entering stadium gates",
+     "tag": "The toll"
+    }
+   },
+   {
+    "narration": "And that front door got tested like never before, by one singer, in one morning.",
+    "broll_query": "phone loading",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "smartphone loading screen",
+     "tag": "One morning"
+    }
+   },
+   {
+    "narration": "November fifteenth, 2022. The presale for Taylor Swift's Eras Tour.",
+    "broll_query": "stadium night",
+    "on_screen": "",
+    "chapter": "The day it broke",
+    "visual": {
+     "type": "timeline",
+     "from": 2010,
+     "to": 2022,
+     "label": "The Eras Tour presale"
+    }
+   },
+   {
+    "narration": "Three and a half million people had pre-registered as verified fans.",
+    "broll_query": "crowd waiting",
+    "on_screen": "3.5M",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "3.5 MILLION",
+     "label": "Fans pre-registered",
+     "sub": "per Ticketmaster",
+     "bgBroll": "crowd waiting line"
+    }
+   },
+   {
+    "narration": "Only about one and a half million of them got invited to buy. Another two million were put on a waiting list.",
+    "broll_query": "crowd waiting",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Eras Tour verified fans",
+     "unit": "M",
+     "items": [
+      {
+       "label": "Pre-registered",
+       "value": 3.5
+      },
+      {
+       "label": "Invited",
+       "value": 1.5,
+       "color": "red"
+      },
+      {
+       "label": "Waitlisted",
+       "value": 2
+      }
+     ]
+    }
+   },
+   {
+    "narration": "Ticketmaster said its system got three and a half billion requests that day. Four times its previous record.",
+    "broll_query": "data center",
+    "on_screen": "3.5B",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "3.5 BILLION",
+     "label": "System requests in one day",
+     "sub": "4x the previous peak",
+     "bgBroll": "data center servers",
+     "color": "red"
+    }
+   },
+   {
+    "narration": "The site buckled. Fans sat in frozen queues for hours.",
+    "broll_query": "frustrated laptop",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "frustrated person laptop",
+     "tag": "Frozen queues"
+    }
+   },
+   {
+    "narration": "Greg Maffei, then chief executive of Liberty Media, Live Nation's biggest shareholder, put it bluntly. Fourteen million people hit the site, including bots.",
+    "broll_query": "servers",
+    "on_screen": "14M",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "14 MILLION",
+     "label": "People who hit the site, including bots",
+     "sub": "per Greg Maffei, Liberty Media",
+     "bgBroll": "data center servers"
+    }
+   },
+   {
+    "narration": "Ticketmaster still sold more than two million tickets that day. And it said that to meet demand, she would have had to play more than nine hundred stadium shows.",
+    "broll_query": "stadium aerial",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "900+",
+     "label": "Stadium shows needed to meet demand",
+     "sub": "per Ticketmaster",
+     "bgBroll": "stadium aerial"
+    }
+   },
+   {
+    "narration": "Then it canceled the general public sale, saying there weren't enough tickets left.",
+    "broll_query": "empty seats",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "Public sale:"
+      },
+      {
+       "text": "*CANCELED*"
+      }
+     ],
+     "bgBroll": "empty stadium seats"
+    }
+   },
+   {
+    "narration": "Meanwhile, resale listings reportedly reached more than twenty thousand dollars.",
+    "broll_query": "money",
+    "on_screen": "$20,000+",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$20,000+",
+     "label": "Reported resale listings",
+     "sub": "Music Business Worldwide",
+     "bgBroll": "luxury money"
+    }
+   },
+   {
+    "narration": "Ticketmaster said ninety percent fewer tickets were posted for resale than after a typical sale. Fans who missed out still faced those prices.",
+    "broll_query": "phone scrolling",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "-90%",
+     "label": "Resale listings vs a typical onsale",
+     "sub": "per Ticketmaster, Nov 2022",
+     "bgBroll": "phone screen scrolling"
+    }
+   },
+   {
+    "narration": "Ticketmaster blamed bots and record traffic. But millions of angry fans weren't thinking about servers.",
+    "broll_query": "crowd outside",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "angry crowd outside",
+     "tag": "Millions of angry fans"
+    }
+   },
+   {
+    "narration": "They were asking a different question. Why is there only one place to buy tickets in the first place?",
+    "broll_query": "ticket booth",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "Why is there only"
+      },
+      {
+       "text": "*one* place to buy?"
+      }
+     ],
+     "bgBroll": "ticket booth closed"
+    }
+   },
+   {
+    "narration": "Within days, Tennessee's attorney general opened an investigation. Reports said the Justice Department was already looking too.",
+    "broll_query": "state capitol",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "Tennessee State Capitol",
+     "tag": "Nashville, Nov 2022",
+     "move": "up"
+    }
+   },
+   {
+    "narration": "That's when this stopped being a tech problem, and became a legal one.",
+    "broll_query": "courtroom gavel",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "gavel courtroom",
+     "tag": "From tech problem to legal problem"
+    }
+   },
+   {
+    "narration": "On May twenty-third, 2024, the Justice Department sued Live Nation and Ticketmaster, joined by dozens of states.",
+    "broll_query": "courthouse steps",
+    "on_screen": "",
+    "chapter": "The government strikes back",
+    "visual": {
+     "type": "timeline",
+     "from": 2022,
+     "to": 2024,
+     "label": "The DOJ sues"
+    }
+   },
+   {
+    "narration": "Forty plaintiffs in total: the federal government, thirty-nine states and Washington DC. The claim was that Live Nation used its power to shut rivals out, and fans paid more because of it.",
+    "broll_query": "state flags",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "40",
+     "label": "Plaintiffs in the 2024 lawsuit",
+     "sub": "DOJ + 39 states and DC",
+     "bgBroll": "state flags"
+    }
+   },
+   {
+    "narration": "The case landed with Judge Arun Subramanian in Manhattan. In March 2025, he refused to throw it out.",
+    "broll_query": "courthouse",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "Daniel Patrick Moynihan United States Courthouse",
+     "tag": "Southern District of New York",
+     "move": "right"
+    }
+   },
+   {
+    "narration": "A second front opened in September 2025. The Federal Trade Commission filed its own lawsuit in California.",
+    "broll_query": "government building",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "Federal Trade Commission building",
+     "tag": "FTC, Sept 2025",
+     "move": "left"
+    }
+   },
+   {
+    "narration": "Seven states joined it: Colorado, Florida, Illinois, Nebraska, Tennessee, Utah and Virginia.",
+    "broll_query": "us map",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "map",
+     "view": "usa",
+     "tag": "States that joined the FTC",
+     "points": [
+      {
+       "name": "Colorado",
+       "lon": -105.5,
+       "lat": 39.0,
+       "at": "Colorado"
+      },
+      {
+       "name": "Florida",
+       "lon": -81.7,
+       "lat": 28.1,
+       "at": "Florida"
+      },
+      {
+       "name": "Illinois",
+       "lon": -89.2,
+       "lat": 40.0,
+       "at": "Illinois"
+      },
+      {
+       "name": "Nebraska",
+       "lon": -99.8,
+       "lat": 41.5,
+       "at": "Nebraska"
+      },
+      {
+       "name": "Tennessee",
+       "lon": -86.3,
+       "lat": 35.8,
+       "at": "Tennessee"
+      },
+      {
+       "name": "Utah",
+       "lon": -111.7,
+       "lat": 39.3,
+       "at": "Utah"
+      },
+      {
+       "name": "Virginia",
+       "lon": -78.7,
+       "lat": 37.5,
+       "at": "Virginia"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "The FTC alleges that Ticketmaster advertised prices lower than what fans really had to pay.",
+    "broll_query": "online checkout",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "credit card online checkout",
+     "tag": "Alleged: hidden prices"
+    }
+   },
+   {
+    "narration": "It also alleges that Ticketmaster claimed strict limits on how many tickets one person could buy, while letting brokers get around those limits with fake accounts.",
+    "broll_query": "computer screens",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "chain",
+     "steps": [
+      {
+       "label": "Broker buys with fake accounts"
+      },
+      {
+       "label": "Resells at a markup"
+      },
+      {
+       "label": "Ticketmaster collects fees again",
+       "owned": true
+      }
+     ],
+     "ownedText": "FTC allegation",
+     "tag": "The resale loop (alleged)"
+    }
+   },
+   {
+    "narration": "The complaint says brokers used those accounts to buy millions of dollars' worth of tickets, then resold them at a big markup, right there on Ticketmaster.",
+    "broll_query": "computer screens",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "multiple computer screens dark room",
+     "tag": "Alleged: the brokers"
+    }
+   },
+   {
+    "narration": "And then, according to the FTC, Ticketmaster collected fees a second time when those tickets were resold.",
+    "broll_query": "cash register",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "FEES x2",
+     "label": "Alleged: paid on the sale and the resale",
+     "sub": "FTC complaint, 2025",
+     "bgBroll": "cash register",
+     "color": "red"
+    }
+   },
+   {
+    "narration": "Those are allegations, and the FTC case is a separate fight. But the big antitrust trial was about to start.",
+    "broll_query": "courthouse",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "city courthouse exterior",
+     "tag": "Allegations, not findings"
+    }
+   },
+   {
+    "narration": "It began on March second, 2026. And three days in, something surprising happened.",
+    "broll_query": "courtroom",
+    "on_screen": "",
+    "chapter": "The verdict",
+    "visual": {
+     "type": "timeline",
+     "from": 2024,
+     "to": 2026,
+     "label": "Trial begins"
+    }
+   },
+   {
+    "narration": "The Justice Department settled. The federal government stepped away from the courtroom.",
+    "broll_query": "handshake",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "The DOJ"
+      },
+      {
+       "text": "*settled*"
+      }
+     ],
+     "bgBroll": "handshake office"
+    }
+   },
+   {
+    "narration": "But most of the states refused to go along. They kept going without it.",
+    "broll_query": "state flags",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "state flags government",
+     "tag": "The states kept going"
+    }
+   },
+   {
+    "narration": "On March sixteenth the trial picked back up, with thirty-six states and Washington DC still at the table.",
+    "broll_query": "courtroom",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "36 + DC",
+     "label": "States that kept fighting",
+     "sub": "trial resumed March 16, 2026",
+     "bgBroll": "courtroom benches"
+    }
+   },
+   {
+    "narration": "On April fifteenth, after a five-week trial, the jury came back.",
+    "broll_query": "courtroom",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "APRIL 15, 2026",
+     "label": "The verdict",
+     "sub": "five-week trial",
+     "bgBroll": "courtroom"
+    }
+   },
+   {
+    "narration": "It found that Ticketmaster unlawfully keeps a monopoly in ticketing at major concert venues.",
+    "broll_query": "courtroom",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "Ticketmaster *unlawfully maintains a monopoly*",
+     "who": "New York Attorney General, describing the verdict",
+     "kicker": ""
+    }
+   },
+   {
+    "narration": "That Live Nation has a monopoly over large amphitheaters. And that it makes those amphitheaters use its own promotion business.",
+    "broll_query": "outdoor amphitheater",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "brands",
+     "items": [
+      {
+       "name": "Ticketing monopoly"
+      },
+      {
+       "name": "Amphitheater monopoly"
+      },
+      {
+       "name": "Tied promotion"
+      }
+     ],
+     "cols": 3,
+     "tag": "What the jury found"
+    }
+   },
+   {
+    "narration": "For an artist, here is what that means. If you want to play the big outdoor venues in summer, the jury found you were pushed to use Live Nation as your promoter too.",
+    "broll_query": "amphitheater",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "outdoor amphitheater concert summer",
+     "tag": "The squeeze on artists"
+    }
+   },
+   {
+    "narration": "New York's attorney general said fans in her state were overcharged one dollar and seventy-two cents per ticket in higher fees.",
+    "broll_query": "new york street",
+    "on_screen": "$1.72",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$1.72",
+     "label": "Overcharge per ticket for New Yorkers",
+     "sub": "per the New York Attorney General",
+     "bgBroll": "new york city street",
+     "color": "red"
+    }
+   },
+   {
+    "narration": "Live Nation fought this case the whole way, and the fight isn't over. To be fair, the jury didn't decide what fans across the country are owed. That part comes later.",
+    "broll_query": "ticket office",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "concert ticket office",
+     "tag": "Live Nation's side"
+    }
+   },
+   {
+    "narration": "Now, compare that one dollar seventy-two with the roughly three dollars of profit per ticket we worked out earlier. That's what makes this verdict sting.",
+    "broll_query": "concert crowd lights",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "versus",
+     "left": {
+      "name": "$1.72",
+      "sub": "NY overcharge per ticket"
+     },
+     "right": {
+      "name": "~$3",
+      "sub": "profit per fee-bearing ticket",
+      "color": "red"
+     },
+     "vs": "VS"
+    }
+   },
+   {
+    "narration": "So, is Ticketmaster being broken up? Not yet.",
+    "broll_query": "city skyline",
+    "on_screen": "",
+    "chapter": "What happens now",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "Broken up?"
+      },
+      {
+       "text": "*Not yet*"
+      }
+     ],
+     "bgBroll": "city skyline night"
+    }
+   },
+   {
+    "narration": "In May 2026, thirty-four attorneys general asked the judge to force Live Nation to sell Ticketmaster, and to sell its large amphitheaters.",
+    "broll_query": "government building",
+    "on_screen": "34 STATES",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "34",
+     "label": "Attorneys general asking for a breakup",
+     "sub": "May 21, 2026 filing",
+     "bgBroll": "government building"
+    }
+   },
+   {
+    "narration": "They also want damages, penalties and money back for fans.",
+    "broll_query": "money counting",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "money counting machine",
+     "tag": "Damages and refunds"
+    }
+   },
+   {
+    "narration": "A breakup would split the company that puts on the shows from the company that sells the tickets. The same two businesses that were joined in 2010.",
+    "broll_query": "concert crowd lights",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "versus",
+     "left": {
+      "name": "Live Nation",
+      "sub": "the shows"
+     },
+     "right": {
+      "name": "Ticketmaster",
+      "sub": "the tickets",
+      "color": "red"
+     },
+     "vs": "SPLIT?"
+    }
+   },
+   {
+    "narration": "The judge decides all of that, not the jury. And reports say the penalties phase will stretch into 2027.",
+    "broll_query": "calendar",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "timeline",
+     "from": 2026,
+     "to": 2027,
+     "label": "Remedies phase"
+    }
+   },
+   {
+    "narration": "The federal settlement still needs the court's approval too.",
+    "broll_query": "documents",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "documents signing",
+     "tag": "Settlement under review"
+    }
+   },
+   {
+    "narration": "So for now, you'll keep seeing the same fees at the same checkout.",
+    "broll_query": "phone checkout",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "phone checkout screen",
+     "tag": "Same checkout. For now."
+    }
+   },
+   {
+    "narration": "Which brings us back to the question we started with. Why does buying a concert ticket feel like getting robbed?",
+    "broll_query": "concert crowd",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "Why does it feel"
+      },
+      {
+       "text": "like a *robbery*?"
+      }
+     ],
+     "bgBroll": "concert crowd phone lights"
+    }
+   },
+   {
+    "narration": "Here's my verdict. Ticketmaster didn't get rich by selling tickets. It got rich by owning the only door into the building.",
+    "broll_query": "arena entrance",
+    "on_screen": "",
+    "chapter": "My verdict",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "It owns"
+      },
+      {
+       "text": "the only *door*"
+      }
+     ],
+     "bgBroll": "arena entrance night"
+    }
+   },
+   {
+    "narration": "Live Nation runs the shows at a thin margin, and makes its real money on the fees and the brands that come with them.",
+    "broll_query": "concert lights",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Operating income, 2025",
+     "unit": "$M",
+     "items": [
+      {
+       "label": "Concerts",
+       "value": 687,
+       "prefix": "$"
+      },
+      {
+       "label": "Ticketing",
+       "value": 1134,
+       "prefix": "$",
+       "color": "red"
+      },
+      {
+       "label": "Sponsorship",
+       "value": 845,
+       "prefix": "$"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "A jury has now said that power was kept illegally. What a judge does with that will decide what you pay for your next concert.",
+    "broll_query": "concert confetti",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "concert crowd confetti",
+     "tag": "Your next concert"
+    }
+   },
+   {
+    "narration": "If you want to see another company that makes its money somewhere you'd never expect, watch how movie theaters really make money next.",
+    "broll_query": "movie theater",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "movie theater auditorium seats",
+     "tag": "Next: movie theaters",
+     "move": "in"
+    }
+   },
+   {
+    "narration": "Subscribe if you want more of these.",
+    "broll_query": "city lights",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "city lights night timelapse",
+     "tag": "How It Makes Money"
+    }
+   }
+  ],
+  "sources": [
+   "https://www.sec.gov/Archives/edgar/data/1335258/000133525826000009/lyv-20251231.htm",
+   "https://news.livenationentertainment.com/news/live-nation-entertainment-full-year-and-fourth-quarter-2025-results",
+   "https://ag.ny.gov/press-release/2026/attorney-general-james-and-coalition-states-win-trial-against-live-nation-and",
+   "https://en.wikipedia.org/wiki/United_States_v._Live_Nation_Entertainment",
+   "https://liveindex.io/live-nation-ticketmaster-antitrust",
+   "https://www.pbs.org/newshour/nation/ftc-sues-ticketmaster-saying-it-uses-illegal-tactics-to-make-fans-pay-more-for-live-events",
+   "https://business.ticketmaster.com/press-release/taylor-swift-the-eras-tour-onsale-explained/",
+   "https://www.musicbusinessworldwide.com/taylor-swift-crashed-ticketmasters-site-and-sold-2-million-tickets-to-meet-demand-she-would-have-had-to-play-900-stadium-shows/",
+   "https://en.wikipedia.org/wiki/Ticketmaster",
+   "https://www.yahoo.com/entertainment/ticketmaster-apologizes-taylor-swift-fans-213438790.html",
+   "https://www.goodmorningamerica.com/culture/story/ticketmaster-cancels-general-ticket-sales-for-taylor-swifts-eras-tour-due-to-insufficient-remaining-ticket-inventory-93497475"
+  ],
+  "uses_realistic_ai_media": false,
+  "originality_note": "Original script built from Live Nation's 2025 results, court and AG records and the FTC complaint; no analytics file yet (all uploads private), so applied the packaging playbook: take-a-side title, hook states the stakes in line one, chapter-level rehooks."
+ }
+}
