@@ -1,0 +1,55 @@
+name: Upload reviewed video
+
+# After the owner has watched a render (REVIEW_FIRST mode), upload it private and open the approval issue.
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Plan name, e.g. biz_explainers-20261214 (file in queue/review/)"
+        required: true
+      run_id:
+        description: "ID of the 'Render queued videos' run that made it"
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+concurrency:
+  group: history
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: review
+          path: review
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Upload private + approval issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_BIZ: ${{ secrets.YT_REFRESH_TOKEN_BIZ }}
+          YT_REFRESH_TOKEN_FACTS: ${{ secrets.YT_REFRESH_TOKEN_FACTS }}
+        run: |
+          gh label create approval --color FBCA04 --description "Video waiting for approval" --force
+          python -m autopilot.run upload-rendered "review/${{ inputs.name }}"
+      - name: Save history
+        run: |
+          git config user.name "autopilot"; git config user.email "autopilot@users.noreply.github.com"
+          mkdir -p queue/done
+          [ -f "queue/review/${{ inputs.name }}.json" ] && git mv "queue/review/${{ inputs.name }}.json" queue/done/
+          git add -A data queue
+          git diff --cached --quiet || (git commit -m "upload: ${{ inputs.name }}" && git pull --rebase && git push)

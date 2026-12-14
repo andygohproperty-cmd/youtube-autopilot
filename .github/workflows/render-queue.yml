@@ -81,7 +81,7 @@ jobs:
             out/**/final.mp4
             out/**/thumbnail.jpg
           retention-days: 14
-      - name: Render and upload each queued plan
+      - name: Render (and upload unless REVIEW_FIRST) each queued plan
         if: github.event.inputs.sample != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -94,15 +94,46 @@ jobs:
         run: |
           git config user.name "autopilot"
           git config user.email "autopilot@users.noreply.github.com"
-          mkdir -p queue/done queue/failed
+          mkdir -p queue/done queue/failed queue/review review
           for f in queue/*.json; do
             [ -e "$f" ] || continue
-            if python -m autopilot.run produce --plan-file "$f"; then
-              git mv "$f" queue/done/
+            name=$(basename "$f" .json)
+            if [ "${{ vars.REVIEW_FIRST }}" = "false" ]; then
+              # Fully automatic: render, upload private, open approval issue.
+              if python -m autopilot.run produce --plan-file "$f"; then git mv "$f" queue/done/; else git mv "$f" queue/failed/; fi
             else
-              git mv "$f" queue/failed/
+              # Owner watches first (andy, 2026-12-14): render only, keep the render as an artifact,
+              # push a preview to branch `previews`; "Upload reviewed video" uploads it after his OK.
+              if python -m autopilot.run produce --plan-file "$f" --review; then
+                d=$(dirname "$(ls -t out/*/*/upload.json | head -1)")
+                mv "$d" "review/$name"
+                git mv "$f" queue/review/
+              else
+                git mv "$f" queue/failed/
+              fi
             fi
           done
+      - name: Keep renders for review
+        if: always() && github.event.inputs.sample != 'true' && hashFiles('review/**/upload.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: review
+          path: review/
+          retention-days: 30
+      - name: Push preview copies (branch previews) for the owner to watch
+        if: always() && github.event.inputs.sample != 'true' && hashFiles('review/**/upload.json') != ''
+        run: |
+          git fetch -q origin previews && git worktree add -q -B previews /tmp/pv origin/previews
+          for d in review/*/; do
+            name=$(basename "$d"); f="$d$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['video'])" "$d/upload.json")"
+            for w in 1280 854; do   # GitHub refuses files over 100 MB
+              ffmpeg -loglevel error -y -i "$f" -vf scale=$w:-2 -c:v libx264 -preset veryfast -crf 28 -c:a aac -b:a 128k "/tmp/pv/$name.mp4"
+              [ $(stat -c %s "/tmp/pv/$name.mp4") -lt 95000000 ] && break
+            done
+            for t in thumbnail thumbnail-b; do [ -f "$d$t.jpg" ] && cp "$d$t.jpg" "/tmp/pv/$name-$t.jpg"; done
+          done
+          cd /tmp/pv && git add -A && git commit -qm "review previews" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin previews 2>/dev/null; git push -q origin previews && break; sleep $((i * 5)); done
       - name: Save history
         if: always() && github.event.inputs.sample != 'true'
         run: |
