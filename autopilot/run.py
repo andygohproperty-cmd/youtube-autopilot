@@ -245,11 +245,14 @@ def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str |
         thumb_b = _thumbnail(channel, plan, durations, leads, work, seg, plan.alt_thumbnail_text,
                              work / "thumbnail-b.jpg", fallback=0.55)
     music = tracks
+    if not dry_run:   # booked at render time, so videos waiting for review never share a track
+        append_record("music", channel.id, {"title": plan.title, "music": music})
     tracks = [t for t in tracks if not t.startswith("gen:")]   # generated music needs no credit
-    if tracks:  # licensed tracks from assets/music may need credit (assets/music/credits.json)
+    if tracks:  # licensed tracks may need credit (assets/music/credits.json, Pixabay pool)
+        from .sound import music_credit
         credits_file = ASSETS_DIR / "music" / "credits.json"
         credits = json.loads(credits_file.read_text()) if credits_file.exists() else {}
-        plan.description += "\n\nMusic: " + "; ".join(credits.get(t, t) for t in tracks)
+        plan.description += "\n\nMusic: " + "; ".join(credits.get(t) or music_credit(t) or t for t in tracks)
     if photo_credits:  # Wikimedia Commons photos: licences require credit
         lines = [f"- {c}" for c in dict.fromkeys(photo_credits)]
         while lines and len(plan.description) + sum(len(x) + 1 for x in lines) > 4700:   # YouTube max is 5000

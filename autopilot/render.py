@@ -323,9 +323,11 @@ def leads_for(channel: Channel, segments: list[Segment]) -> list[float]:
     return leads
 
 
-def _recent_music(channel: Channel, last: int = 40) -> set[str]:
-    """Music used by this channel's recent videos, so every video gets a different bed."""
-    return {m for r in history(channel.id)[-last:] for m in r.get("music", [])}
+def _recent_music(channel: Channel, last: int = 100000) -> set[str]:
+    """Music any earlier video used: a track is never used twice (andy 2026-12-15)."""
+    from .config import DATA_DIR, _jsonl
+    booked = _jsonl(DATA_DIR / "music" / f"{channel.id}.jsonl")
+    return {m for r in history(channel.id)[-last:] + booked for m in r.get("music", [])}
 
 
 def render(channel: Channel, segments: list[Segment], durations: list[float], leads: list[float],
