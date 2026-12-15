@@ -115,12 +115,20 @@ def commons_image(query: str, dest: Path, used: set[str], min_width: int = 1600)
     else:
         params.update({"generator": "search", "gsrsearch": f"{query} filetype:bitmap",
                        "gsrnamespace": 6, "gsrlimit": 12})
-    try:
-        r = requests.get(COMMONS_API, params=params, headers=UA, timeout=30)
-        r.raise_for_status()
-        pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
-    except (requests.RequestException, ValueError):
+    pages = None
+    for attempt in range(3):   # Commons rate-limits bursts (429/503): back off and retry
+        try:
+            r = requests.get(COMMONS_API, params=params, headers=UA, timeout=30)
+            r.raise_for_status()
+            pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+            break
+        except (requests.RequestException, ValueError) as e:
+            print(f"commons search {query!r} failed (try {attempt + 1}): {str(e)[:160]}")
+            time.sleep(5 * (attempt + 1))
+    if pages is None:
         return None
+    if not pages:
+        print(f"commons search {query!r}: no results")
     for p in pages:
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
@@ -131,7 +139,8 @@ def commons_image(query: str, dest: Path, used: set[str], min_width: int = 1600)
         try:
             img = requests.get(info.get("thumburl") or info["url"], headers=UA, timeout=60)
             img.raise_for_status()
-        except requests.RequestException:
+        except requests.RequestException as e:
+            print(f"commons download {p['title']!r} failed: {str(e)[:160]}")
             continue
         dest.write_bytes(img.content)
         used.add(p["title"])

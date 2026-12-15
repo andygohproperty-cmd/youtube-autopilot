@@ -146,7 +146,7 @@ def music_bed(total: float, sections: list[float], prefer: str,
 # --- mix -------------------------------------------------------------------------
 
 def mix(narration: Path, cues: list[tuple[float, str]], sections: list[float], prefer: str,
-        dest: Path, music_level: float = 0.55, avoid: set[str] = frozenset()) -> list[str]:
+        dest: Path, music_level: float = 0.25, avoid: set[str] = frozenset()) -> list[str]:
     """Write the final stereo mix; returns the music used (see music_bed)."""
     voice = _load(narration)
     total = len(voice) / SR + 1.0
@@ -161,7 +161,13 @@ def mix(narration: Path, cues: list[tuple[float, str]], sections: list[float], p
     talking = (env > 0.02).astype(np.float32)
     smooth = int(0.25 * SR)
     talking = np.convolve(talking, np.ones(smooth) / smooth, mode="same")
-    bed *= music_level * (1.0 - 0.65 * np.clip(talking, 0, 1))
+    # Set the bed relative to the voice, not to its own peak (andy 2026-12-15: music was fighting the voice).
+    # music_level is the bed's loudness vs the voice in the gaps (0.25 = -12 dB); under speech it drops a
+    # further 0.3x (about -22 dB in all), the usual documentary balance.
+    spoken = out_voice[talking > 0.5]
+    voice_rms = float(np.sqrt(np.mean(spoken ** 2))) if spoken.size else 0.1
+    bed_rms = float(np.sqrt(np.mean(bed ** 2))) + 1e-9
+    bed *= (voice_rms / bed_rms) * music_level * (1.0 - 0.7 * np.clip(talking, 0, 1))
 
     fx = np.zeros(n, dtype=np.float32)
     for t, name in cues:

@@ -172,9 +172,15 @@ class Assets:
         """Fetch the files a scene names and swap the names for paths."""
         s = dict(spec)
         if s.get("image"):
-            s.update(self.photo(s.pop("image")))
+            query = s.pop("image")
+            s.update(self.photo(query))
+            if not s.get("photo") and s.get("type") == "photo" and not query.startswith("File:"):
+                s["broll"] = query      # no usable photo: show moving stock footage of the same subject, never a blank card
         if s.get("bgImage"):
-            s["bgPhoto"] = self.photo(s.pop("bgImage")).get("photo", "")
+            query = s.pop("bgImage")
+            s["bgPhoto"] = self.photo(query).get("photo", "")
+            if not s["bgPhoto"] and not s.get("bgBroll") and not query.startswith("File:"):
+                s["bgBroll"] = query
         if s.get("broll"):
             s["clip"] = self.clip(s.pop("broll"), seconds)
         if s.get("bgBroll"):
@@ -187,13 +193,23 @@ class Assets:
                     it.update(self.photo(it.pop("image")))
                 items.append(it)
             s["items"] = items
+        # Never an empty screen (andy, 2026-12-15): when the asked-for footage can't be found, fall back to
+        # generic stock footage, and only then to a text card with the scene's tag.
+        if s.get("type") in ("clip", "photo") and not s.get("clip") and not s.get("photo"):
+            for q in FALLBACK_BROLL:
+                s["clip"] = self.clip(q, seconds)
+                if s["clip"]:
+                    s["type"] = "clip"
+                    break
         if s.get("type") == "photo" and not s.get("photo"):
             s["type"] = "clip" if s.get("clip") else "text"
-            s.setdefault("lines", [])
+            s.setdefault("lines", [{"text": s.get("tag") or ""}])
         if s.get("type") == "clip" and not s.get("clip") and s.get("photo"):
             s["type"] = "photo"
         return s
 
+
+FALLBACK_BROLL = ("city skyline night timelapse", "busy city street", "money counting", "office workers")
 
 SCENE_TYPES = {"photo", "clip", "collage", "title", "chapter", "text", "stat", "quote", "versus", "brands", "empire",
                "chain", "ledger", "bars", "waffle", "donut", "line", "timeline", "map"}   # remotion/src/scenes/index.tsx
@@ -209,8 +225,17 @@ def plan_problems(plan) -> list[str]:
     shots = [(i, sh) for i, seg in enumerate(plan.segments)
              for sh in ((seg.visual.get("shots") or [seg.visual]) if seg.visual else [])]
     moving = sum(1 for _, sh in shots if sh.get("type") == "clip" or sh.get("bgBroll"))
-    if len(shots) >= 12 and moving < len(shots) * 0.3:
-        out.append(f"only {moving} of {len(shots)} shots are video (clip or bgBroll); make about 1 in 3 move")
+    if len(shots) >= 12 and moving < len(shots) * 0.45:
+        out.append(f"only {moving} of {len(shots)} shots are video (clip or bgBroll); make about half of them move")
+    # andy 2026-12-15: "the start has no images, bad hook" and "more wordy than graphics or images".
+    pictured = lambda sh: sh.get("type") in ("clip", "photo", "collage", "map") or sh.get("bgBroll") or sh.get("bgImage")
+    for i, sh in shots[:8]:
+        if not pictured(sh):
+            out.append(f"segment {i}: the hook (first 8 shots) needs pictures: use a clip/photo, or give this "
+                       f"{sh.get('type')} card a bgBroll")
+    texts = sum(1 for _, sh in shots if sh.get("type") == "text")
+    if len(shots) >= 12 and texts > len(shots) * 0.08:
+        out.append(f"{texts} text-only cards; keep them under 1 in 12 shots (show it with a clip, photo or chart instead)")
     run = 0
     for i, sh in shots:
         run = run + 1 if sh.get("type") in ("photo", "collage") else 0

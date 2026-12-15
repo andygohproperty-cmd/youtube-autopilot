@@ -21,7 +21,7 @@
    "how it makes money"
   ],
   "thumbnail_text": "*80%* OF VENUES",
-  "thumbnail_segment": 14,
+  "thumbnail_segment": 16,
   "alt_thumbnail_text": "JURY SAYS *MONOPOLY*",
   "alt_thumbnail_segment": 2,
   "segments": [
@@ -42,16 +42,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "Why does it feel"
-      },
-      {
-       "text": "like a *robbery*?"
-      }
-     ],
-     "bgBroll": "smartphone checkout screen"
+     "type": "clip",
+     "broll": "smartphone checkout screen",
+     "tag": "Why does it feel like a robbery?"
     }
    },
    {
@@ -75,7 +68,8 @@
      "type": "quote",
      "text": "Ticketmaster *unlawfully maintains a monopoly*",
      "who": "Jury verdict, as described by the New York Attorney General",
-     "kicker": "April 15, 2026"
+     "kicker": "April 15, 2026",
+     "bgBroll": "courtroom"
     }
    },
    {
@@ -88,7 +82,8 @@
      "from": 0,
      "to": 80,
      "label": "Major US concert venues using Ticketmaster (FTC)",
-     "toLabel": "80%+"
+     "toLabel": "80%+",
+     "bgBroll": "stadium concert"
     }
    },
    {
@@ -121,16 +116,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "The profit is"
-      },
-      {
-       "text": "*somewhere else*"
-      }
-     ],
-     "bgBroll": "ticket booth"
+     "type": "clip",
+     "broll": "ticket booth",
+     "tag": "The profit is somewhere else"
     }
    },
    {
@@ -142,7 +130,8 @@
      "type": "timeline",
      "from": 2026,
      "to": 1976,
-     "label": "Back to the start"
+     "label": "Back to the start",
+     "bgBroll": "old campus"
     }
    },
    {
@@ -171,7 +160,8 @@
       "Jerry Nelson"
      ],
      "cols": 2,
-     "tag": "The founders"
+     "tag": "The founders",
+     "bgBroll": "old computer office"
     }
    },
    {
@@ -202,16 +192,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "The fee isn't only"
-      },
-      {
-       "text": "*Ticketmaster's*"
-      }
-     ],
-     "bgBroll": "arena box office"
+     "type": "clip",
+     "broll": "arena box office",
+     "tag": "The fee isn't only Ticketmaster's"
     }
    },
    {
@@ -248,7 +231,8 @@
       }
      ],
      "ownedText": "Ticketmaster",
-     "tag": "The exclusive deal"
+     "tag": "The exclusive deal",
+     "bgBroll": "arena exterior"
     }
    },
    {
@@ -283,7 +267,8 @@
      "type": "timeline",
      "from": 1976,
      "to": 1994,
-     "label": "Pearl Jam complains to the DOJ"
+     "label": "Pearl Jam complains to the DOJ",
+     "bgBroll": "rock band stage"
     }
    },
    {
@@ -349,7 +334,8 @@
       "name": "Live Nation",
       "sub": "puts on the shows"
      },
-     "vs": "+"
+     "vs": "+",
+     "bgBroll": "concert stage"
     }
    },
    {
@@ -377,7 +363,8 @@
        "label": "Sponsorship",
        "sub": "brands at shows"
       }
-     ]
+     ],
+     "bgBroll": "music festival"
     }
    },
    {
@@ -400,7 +387,8 @@
      "type": "timeline",
      "from": 2009,
      "to": 2010,
-     "label": "DOJ approves the merger"
+     "label": "DOJ approves the merger",
+     "bgBroll": "office documents"
     }
    },
    {
@@ -424,7 +412,8 @@
        "year": "3",
        "name": "No punishing venues for 10 years"
       }
-     ]
+     ],
+     "bgBroll": "contract signing"
     }
    },
    {
@@ -457,16 +446,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "Leave Ticketmaster?"
-      },
-      {
-       "text": "Maybe *lose the shows*"
-      }
-     ],
-     "bgBroll": "stadium night lights"
+     "type": "clip",
+     "broll": "stadium night lights",
+     "tag": "Leave Ticketmaster? Maybe lose the shows"
     }
    },
    {
@@ -488,16 +470,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "Adjusted operating income"
-      },
-      {
-       "text": "= *profit* from running it"
-      }
-     ],
-     "bgBroll": "office spreadsheet"
+     "type": "clip",
+     "broll": "office spreadsheet",
+     "tag": "Adjusted operating income = profit from "
     }
    },
    {
@@ -526,7 +501,8 @@
        "value": 1.3,
        "prefix": "$"
       }
-     ]
+     ],
+     "bgBroll": "concert"
     }
    },
    {
@@ -605,7 +581,8 @@
       "sub": "Ticketing margin",
       "color": "red"
      },
-     "vs": "VS"
+     "vs": "VS",
+     "bgBroll": "concert crowd lights"
     }
    },
    {
@@ -641,7 +618,8 @@
        "value": 3,
        "prefix": "+"
       }
-     ]
+     ],
+     "bgBroll": "festival sponsor"
     }
    },
    {
@@ -667,7 +645,8 @@
      "value": 74,
      "approx": true,
      "title": "Share of segment operating income",
-     "sub": "ticketing + sponsorship, 2025 (my math)"
+     "sub": "ticketing + sponsorship, 2025 (my math)",
+     "bgBroll": "festival crowd"
     }
    },
    {
@@ -676,13 +655,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "The show is the *bait*"
-      }
-     ],
-     "bgBroll": "concert crowd lights"
+     "type": "clip",
+     "broll": "concert crowd lights",
+     "tag": "The show is the bait"
     }
    },
    {
@@ -752,7 +727,8 @@
      "type": "timeline",
      "from": 2010,
      "to": 2022,
-     "label": "The Eras Tour presale"
+     "label": "The Eras Tour presale",
+     "bgBroll": "stadium night"
     }
    },
    {
@@ -791,7 +767,8 @@
        "label": "Waitlisted",
        "value": 2
       }
-     ]
+     ],
+     "bgBroll": "crowd waiting"
     }
    },
    {
@@ -851,16 +828,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "Public sale:"
-      },
-      {
-       "text": "*CANCELED*"
-      }
-     ],
-     "bgBroll": "empty stadium seats"
+     "type": "clip",
+     "broll": "empty stadium seats",
+     "tag": "Public sale: CANCELED"
     }
    },
    {
@@ -906,16 +876,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "Why is there only"
-      },
-      {
-       "text": "*one* place to buy?"
-      }
-     ],
-     "bgBroll": "ticket booth closed"
+     "type": "clip",
+     "broll": "ticket booth closed",
+     "tag": "Why is there only one place to buy?"
     }
    },
    {
@@ -950,7 +913,8 @@
      "type": "timeline",
      "from": 2022,
      "to": 2024,
-     "label": "The DOJ sues"
+     "label": "The DOJ sues",
+     "bgBroll": "courthouse steps"
     }
    },
    {
@@ -1076,7 +1040,8 @@
       }
      ],
      "ownedText": "FTC allegation",
-     "tag": "The resale loop (alleged)"
+     "tag": "The resale loop (alleged)",
+     "bgBroll": "computer screens"
     }
    },
    {
@@ -1124,7 +1089,8 @@
      "type": "timeline",
      "from": 2024,
      "to": 2026,
-     "label": "Trial begins"
+     "label": "Trial begins",
+     "bgBroll": "courtroom"
     }
    },
    {
@@ -1133,16 +1099,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "The DOJ"
-      },
-      {
-       "text": "*settled*"
-      }
-     ],
-     "bgBroll": "handshake office"
+     "type": "clip",
+     "broll": "handshake office",
+     "tag": "The DOJ settled"
     }
    },
    {
@@ -1191,7 +1150,8 @@
      "type": "quote",
      "text": "Ticketmaster *unlawfully maintains a monopoly*",
      "who": "New York Attorney General, describing the verdict",
-     "kicker": ""
+     "kicker": "",
+     "bgBroll": "courtroom"
     }
    },
    {
@@ -1213,7 +1173,8 @@
       }
      ],
      "cols": 3,
-     "tag": "What the jury found"
+     "tag": "What the jury found",
+     "bgBroll": "outdoor amphitheater"
     }
    },
    {
@@ -1268,7 +1229,8 @@
       "sub": "profit per fee-bearing ticket",
       "color": "red"
      },
-     "vs": "VS"
+     "vs": "VS",
+     "bgBroll": "concert crowd lights"
     }
    },
    {
@@ -1277,16 +1239,9 @@
     "on_screen": "",
     "chapter": "What happens now",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "Broken up?"
-      },
-      {
-       "text": "*Not yet*"
-      }
-     ],
-     "bgBroll": "city skyline night"
+     "type": "clip",
+     "broll": "city skyline night",
+     "tag": "Broken up? Not yet"
     }
    },
    {
@@ -1329,7 +1284,8 @@
       "sub": "the tickets",
       "color": "red"
      },
-     "vs": "SPLIT?"
+     "vs": "SPLIT?",
+     "bgBroll": "concert crowd lights"
     }
    },
    {
@@ -1341,7 +1297,8 @@
      "type": "timeline",
      "from": 2026,
      "to": 2027,
-     "label": "Remedies phase"
+     "label": "Remedies phase",
+     "bgBroll": "calendar"
     }
    },
    {
@@ -1372,16 +1329,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "Why does it feel"
-      },
-      {
-       "text": "like a *robbery*?"
-      }
-     ],
-     "bgBroll": "concert crowd phone lights"
+     "type": "clip",
+     "broll": "concert crowd phone lights",
+     "tag": "Why does it feel like a robbery?"
     }
    },
    {
@@ -1390,16 +1340,9 @@
     "on_screen": "",
     "chapter": "My verdict",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "It owns"
-      },
-      {
-       "text": "the only *door*"
-      }
-     ],
-     "bgBroll": "arena entrance night"
+     "type": "clip",
+     "broll": "arena entrance night",
+     "tag": "It owns the only door"
     }
    },
    {
@@ -1428,7 +1371,8 @@
        "value": 845,
        "prefix": "$"
       }
-     ]
+     ],
+     "bgBroll": "concert lights"
     }
    },
    {
