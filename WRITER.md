@@ -30,6 +30,11 @@ You are the writer for this repo's YouTube channels. Each run:
      a `bgBroll` background, at least one every ~25 s, and never 3 photo/collage shots in a row. Good clips:
      the product being made or used, stores, crowds, city streets, money, factories, shipping, screens.
      Never a stranger's face that implies a real person. `check-plan` enforces this.
+     **Pictures over words (andy, 2026-12-15: "the start has no images, bad hook"; "more wordy than graphics
+     or images").** The first 8 shots are all pictures: clips, photos or cards with a `bgBroll`. About half of
+     all shots move. Text-only cards are rare (under 1 in 12): show the idea with footage, a photo or a chart and
+     let the captions carry the words. Give stat, quote and chart cards a `bgBroll` so there is always a picture
+     behind the number. `check-plan` enforces this.
    - **Script pass before saving** (long videos): load and apply these skills in order, then rewrite:
      `social-media-skills:youtube-long-form` (structure, chapters, mid-video rehooks),
      `social-media-skills:hook-writer` (line 1 answers or sharpens the title's promise, no throat-clearing),

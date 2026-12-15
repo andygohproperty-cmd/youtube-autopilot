@@ -88,7 +88,8 @@
        "color": "red",
        "at": "five twenty"
       }
-     ]
+     ],
+     "bgBroll": "burger close up"
     }
    },
    {
@@ -121,19 +122,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "WHO MADE IT",
-       "size": 140
-      },
-      {
-       "text": "SO *EXPENSIVE*?",
-       "size": 210,
-       "mark": "red"
-      }
-     ],
-     "bgBroll": "fast food sign night"
+     "type": "clip",
+     "broll": "fast food sign night",
+     "tag": "WHO MADE IT SO EXPENSIVE?"
     }
    },
    {
@@ -148,7 +139,8 @@
        "from": 2026,
        "to": 1957,
        "at": "1957",
-       "label": "Franchise Realty"
+       "label": "Franchise Realty",
+       "bgBroll": "vintage 1950s diner"
       },
       {
        "cue": "finance man",
@@ -200,13 +192,15 @@
        "from": 1940,
        "to": 1948,
        "at": "1948",
-       "label": "Speedee Service System"
+       "label": "Speedee Service System",
+       "bgBroll": "vintage kitchen assembly"
       },
       {
        "cue": "fifteen-cent",
        "type": "stat",
-       "value": "15¢",
-       "label": "The hamburger, 1948"
+       "value": "15\u00a2",
+       "label": "The hamburger, 1948",
+       "bgBroll": "vintage kitchen assembly"
       }
      ]
     }
@@ -220,7 +214,7 @@
      "type": "clip",
      "broll": "milkshake machine vintage",
      "bw": true,
-     "tag": "Ray Kroc · 1954"
+     "tag": "Ray Kroc \u00b7 1954"
     }
    },
    {
@@ -248,7 +242,7 @@
        "cue": "Des Plaines",
        "type": "photo",
        "image": "McDonald's Des Plaines museum 1955",
-       "tag": "Des Plaines · 1955"
+       "tag": "Des Plaines \u00b7 1955"
       }
      ]
     }
@@ -274,7 +268,8 @@
        "owned": "small cut"
       }
      ],
-     "tag": "The original plan"
+     "tag": "The original plan",
+     "bgBroll": "vintage map usa"
     }
    },
    {
@@ -317,19 +312,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "OWN THE",
-       "size": 140
-      },
-      {
-       "text": "*GROUND*",
-       "size": 250,
-       "mark": "red"
-      }
-     ],
-     "bgBroll": "empty land lot aerial"
+     "type": "clip",
+     "broll": "empty land lot aerial",
+     "tag": "OWN THE GROUND"
     }
    },
    {
@@ -338,19 +323,9 @@
     "on_screen": "",
     "chapter": "The landlord",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "FRANCHISE *REALTY*",
-       "size": 180
-      },
-      {
-       "text": "1957",
-       "size": 110,
-       "color": "red"
-      }
-     ],
-     "bgBroll": "real estate documents"
+     "type": "clip",
+     "broll": "real estate documents",
+     "tag": "FRANCHISE REALTY 1957"
     }
    },
    {
@@ -374,7 +349,8 @@
        "owned": "bank"
       }
      ],
-     "tag": "Step one"
+     "tag": "Step one",
+     "bgBroll": "construction site"
     }
    },
    {
@@ -446,7 +422,8 @@
       "color": "red",
       "at": "building"
      },
-     "vsAt": "building"
+     "vsAt": "building",
+     "bgBroll": "two coins"
     }
    },
    {
@@ -484,7 +461,8 @@
      "text": "You're not in the burger business, you're in the *real estate* business.",
      "who": "Sonneborn's character, The Founder (2016 film)",
      "kicker": "a movie line",
-     "hlAt": "real"
+     "hlAt": "real",
+     "bgBroll": "film reel cinema"
     }
    },
    {
@@ -519,7 +497,8 @@
        "color": "red",
        "at": "August"
       }
-     ]
+     ],
+     "bgBroll": "vintage restaurants street"
     }
    },
    {
@@ -531,7 +510,7 @@
      "type": "stat",
      "value": "$260,000",
      "label": "First institutional mortgage, 1960",
-     "sub": "6% · financed six stores",
+     "sub": "6% \u00b7 financed six stores",
      "bgBroll": "vintage bank interior"
     }
    },
@@ -553,7 +532,8 @@
        "type": "donut",
        "value": 22.5,
        "title": "of the equity",
-       "sub": "the lenders' price"
+       "sub": "the lenders' price",
+       "bgBroll": "insurance office"
       }
      ]
     }
@@ -616,18 +596,9 @@
     "visual": {
      "shots": [
       {
-       "type": "text",
-       "lines": [
-        {
-         "text": "THE ORIGINAL",
-         "size": 140
-        },
-        {
-         "text": "RENAMED *THE BIG M*",
-         "at": "renamed",
-         "size": 160
-        }
-       ]
+       "type": "clip",
+       "broll": "old restaurant closed",
+       "tag": "THE ORIGINAL RENAMED THE BIG M"
       },
       {
        "cue": "eventually closed",
@@ -649,7 +620,8 @@
      "from": 1959,
      "to": 1967,
      "at": "1967",
-     "label": "Sonneborn resigns"
+     "label": "Sonneborn resigns",
+     "bgBroll": "vintage boardroom"
     }
    },
    {
@@ -670,7 +642,8 @@
       "color": "red",
       "at": "Kroc wanted"
      },
-     "vsAt": "Kroc wanted"
+     "vsAt": "Kroc wanted",
+     "bgBroll": "office door closing"
     }
    },
    {
@@ -679,19 +652,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "THE MACHINE",
-       "size": 150
-      },
-      {
-       "text": "*STAYED*",
-       "size": 240,
-       "mark": "red"
-      }
-     ],
-     "bgBroll": "city aerial night"
+     "type": "clip",
+     "broll": "city aerial night",
+     "tag": "THE MACHINE STAYED"
     }
    },
    {
@@ -713,7 +676,8 @@
        "from": 0,
        "to": 95,
        "label": "run by franchisees",
-       "toLabel": "about 95%"
+       "toLabel": "about 95%",
+       "bgBroll": "world map lights"
       }
      ]
     }
@@ -721,7 +685,7 @@
    {
     "narration": "In the markets it runs directly, McDonald's owns about fifty-six percent of the land under its restaurants, and about eighty percent of the buildings.",
     "broll_query": "aerial view restaurant parking",
-    "on_screen": "56% LAND · 80% BUILDINGS",
+    "on_screen": "56% LAND \u00b7 80% BUILDINGS",
     "chapter": "",
     "visual": {
      "type": "bars",
@@ -740,7 +704,8 @@
        "color": "red",
        "at": "eighty"
       }
-     ]
+     ],
+     "bgBroll": "aerial view restaurant parking"
     }
    },
    {
@@ -778,7 +743,8 @@
        "color": "red",
        "at": "Sixteen"
       }
-     ]
+     ],
+     "bgBroll": "restaurant kitchen workers"
     }
    },
    {
@@ -827,7 +793,8 @@
      "from": 2025,
      "to": 2045,
      "at": "twenty",
-     "label": "A typical franchise term"
+     "label": "A typical franchise term",
+     "bgBroll": "calendar pages"
     }
    },
    {
@@ -844,7 +811,7 @@
    {
     "narration": "The franchised side made thirteen point nine billion. About ten times as much.",
     "broll_query": "money stacks",
-    "on_screen": "10× THE PROFIT",
+    "on_screen": "10\u00d7 THE PROFIT",
     "chapter": "",
     "visual": {
      "type": "bars",
@@ -864,7 +831,8 @@
        "color": "red",
        "at": "thirteen"
       }
-     ]
+     ],
+     "bgBroll": "money stacks"
     }
    },
    {
@@ -885,20 +853,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "RENT: % OF *SALES*",
-       "at": "rent",
-       "size": 140
-      },
-      {
-       "text": "ROYALTY: % OF *SALES*",
-       "at": "royalties",
-       "size": 140
-      }
-     ],
-     "bgBroll": "receipt printing"
+     "type": "clip",
+     "broll": "receipt printing",
+     "tag": "RENT: % OF SALES ROYALTY: % OF SALES"
     }
    },
    {
@@ -923,7 +880,8 @@
       }
      ],
      "tag": "The percentage",
-     "ownedText": "↑"
+     "ownedText": "\u2191",
+     "bgBroll": "price tag rising"
     }
    },
    {
@@ -932,19 +890,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "WHO PAYS",
-       "size": 150
-      },
-      {
-       "text": "THE *COSTS*?",
-       "size": 210,
-       "mark": "red"
-      }
-     ],
-     "bgBroll": "restaurant owner counter"
+     "type": "clip",
+     "broll": "restaurant owner counter",
+     "tag": "WHO PAYS THE COSTS?"
     }
    },
    {
@@ -966,7 +914,7 @@
     "chapter": "",
     "visual": {
      "type": "stat",
-     "value": "$1.5M–$2.8M",
+     "value": "$1.5M\u2013$2.8M",
      "label": "Estimated initial investment",
      "bgBroll": "restaurant construction"
     }
@@ -983,7 +931,7 @@
       {
        "year": "Royalty",
        "name": "service fee",
-       "price": "4–5%",
+       "price": "4\u20135%",
        "at": "royalty"
       },
       {
@@ -995,10 +943,11 @@
       {
        "year": "Rent",
        "name": "to McDonald's",
-       "price": "0–33%",
+       "price": "0\u201333%",
        "at": "rent"
       }
-     ]
+     ],
+     "bgBroll": "accounting calculator"
     }
    },
    {
@@ -1050,7 +999,8 @@
        "color": "red",
        "at": "five percent"
       }
-     ]
+     ],
+     "bgBroll": "calendar january"
     }
    },
    {
@@ -1137,7 +1087,7 @@
     "visual": {
      "type": "clip",
      "broll": "survey clipboard",
-     "tag": "National Owners Association · 2026"
+     "tag": "National Owners Association \u00b7 2026"
     }
    },
    {
@@ -1151,13 +1101,15 @@
        "type": "stat",
        "value": "95%",
        "label": "saw profits fall, Q1 2026",
-       "color": "red"
+       "color": "red",
+       "bgBroll": "food supply truck"
       },
       {
        "cue": "Ninety-nine",
        "type": "stat",
        "value": "99%",
-       "label": "hit by higher food and paper costs"
+       "label": "hit by higher food and paper costs",
+       "bgBroll": "food supply truck"
       }
      ]
     }
@@ -1186,7 +1138,8 @@
      "to": 80,
      "at": "eight in ten",
      "label": "can't cover required\nreinvestment",
-     "toLabel": "~8 in 10"
+     "toLabel": "~8 in 10",
+     "bgBroll": "empty wallet"
     }
    },
    {
@@ -1210,14 +1163,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "REMEMBER *THAT*",
-       "size": 200
-      }
-     ],
-     "bgBroll": "clock ticking"
+     "type": "clip",
+     "broll": "clock ticking",
+     "tag": "REMEMBER THAT"
     }
    },
    {
@@ -1227,7 +1175,7 @@
     "chapter": "",
     "visual": {
      "type": "stat",
-     "value": "$400K–$700K",
+     "value": "$400K\u2013$700K",
      "label": "Remodel, per restaurant",
      "sub": "paid by franchisees",
      "bgBroll": "restaurant renovation"
@@ -1243,7 +1191,8 @@
      "text": "They've got a lot of *borrowing capacity* still.",
      "who": "Chris Kempczinski, McDonald's CEO",
      "kicker": "as reported, 2026",
-     "hlAt": "borrowing"
+     "hlAt": "borrowing",
+     "bgBroll": "office interview"
     }
    },
    {
@@ -1252,19 +1201,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "WHO OWNS",
-       "size": 140
-      },
-      {
-       "text": "THE *BUILDING*?",
-       "size": 210,
-       "mark": "red"
-      }
-     ],
-     "bgBroll": "restaurant building exterior"
+     "type": "clip",
+     "broll": "restaurant building exterior",
+     "tag": "WHO OWNS THE BUILDING?"
     }
    },
    {
@@ -1312,7 +1251,8 @@
      "text": "Franchisees set prices to cover *historic rises* in supply chain costs, wages and other inflationary pressures.",
      "who": "McDonald's USA open letter (paraphrased)",
      "kicker": "May 2024",
-     "hlAt": "historic"
+     "hlAt": "historic",
+     "bgBroll": "menu board prices"
     }
    },
    {
@@ -1321,19 +1261,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "SO WHO",
-       "size": 150
-      },
-      {
-       "text": "*DECIDES*?",
-       "size": 230,
-       "mark": "red"
-      }
-     ],
-     "bgBroll": "menu board close up"
+     "type": "clip",
+     "broll": "menu board close up",
+     "tag": "SO WHO DECIDES?"
     }
    },
    {
@@ -1342,20 +1272,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "TRUE.",
-       "size": 150
-      },
-      {
-       "text": "AND *CONVENIENT*.",
-       "at": "convenient",
-       "size": 190,
-       "mark": "red"
-      }
-     ],
-     "bgBroll": "fast food counter"
+     "type": "clip",
+     "broll": "fast food counter",
+     "tag": "TRUE. AND CONVENIENT."
     }
    },
    {
@@ -1367,7 +1286,7 @@
      "type": "stat",
      "value": "-1%",
      "label": "Global same-store sales",
-     "sub": "Q2 2024 · first drop since the pandemic",
+     "sub": "Q2 2024 \u00b7 first drop since the pandemic",
      "color": "red",
      "bgBroll": "empty restaurant tables"
     }
@@ -1382,7 +1301,8 @@
      "text": "These price increases disrupted long running value programs and led consumers to *reconsider* their buying habits.",
      "who": "Chris Kempczinski, McDonald's CEO",
      "kicker": "July 2024",
-     "hlAt": "reconsider"
+     "hlAt": "reconsider",
+     "bgBroll": "conference call"
     }
    },
    {
@@ -1409,7 +1329,8 @@
       {
        "type": "stat",
        "value": "$5 MEAL DEAL",
-       "label": "Summer 2024"
+       "label": "Summer 2024",
+       "bgBroll": "burger meal deal"
       },
       {
        "cue": "In September",
@@ -1465,7 +1386,8 @@
      "text": "That absolutely is shaping *value perceptions* in a negative way.",
      "who": "Chris Kempczinski, McDonald's CEO",
      "kicker": "September 2025",
-     "hlAt": "value"
+     "hlAt": "value",
+     "bgBroll": "receipt close up"
     }
    },
    {
@@ -1485,19 +1407,9 @@
     "on_screen": "",
     "chapter": "The verdict",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "SO WHO MADE IT",
-       "size": 140
-      },
-      {
-       "text": "*EXPENSIVE*?",
-       "size": 230,
-       "mark": "red"
-      }
-     ],
-     "bgBroll": "fast food sign"
+     "type": "clip",
+     "broll": "fast food sign",
+     "tag": "SO WHO MADE IT EXPENSIVE?"
     }
    },
    {
@@ -1532,7 +1444,8 @@
        "owned": "off the top"
       }
      ],
-     "tag": "Who carries what"
+     "tag": "Who carries what",
+     "bgBroll": "three people line"
     }
    },
    {
@@ -1564,7 +1477,8 @@
        "prefix": "$",
        "at": "Margin"
       }
-     ]
+     ],
+     "bgBroll": "financial chart"
     }
    },
    {
@@ -1573,20 +1487,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "THE BURGER",
-       "size": 150
-      },
-      {
-       "text": "PAYS THE *RENT*",
-       "at": "pays the rent",
-       "size": 210,
-       "mark": "red"
-      }
-     ],
-     "bgBroll": "burger dramatic close up"
+     "type": "clip",
+     "broll": "burger dramatic close up",
+     "tag": "THE BURGER PAYS THE RENT"
     }
    },
    {
@@ -1606,25 +1509,9 @@
     "on_screen": "",
     "chapter": "",
     "visual": {
-     "type": "text",
-     "lines": [
-      {
-       "text": "USE THE APP DEALS",
-       "at": "app",
-       "size": 120
-      },
-      {
-       "text": "GET THE VALUE MEALS",
-       "at": "value",
-       "size": 120
-      },
-      {
-       "text": "COMPARE *LOCATIONS*",
-       "at": "compare",
-       "size": 130
-      }
-     ],
-     "bgBroll": "phone app ordering"
+     "type": "clip",
+     "broll": "phone app ordering",
+     "tag": "USE THE APP DEALS GET THE VALUE MEALS CO"
     }
    },
    {

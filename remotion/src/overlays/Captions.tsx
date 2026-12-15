@@ -46,8 +46,8 @@ export const Captions = ({words, hookEnd, hidden}: {words: Word[]; hookEnd: numb
   if (page.hook) {
     // Hook: big kinetic words that punch in as they are spoken
     return (
-      <AbsoluteFill style={{justifyContent: "flex-end", alignItems: "center", paddingBottom: 150}}>
-        <div style={{display: "flex", gap: "0px 34px", flexWrap: "wrap", justifyContent: "center", maxWidth: 1500}}>
+      <AbsoluteFill style={{justifyContent: "flex-end", alignItems: "center", paddingBottom: 120}}>
+        <div style={{display: "flex", gap: "0px 26px", flexWrap: "wrap", justifyContent: "center", maxWidth: 1500}}>
           {page.words.map((w, i) => {
             const at = Math.round((w.start - page.start) * fps);
             const s = spring({frame: local - at, fps, config: {damping: 13, stiffness: 220, mass: 0.6}});
@@ -57,7 +57,7 @@ export const Captions = ({words, hookEnd, hidden}: {words: Word[]; hookEnd: numb
                 key={i}
                 style={{
                   fontFamily: F.display,
-                  fontSize: 132,
+                  fontSize: 100,   // andy 2026-12-15: captions a bit too big (was 132)
                   lineHeight: 1,
                   textTransform: "uppercase",
                   color: active ? C.gold : C.ink,
@@ -99,7 +99,7 @@ export const Captions = ({words, hookEnd, hidden}: {words: Word[]; hookEnd: numb
               style={{
                 fontFamily: F.sans,
                 fontWeight: 900,
-                fontSize: 58,
+                fontSize: 46,   // was 58
                 letterSpacing: -0.5,
                 color: active ? "#111" : C.ink,
                 backgroundColor: active ? C.gold : "transparent",
