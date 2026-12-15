@@ -76,7 +76,15 @@ def riser(length: float = 1.6) -> np.ndarray:
     return ((tone + noise) * (t / length) ** 2 * 0.5).astype(np.float32)
 
 
-SFX = {"whoosh": whoosh, "pop": pop, "impact": impact, "riser": riser,
+def flick(length: float = 0.05) -> np.ndarray:
+    """A page riffling past: a tiny bright noise burst."""
+    n = int(length * SR)
+    noise = np.random.default_rng(4).standard_normal(n).astype(np.float32)
+    noise = np.diff(noise, prepend=0.0)          # brighter, papery
+    return (noise * np.exp(-np.arange(n) / SR * 90) * 0.18).astype(np.float32)
+
+
+SFX = {"whoosh": whoosh, "flick": flick, "pop": pop, "impact": impact, "riser": riser,
        "swish": lambda: whoosh(0.35) * 0.45}   # soft, for ordinary scene changes
 
 

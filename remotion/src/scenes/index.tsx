@@ -4,6 +4,7 @@ import {Bars, Brands, Chain, Donut, Empire, Ledger, LineChart, Timeline, Waffle}
 import {Chapter, Quote, Stat, Text, Title, Versus} from "./cards";
 import {Clip, Collage, Photo} from "./media";
 import {MapScene} from "./map";
+import {Intro} from "./intro";
 
 const SCENES: Record<string, (p: SceneProps) => React.ReactElement> = {
   photo: Photo,
@@ -25,6 +26,7 @@ const SCENES: Record<string, (p: SceneProps) => React.ReactElement> = {
   line: LineChart,
   timeline: Timeline,
   map: MapScene,
+  intro: Intro,
 };
 
 export const SCENE_TYPES = Object.keys(SCENES);
