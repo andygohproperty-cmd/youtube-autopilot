@@ -3,6 +3,7 @@
 Sound effects are synthesised. Music: tracks no earlier video used, from assets/music/<mood>/*.mp3 or the
 Pixabay pool (assets/music/pixabay.json, none Content ID registered); generated music only if all are used up.
 """
+import json
 import random
 import subprocess
 from pathlib import Path
@@ -180,6 +181,10 @@ def music_credit(stem: str) -> str | None:
         for t in v if not k.startswith("_") else []:
             if f"pixabay-{t['id']}" == stem:
                 return f"{t['name']} by {t['by']} (Pixabay)"
+    from .musicplan import credit, load_index
+    for t in load_index():
+        if f"pixabay-{t['id']}" == stem:
+            return credit(t)
     return None
 
 
@@ -270,31 +275,135 @@ def music_bed(total: float, sections: list[float], prefer: str,
     return bed, sorted(set(used))
 
 
+# --- planned music (musicplan.py) ---------------------------------------------------
+
+def _load_stereo(path: Path) -> np.ndarray:
+    """Any audio file as (samples, 2) float32 at SR: music keeps its stereo width."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-ac", "2", "-ar", str(SR),
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).copy()
+
+
+def _ramp(x: np.ndarray, fin: float, fout: float) -> np.ndarray:
+    a, b = min(int(fin * SR), len(x)), min(int(fout * SR), len(x))
+    if a:
+        x[:a] *= np.linspace(0, 1, a)[:, None]
+    if b:
+        x[-b:] *= np.linspace(1, 0, b)[:, None]
+    return x
+
+
+def planned_bed(cues: list, total: float) -> tuple[np.ndarray, list[str]]:
+    """Render musicplan cues: each track at equal loudness, cut where the plan says (downbeats, section
+    starts), hard in, faded out at chapter seams, looped back to a section start only if it runs out."""
+    from .musicplan import stem
+    n = int(total * SR)
+    bed = np.zeros((n, 2), dtype=np.float32)
+    used: list[str] = []
+    for c in cues:
+        path = _fetch_pixabay({"id": c.track["id"], "url": c.track["url"]})
+        if path is None:
+            continue
+        audio = _load_stereo(path)
+        body = audio[int(len(audio) * 0.2): int(len(audio) * 0.8)]
+        audio *= 0.1 / (float(np.sqrt(np.mean(body ** 2))) + 1e-9)        # equal loudness across tracks
+        need = int((c.end - c.at) * SR)
+        piece = audio[int(c.src * SR):]
+        jump = int((c.loops[0] if c.loops else 0.0) * SR)
+        xf = int(0.03 * SR)
+        while len(piece) < need and len(audio) - jump > xf * 2:       # loop on a section start
+            nxt = audio[jump:].copy()
+            nxt[:xf] *= np.linspace(0, 1, xf)[:, None]
+            piece[-xf:] *= np.linspace(1, 0, xf)[:, None]
+            piece = np.concatenate([piece[:-xf], piece[-xf:] + nxt[:xf], nxt[xf:]])
+        piece = _ramp(piece[:need].copy(), c.fade_in, c.fade_out) * (10 ** (c.gain_db / 20))
+        i = int(c.at * SR)
+        piece = piece[: n - i]
+        bed[i:i + len(piece)] += piece
+        used.append(stem(c.track))
+    return bed, used
+
+
+def _duck_gains(voice: np.ndarray, n: int) -> tuple[np.ndarray, np.ndarray]:
+    """Per-sample music gain and speech weight: down fast when the narrator talks (80 ms), back up slowly
+    in pauses (400 ms), and held through gaps under 0.3 s so the bed doesn't pump between words."""
+    hop = SR // 100                                     # 10 ms control rate
+    frames = n // hop + 1
+    v = np.zeros(frames * hop, dtype=np.float32)
+    v[: len(voice)] = voice[: frames * hop]
+    env = np.sqrt((v.reshape(frames, hop) ** 2).mean(axis=1))
+    talk = env > 0.02
+    hold = 30
+    held = talk.copy()
+    for k in range(1, hold + 1):
+        held[k:] |= talk[:-k]
+    target = held.astype(np.float32)
+    w = np.zeros(frames, dtype=np.float32)
+    a_dn, a_up = 1 - np.exp(-1 / 8), 1 - np.exp(-1 / 40)    # 80 ms attack, 400 ms release
+    cur = 0.0
+    for k in range(frames):
+        t = target[k]
+        cur += (t - cur) * (a_dn if t > cur else a_up)
+        w[k] = cur
+    weight = np.repeat(w, hop)[:n]
+    return weight, env
+
+
 # --- mix -------------------------------------------------------------------------
 
+BODY_UNDER_VOICE_DB = -19.0   # music under speech vs the voice's speech RMS (refs: ~25-27 dB peak-to-bed gap)
+GAP_LIFT_DB = 6.0             # how far the bed comes back up in pauses and chapter cards
+MID_DIP_DB = 3.0              # extra cut of the music's 300 Hz-4 kHz band while the narrator talks
+
+
 def mix(narration: Path, cues: list[tuple[float, str]], sections: list[float], prefer: str,
-        dest: Path, music_level: float = 0.25, avoid: set[str] = frozenset()) -> list[str]:
-    """Write the final stereo mix; returns the music used (see music_bed)."""
+        dest: Path, music_level: float = 0.25, avoid: set[str] = frozenset(),
+        blocks: list[tuple[float, str]] | None = None, seed: str = "") -> list[str]:
+    """Write the final stereo mix; returns the music used (see music_bed / planned_bed).
+
+    With `blocks` ([(start, mood)] for the hook and each chapter) and a measured library
+    (assets/music/index.json), music follows musicplan.py: a new track per chapter, seams with a short
+    silence, the last track back-timed to end the video. Otherwise the older one-track-per-section bed."""
     voice = _load(narration)
     total = len(voice) / SR + 1.0
     n = int(total * SR)
     out_voice = np.zeros(n, dtype=np.float32)
     out_voice[: len(voice)] = voice / (np.abs(voice).max() + 1e-9) * 0.85
 
-    bed, used = music_bed(total, sections, prefer, avoid)
-    # Duck the music under speech: 50 ms envelope, smoothed, gain 1.0 -> 0.35 while talking.
-    win = int(0.05 * SR)
-    env = np.sqrt(np.convolve(out_voice ** 2, np.ones(win) / win, mode="same"))
-    talking = (env > 0.02).astype(np.float32)
-    smooth = int(0.25 * SR)
-    talking = np.convolve(talking, np.ones(smooth) / smooth, mode="same")
-    # Set the bed relative to the voice, not to its own peak (andy 2026-12-15: music was fighting the voice).
-    # music_level is the bed's loudness vs the voice in the gaps (0.25 = -12 dB); under speech it drops a
-    # further 0.3x (about -22 dB in all), the usual documentary balance.
-    spoken = out_voice[talking > 0.5]
-    voice_rms = float(np.sqrt(np.mean(spoken ** 2))) if spoken.size else 0.1
-    bed_rms = float(np.sqrt(np.mean(bed ** 2))) + 1e-9
-    bed *= (voice_rms / bed_rms) * music_level * (1.0 - 0.7 * np.clip(talking, 0, 1))
+    planned = []
+    if blocks:
+        from . import musicplan
+        planned = musicplan.plan(blocks, total, set(avoid), seed)
+        if planned:
+            (dest.parent / "music-plan.json").write_text(json.dumps(musicplan.describe(planned), indent=1))
+    if planned:
+        bed, used = planned_bed(planned, total)
+        weight, _ = _duck_gains(out_voice, n)
+        spoken = out_voice[weight > 0.5]
+        voice_rms = float(np.sqrt(np.mean(spoken ** 2))) if spoken.size else 0.1
+        # Bed level: the body's music (no hook boost) sits BODY_UNDER_VOICE_DB under speech.
+        body = bed[int(blocks[1][0] * SR):] if len(blocks) > 1 else bed
+        body = body[np.abs(body).max(axis=1) > 1e-4]
+        bed_rms = float(np.sqrt(np.mean(body ** 2))) if body.size else 0.1
+        under = voice_rms / (bed_rms + 1e-9) * 10 ** (BODY_UNDER_VOICE_DB / 20)
+        g = under * (1 + (10 ** (GAP_LIFT_DB / 20) - 1) * (1 - weight))
+        from scipy.signal import butter, sosfiltfilt
+        sos = butter(2, [300, 4000], btype="bandpass", fs=SR, output="sos")
+        mid = sosfiltfilt(sos, bed, axis=0).astype(np.float32)
+        dip = 1 - 10 ** (-MID_DIP_DB / 20)
+        bed = (bed - mid * (dip * weight)[:, None]) * g[:, None]
+    else:
+        mono, used = music_bed(total, sections, prefer, avoid)
+        win = int(0.05 * SR)
+        env = np.sqrt(np.convolve(out_voice ** 2, np.ones(win) / win, mode="same"))
+        talking = (env > 0.02).astype(np.float32)
+        smooth = int(0.25 * SR)
+        talking = np.convolve(talking, np.ones(smooth) / smooth, mode="same")
+        spoken = out_voice[talking > 0.5]
+        voice_rms = float(np.sqrt(np.mean(spoken ** 2))) if spoken.size else 0.1
+        bed_rms = float(np.sqrt(np.mean(mono ** 2))) + 1e-9
+        mono *= (voice_rms / bed_rms) * music_level * (1.0 - 0.7 * np.clip(talking, 0, 1))
+        bed = np.stack([mono, mono], axis=1)
 
     fx = np.zeros(n, dtype=np.float32)
     for t, name in cues:
@@ -303,13 +412,13 @@ def mix(narration: Path, cues: list[tuple[float, str]], sections: list[float], p
         s = s[: n - i]
         fx[i:i + len(s)] += s * 0.6
 
-    master = out_voice + bed + fx
+    master = bed + (out_voice + fx)[:, None]
     peak = np.abs(master).max()
     if peak > 0.98:
         master *= 0.98 / peak
-    sf.write(dest, np.stack([master, master], axis=1), SR)
+    sf.write(dest, master, SR)
     loudnorm(dest)
-    return used
+    return sorted(set(used))
 
 
 def loudnorm(path: Path, target: float = -14.0) -> None:

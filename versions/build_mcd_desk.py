@@ -47,8 +47,19 @@ def clip(q, tag=None):
 
 
 SEG = []
+# Music mood per chapter (autopilot/musicplan.py): tension cold open, light set-up, vintage groove for the
+# 1955 story, driving electronic for the mechanism, tension for the money trail, dark for the fallout,
+# a build for the verdict.
+MUSIC = {"": "tension_pulse", "The official story": "curious_light", "The landlord": "groove_beat",
+         "The money machine": "synth_retro", "Follow your ten dollars": "tension_pulse",
+         "The breaking point": "dark_ambient", "The verdict": "cinematic_build"}
+
+
 def seg(narration, visual, broll="fast food restaurant", chapter=""):
-    SEG.append({"narration": narration, "broll_query": broll, "on_screen": "", "chapter": chapter, "visual": visual})
+    s = {"narration": narration, "broll_query": broll, "on_screen": "", "chapter": chapter, "visual": visual}
+    if chapter or not SEG:
+        s["music"] = MUSIC[chapter]
+    SEG.append(s)
 
 
 # ===== HOOK (scene first, answer withheld) =========================================

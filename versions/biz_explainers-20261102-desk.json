@@ -52,7 +52,8 @@
        "broll": "fast food menu board"
       }
      ]
-    }
+    },
+    "music": "tension_pulse"
    },
    {
     "narration": "A Big Mac meal. Eighteen dollars.",
@@ -338,7 +339,8 @@
        "color": "red"
       }
      ]
-    }
+    },
+    "music": "curious_light"
    },
    {
     "narration": "Beef. Buns. Paper cups. Wages. And that part is true.",
@@ -745,7 +747,8 @@
        ]
       }
      ]
-    }
+    },
+    "music": "groove_beat"
    },
    {
     "narration": "The McDonald brothers had invented the fast system in California. Kroc had the rights to sell it. By the late fifties, his company is selling franchises across America.",
@@ -1365,7 +1368,8 @@
        ]
       }
      ]
-    }
+    },
+    "music": "synth_retro"
    },
    {
     "narration": "And in its main markets, McDonald's owns about eighty percent of the buildings, and more than half of the land.",
@@ -1876,7 +1880,8 @@
        "at": "running"
       }
      ]
-    }
+    },
+    "music": "tension_pulse"
    },
    {
     "narration": "Let's follow ten dollars you spend at the counter.",
@@ -2321,7 +2326,8 @@
        ]
       }
      ]
-    }
+    },
+    "music": "dark_ambient"
    },
    {
     "narration": "Then, in July twenty twenty-four, McDonald's sales fell around the world for the first time since the pandemic.",
@@ -2662,7 +2668,8 @@
        "color": "gold"
       }
      ]
-    }
+    },
+    "music": "cinematic_build"
    },
    {
     "narration": "Not mostly to the owner. Not to the cook. A slice comes off the top first, every single time, whatever the meal costs.",
