@@ -124,7 +124,31 @@ def tick(length: float = 1.2) -> np.ndarray:
     return out
 
 
-SFX = {"whoosh": whoosh, "flick": flick, "pop": pop, "impact": impact, "riser": riser,
+def swell(length: float = 1.74) -> np.ndarray:
+    """Cinematic build into the flip-book title (andy 2026-12-16: "a more cinematic music entry"):
+    a sub drone and a reversed-cymbal swell that peak at the end."""
+    t = np.arange(int(length * SR)) / SR
+    k = t / length
+    drone = (np.sin(2 * np.pi * 41 * t) + 0.5 * np.sin(2 * np.pi * 61.5 * t)) * k ** 2.2 * 0.35
+    air = np.diff(np.random.default_rng(7).standard_normal(len(t)), prepend=0.0) * np.clip((t - 0.4) / (length - 0.4), 0, 1) ** 3 * 0.18
+    return np.tanh((drone + air) * 1.3).astype(np.float32) / 1.3
+
+
+def braam(length: float = 4.0) -> np.ndarray:
+    """The hit when the channel name lands: detuned low saws + sub boom, long tail."""
+    t = np.arange(int(length * SR)) / SR
+    saw = sum(a * (2 * ((f * t) % 1.0) - 1) for f, a in ((55, 1.0), (55.6, 0.8), (110, 0.6), (82.4, 0.5), (164.8, 0.25)))
+    y, out = 0.0, np.empty(len(t), dtype=np.float32)
+    for i, v in enumerate(saw):      # one-pole low-pass: dark, cinematic
+        y += 0.06 * (v - y)
+        out[i] = y
+    out *= (1 - np.exp(-t * 60)) * np.exp(-t * 0.9) * 0.32
+    boom = np.sin(2 * np.pi * np.cumsum(60 * np.exp(-t * 4) + 32) / SR) * np.exp(-t * 2.2) * 0.7
+    click = np.random.default_rng(8).standard_normal(len(t)) * np.exp(-t * 80) * 0.2
+    return (np.tanh((out + boom + click) * 1.3) / 1.3).astype(np.float32)
+
+
+SFX = {"whoosh": whoosh, "swell": swell, "braam": braam, "flick": flick, "pop": pop, "impact": impact, "riser": riser,
        "swish": lambda: whoosh(0.35) * 0.45,   # soft, for ordinary scene changes
        "thud": thud, "paper": paper, "drop": drop, "tick": tick,
        "rise": lambda: whoosh(0.3) * 0.55}     # evidence desk (remotion/src/scenes/desk.tsx)

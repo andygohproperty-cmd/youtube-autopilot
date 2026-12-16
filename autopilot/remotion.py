@@ -386,11 +386,11 @@ def _intro(assets: Assets, scenes: list[dict], channel: Channel, length: float) 
     # same pacing as remotion/src/scenes/intro.tsx: a paper flick on every page, a riser into the name
     frames, n = round(length * reveal * FPS), len(pages)
     w = [1 / (1 + i * 0.22) for i in range(n)]
-    acc, cues = 0.0, [(0.0, "riser")]
+    acc, cues = 0.0, [(0.0, "swell")]
     for x in w:
         cues.append((acc / FPS, "flick"))
         acc += x / sum(w) * frames
-    cues += [(length * reveal - 0.03, "impact"), (length - 0.25, "whoosh")]
+    cues += [(length * reveal - 0.03, "braam")]
     return scene, cues
 
 
@@ -455,7 +455,7 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
     if intro:
         scene, fx = _intro(assets, scenes, channel, intro)
         scenes.insert(0, scene)
-        cues += fx + [(intro, "impact")]
+        cues += fx
         quiet.append([0.0, intro])
         cuts.append(intro)
     props = {
