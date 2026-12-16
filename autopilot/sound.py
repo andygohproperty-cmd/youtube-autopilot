@@ -1,9 +1,11 @@
-"""Audio mix: narration + ducked music bed + sparse sound effects, all built in numpy.
+"""Audio mix: narration + ducked music bed + sound effects, all built in numpy.
 
-Sound effects are synthesised. Music: tracks no earlier video used, from assets/music/<mood>/*.mp3 or the
+Sound effects come from assets/sfx (licence-checked Pixabay samples, see kit_fx and SFX_PLAN), with the
+older synthesised set as a fallback. Music: tracks no earlier video used, from assets/music/<mood>/*.mp3 or the
 Pixabay pool (assets/music/pixabay.json, none Content ID registered); generated music only if all are used up.
 """
 import json
+import os
 import random
 import subprocess
 from pathlib import Path
@@ -152,7 +154,151 @@ def braam(length: float = 4.0) -> np.ndarray:
 SFX = {"whoosh": whoosh, "swell": swell, "braam": braam, "flick": flick, "pop": pop, "impact": impact, "riser": riser,
        "swish": lambda: whoosh(0.35) * 0.45,   # soft, for ordinary scene changes
        "thud": thud, "paper": paper, "drop": drop, "tick": tick,
-       "rise": lambda: whoosh(0.3) * 0.55}     # evidence desk (remotion/src/scenes/desk.tsx)
+       "rise": lambda: whoosh(0.3) * 0.55, "cash": pop}     # evidence desk (remotion/src/scenes/desk.tsx)
+
+
+# --- sample-based effects (deep study 2026-12-16, research/deep-round-2/sfx) ---------------
+#
+# What the measured channels and editor tutorials agree on, as rules:
+#  * one sound per visual event, literal to what moves (paper for paper, shutter for a photo, cash for a price);
+#  * the sample's PEAK lands on the visual's peak frame (risers/swells end exactly on their hit);
+#  * big moments are layered low + mid (boom + sub drop, stamp + low knock); small ones are one quiet layer;
+#  * whooshes ~10-16 dB under the voice, small UI/paper sounds ~16-20 dB under, hits up to voice level in gaps;
+#  * effects under speech sit lower than effects in pauses; the hook is a little louder and denser than the body;
+#  * never the same sample twice in a row (variants + +-1 semitone + +-1 dB jitter), and no pile-ups:
+#    small sounds keep 0.45 s apart.
+
+# event -> layers: (family, dB vs voice loudness, minor?). Families are folders of assets/sfx.
+SFX_PLAN = {
+    "impact": [("impact_boom", -4.0, False), ("sub_drop", -12.0, False)],
+    "braam":  [("bass_boom", -3.0, False), ("impact_boom", -10.0, False)],
+    "thud":   [("stamp", -5.0, False), ("impact_boom", -15.0, False)],
+    "whoosh": [("whoosh", -9.0, False)],
+    "swish":  [("swoosh_soft", -15.0, True)],
+    "rise":   [("swipe_ui", -17.0, True)],
+    "swell":  [("reverse_swell", -7.0, False)],
+    "riser":  [("riser", -9.0, False)],
+    "paper":  [("paper", -14.0, True)],
+    "flick":  [("paper", -19.0, False)],
+    "drop":   [("camera", -18.0, True)],
+    "pop":    [("pop", -17.0, True)],
+    "cash":   [("cash", -15.0, True)],
+    "coin":   [("coin", -16.0, True)],
+    "tick":   [("typing", -21.0, False)],
+    "click":  [("click", -18.0, True)],
+    "ding":   [("notification", -17.0, True)],
+    "glitch": [("glitch", -14.0, False)],
+    "gasp":   [("crowd_gasp", -16.0, False)],
+}
+SFX_LEN = {"tick": 1.2, "flick": 0.3}          # sounds cut to the visual's length
+SFX_LANDS = {"swell": 1.74}                    # cue = where the build starts; its peak lands this much later
+UNDER_SPEECH_DB = -3.0
+HOOK_DB = 2.0
+MINOR_GAP = 0.45
+BIG = ("impact", "braam", "thud")
+HIT_PEAK = 0.8                                 # no single layer peaks over the voice (0.85)
+
+
+def _kit() -> dict[str, list[dict]]:
+    f = ASSETS_DIR / "sfx" / "index.json"
+    if not f.exists():
+        return {}
+    fams: dict[str, list[dict]] = {}
+    for s in json.loads(f.read_text())["sounds"]:
+        if s.get("use", True):
+            fams.setdefault(s["family"], []).append(s)
+    return fams
+
+
+def _loudness(x: np.ndarray) -> float:
+    """Mean K-weighted loudness (LUFS-ish) of a mono signal's loud part."""
+    from scipy.signal import lfilter
+    y = lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1.0, -1.69065929318241, 0.73248077421585], x)
+    y = lfilter([1.0, -2.0, 1.0], [1.0, -1.99004745483398, 0.99007225036621], y)
+    w = int(0.4 * SR)
+    p = np.convolve(y ** 2, np.ones(w) / w, mode="valid")[::SR // 10] if len(y) > w else np.array([np.mean(y ** 2)])
+    loud = p[p > p.max() * 0.01]
+    return float(-0.691 + 10 * np.log10(np.mean(loud) + 1e-12))
+
+
+def kit_fx(cues: list[tuple[float, str]], n: int, voice: np.ndarray, weight: np.ndarray,
+           hook_end: float, seed: str) -> np.ndarray | None:
+    """Stereo effects track from assets/sfx following SFX_PLAN; None when the kit is missing."""
+    fams = _kit()
+    if not fams:
+        return None
+    rng = random.Random(seed)
+    voice_lufs = _loudness(voice[weight > 0.5]) if (weight > 0.5).any() else -20.0
+    # levels are set against the voice's momentary max (~3 dB over its mean loudness)
+    out = np.zeros((n, 2), dtype=np.float32)
+    last_pick: dict[str, str] = {}
+    last_minor = -9.0
+    cache: dict[str, np.ndarray] = {}
+    for t, name in sorted(cues):
+        plan = SFX_PLAN.get(name)
+        if not plan:
+            continue
+        if all(minor for _, _, minor in plan):
+            if t - last_minor < MINOR_GAP:
+                continue                                # no pile-ups of small sounds
+            last_minor = t
+        talking = weight[min(n - 1, max(0, int(t * SR)))] > 0.5
+        for fam, db, _ in plan:
+            pool = fams.get(fam) or []
+            if not pool:
+                continue
+            choices = [s for s in pool if s["file"] != last_pick.get(fam)] or pool
+            s = rng.choice(choices)
+            last_pick[fam] = s["file"]
+            if s["file"] not in cache:
+                cache[s["file"]] = _load_stereo(ASSETS_DIR / "sfx" / s["file"])
+            x = cache[s["file"]]
+            semis = rng.uniform(-1, 1) if fam not in ("notification", "ding", "cash", "coin") else 0.0
+            if abs(semis) > 0.05:                       # resample = pitch + speed, like a tape
+                k = 2 ** (semis / 12)
+                idx = np.arange(0, len(x) - 1, k)
+                x = np.stack([np.interp(idx, np.arange(len(x)), x[:, c]) for c in (0, 1)], axis=1).astype(np.float32)
+            else:
+                k = 1.0
+            peak = s["peak"] / k
+            if name in SFX_LEN:
+                m = int(SFX_LEN[name] * SR)
+                x = x[:m].copy()
+                f = min(len(x), int(0.15 * SR))
+                x[-f:] *= np.linspace(1, 0, f)[:, None]
+                peak = 0.0
+            g_db = db + rng.uniform(-1, 1)
+            if talking and name not in BIG:
+                g_db += UNDER_SPEECH_DB
+            if t < hook_end and name not in BIG:
+                g_db += HOOK_DB
+            gain = 10 ** ((voice_lufs + 3.0 + g_db + 14.0) / 20)      # kit files sit at -14 momentary max
+            gain = min(gain, HIT_PEAK / (float(np.abs(x).max()) + 1e-9))
+            pan = rng.uniform(-0.35, 0.35) if fam in ("whoosh", "swoosh_soft", "swipe_ui") else rng.uniform(-0.1, 0.1)
+            lr = np.array([np.sqrt(0.5 - pan / 2), np.sqrt(0.5 + pan / 2)], dtype=np.float32) * np.sqrt(2)
+            at = t
+            if name in SFX_LANDS:                       # a build peaks on the next big hit, if there is one
+                hits = [c for c, nm in cues if nm in ("braam", "impact") and t < c < t + 6]
+                at = min(hits) if hits else t + SFX_LANDS[name]
+            i = int((at - peak) * SR)
+            if i < 0:
+                x, i = x[-i:], 0
+            x = x[: n - i]
+            out[i:i + len(x)] += x * gain * lr
+    return out
+
+
+def legacy_fx(cues: list[tuple[float, str]], n: int) -> np.ndarray:
+    """The synthesised effects this pipeline used before the sample kit (mono)."""
+    fx = np.zeros(n, dtype=np.float32)
+    for t, name in cues:
+        if name not in SFX:
+            continue
+        s = SFX[name]()
+        i = int(max(0.0, t) * SR)
+        s = s[: n - i]
+        fx[i:i + len(s)] += s * 0.6
+    return fx
 
 
 # --- music -----------------------------------------------------------------------
@@ -405,14 +551,23 @@ def mix(narration: Path, cues: list[tuple[float, str]], sections: list[float], p
         mono *= (voice_rms / bed_rms) * music_level * (1.0 - 0.7 * np.clip(talking, 0, 1))
         bed = np.stack([mono, mono], axis=1)
 
-    fx = np.zeros(n, dtype=np.float32)
-    for t, name in cues:
-        s = SFX[name]()
-        i = int(max(0.0, t) * SR)
-        s = s[: n - i]
-        fx[i:i + len(s)] += s * 0.6
+    hook_end = blocks[1][0] if blocks and len(blocks) > 1 else 30.0
+    weight, _ = _duck_gains(out_voice, n)
+    fx = kit_fx(cues, n, out_voice, weight, hook_end, seed or "fx")
+    if fx is None:                                  # no assets/sfx: the older synthesised set
+        fx = np.repeat(legacy_fx(cues, n)[:, None], 2, axis=1)
 
-    master = bed + (out_voice + fx)[:, None]
+    stems = os.environ.get("SFX_STEMS")
+    if stems:                                       # A/B listening: same voice and music, old vs new effects
+        d = Path(stems)
+        d.mkdir(parents=True, exist_ok=True)
+        sf.write(d / "voice.flac", out_voice, SR)
+        sf.write(d / "music.flac", bed, SR)
+        sf.write(d / "fx.flac", fx, SR)
+        sf.write(d / "fx-legacy.flac", legacy_fx(cues, n), SR)
+        (d / "cues.json").write_text(json.dumps([[round(t, 3), name] for t, name in cues]))
+
+    master = bed + out_voice[:, None] + fx
     peak = np.abs(master).max()
     if peak > 0.98:
         master *= 0.98 / peak

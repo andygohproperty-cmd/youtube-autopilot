@@ -118,8 +118,10 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
-          python -m autopilot.run produce --plan-file "versions/${{ matrix.file }}" --review
           name=$(basename "${{ matrix.file }}" .json)
+          # *-sfx-preview plans keep voice / music / effects stems for an old-vs-new effects A/B
+          case "$name" in *sfx-preview*) export SFX_STEMS="$PWD/stems/$name";; esac
+          python -m autopilot.run produce --plan-file "versions/${{ matrix.file }}" --review
           d=$(dirname "$(ls -t out/*/*/upload.json | head -1)")
           mkdir -p review && cp -r "$d" "review/$name"
       - name: Keep the render for upload after review
@@ -140,6 +142,7 @@ jobs:
           git config user.name "autopilot"; git config user.email "autopilot@users.noreply.github.com"
           git fetch -q origin previews && git worktree add -q -B previews /tmp/pv origin/previews
           cp "/tmp/$name.mp4" /tmp/pv/
+          if [ -d "stems/$name" ]; then mkdir -p "/tmp/pv/$name-stems" && cp stems/$name/* "/tmp/pv/$name-stems/"; fi
           for t in thumbnail thumbnail-b; do [ -f "review/$name/$t.jpg" ] && cp "review/$name/$t.jpg" "/tmp/pv/$name-$t.jpg"; done
           cd /tmp/pv && git add "$name"* && git commit -qm "preview: $name"
           for i in 1 2 3 4 5; do git pull -q --rebase origin previews 2>/dev/null; git push -q origin previews && break; sleep $((i * 5)); done

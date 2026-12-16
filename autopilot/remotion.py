@@ -322,7 +322,7 @@ def _said(words: list[dict], key: str, after: float) -> float | None:
 
 
 DESK_SFX = {"photo": "drop", "clip": "drop", "headline": "paper", "receipt": "paper", "note": "paper", "card": "paper",
-            "stamp": "thud", "price": "pop", "word": "rise", "count": "tick", "string": "swish", "arrow": "swish",
+            "stamp": "thud", "price": "cash", "word": "rise", "count": "tick", "string": "swish", "arrow": "swish",
             "logo": "pop"}
 
 
@@ -410,7 +410,8 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
                 hook_end = t
                 scenes.append({"type": "title", "start": t, "end": t + TITLE_CARD, "channel": channel.name.upper(),
                                "lines": _title_lines(title)})
-                cues += [(t - 0.2, "whoosh"), (t + 0.1, "impact")]
+                # the one riser of the video: it peaks as the title slams in (Magnates/LA hook -> title)
+                cues += [(t + 0.1, "riser"), (t - 0.2, "whoosh"), (t + 0.1, "impact")]
                 quiet.append([t, t + TITLE_CARD])
                 start = t + TITLE_CARD
             card_end = min(start + CHAPTER_CARD, end - 1.0)
