@@ -168,27 +168,29 @@ SFX = {"whoosh": whoosh, "swell": swell, "braam": braam, "flick": flick, "pop": 
 #  * never the same sample twice in a row (variants + +-1 semitone + +-1 dB jitter), and no pile-ups:
 #    small sounds keep 0.45 s apart.
 
-# event -> layers: (family, dB vs voice loudness, minor?). Families are folders of assets/sfx.
+# event -> layers: (family, peak dB vs the voice's peak, minor?). Families are folders of assets/sfx.
+# Peak offsets are what the reference videos show on a spectrogram: hits ~2 dB under the voice, whooshes ~8,
+# paper/camera/cash ~13-14, ticks ~17.
 SFX_PLAN = {
-    "impact": [("impact_boom", -4.0, False), ("sub_drop", -12.0, False)],
-    "braam":  [("bass_boom", -3.0, False), ("impact_boom", -10.0, False)],
-    "thud":   [("stamp", -5.0, False), ("impact_boom", -15.0, False)],
-    "whoosh": [("whoosh", -9.0, False)],
-    "swish":  [("swoosh_soft", -15.0, True)],
-    "rise":   [("swipe_ui", -17.0, True)],
-    "swell":  [("reverse_swell", -7.0, False)],
-    "riser":  [("riser", -9.0, False)],
-    "paper":  [("paper", -14.0, True)],
-    "flick":  [("paper", -19.0, False)],
-    "drop":   [("camera", -18.0, True)],
-    "pop":    [("pop", -17.0, True)],
-    "cash":   [("cash", -15.0, True)],
-    "coin":   [("coin", -16.0, True)],
-    "tick":   [("typing", -21.0, False)],
-    "click":  [("click", -18.0, True)],
-    "ding":   [("notification", -17.0, True)],
-    "glitch": [("glitch", -14.0, False)],
-    "gasp":   [("crowd_gasp", -16.0, False)],
+    "impact": [("impact_boom", -4.0, False), ("sub_drop", -11.0, False)],
+    "braam":  [("bass_boom", -4.0, False), ("impact_boom", -11.0, False)],
+    "thud":   [("stamp", -4.0, False), ("impact_boom", -12.0, False)],
+    "whoosh": [("whoosh", -8.0, False)],
+    "swish":  [("swoosh_soft", -12.0, True)],
+    "rise":   [("swipe_ui", -14.0, True)],
+    "swell":  [("reverse_swell", -6.0, False)],
+    "riser":  [("riser", -10.0, False)],
+    "paper":  [("paper", -13.0, True)],
+    "flick":  [("paper", -16.0, False)],
+    "drop":   [("camera", -14.0, True)],
+    "pop":    [("pop", -14.0, True)],
+    "cash":   [("cash", -13.0, True)],
+    "coin":   [("coin", -14.0, True)],
+    "tick":   [("typing", -19.0, False)],
+    "click":  [("click", -15.0, True)],
+    "ding":   [("notification", -14.0, True)],
+    "glitch": [("glitch", -12.0, False)],
+    "gasp":   [("crowd_gasp", -14.0, False)],
 }
 SFX_LEN = {"tick": 1.2, "flick": 0.3}          # sounds cut to the visual's length
 SFX_LANDS = {"swell": 1.74}                    # cue = where the build starts; its peak lands this much later
@@ -210,17 +212,6 @@ def _kit() -> dict[str, list[dict]]:
     return fams
 
 
-def _loudness(x: np.ndarray) -> float:
-    """Mean K-weighted loudness (LUFS-ish) of a mono signal's loud part."""
-    from scipy.signal import lfilter
-    y = lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1.0, -1.69065929318241, 0.73248077421585], x)
-    y = lfilter([1.0, -2.0, 1.0], [1.0, -1.99004745483398, 0.99007225036621], y)
-    w = int(0.4 * SR)
-    p = np.convolve(y ** 2, np.ones(w) / w, mode="valid")[::SR // 10] if len(y) > w else np.array([np.mean(y ** 2)])
-    loud = p[p > p.max() * 0.01]
-    return float(-0.691 + 10 * np.log10(np.mean(loud) + 1e-12))
-
-
 def kit_fx(cues: list[tuple[float, str]], n: int, voice: np.ndarray, weight: np.ndarray,
            hook_end: float, seed: str) -> np.ndarray | None:
     """Stereo effects track from assets/sfx following SFX_PLAN; None when the kit is missing."""
@@ -228,8 +219,7 @@ def kit_fx(cues: list[tuple[float, str]], n: int, voice: np.ndarray, weight: np.
     if not fams:
         return None
     rng = random.Random(seed)
-    voice_lufs = _loudness(voice[weight > 0.5]) if (weight > 0.5).any() else -20.0
-    # levels are set against the voice's momentary max (~3 dB over its mean loudness)
+    vpeak = float(np.abs(voice).max()) or 0.85
     out = np.zeros((n, 2), dtype=np.float32)
     last_pick: dict[str, str] = {}
     last_minor = -9.0
@@ -272,7 +262,7 @@ def kit_fx(cues: list[tuple[float, str]], n: int, voice: np.ndarray, weight: np.
                 g_db += UNDER_SPEECH_DB
             if t < hook_end and name not in BIG:
                 g_db += HOOK_DB
-            gain = 10 ** ((voice_lufs + 3.0 + g_db + 14.0) / 20)      # kit files sit at -14 momentary max
+            gain = vpeak * 10 ** (g_db / 20) / (float(np.abs(x).max()) + 1e-9)
             gain = min(gain, HIT_PEAK / (float(np.abs(x).max()) + 1e-9))
             pan = rng.uniform(-0.35, 0.35) if fam in ("whoosh", "swoosh_soft", "swipe_ui") else rng.uniform(-0.1, 0.1)
             lr = np.array([np.sqrt(0.5 - pan / 2), np.sqrt(0.5 + pan / 2)], dtype=np.float32) * np.sqrt(2)
@@ -285,7 +275,8 @@ def kit_fx(cues: list[tuple[float, str]], n: int, voice: np.ndarray, weight: np.
                 x, i = x[-i:], 0
             x = x[: n - i]
             out[i:i + len(x)] += x * gain * lr
-    return out
+    c = vpeak * 0.85                                # stacked layers never poke over the voice: soft clip
+    return (np.tanh(out / c) * c).astype(np.float32)
 
 
 def legacy_fx(cues: list[tuple[float, str]], n: int) -> np.ndarray:
