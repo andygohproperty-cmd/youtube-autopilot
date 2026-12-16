@@ -39,7 +39,9 @@ blurred background.
 Map views: world, europe, italy, north_italy, usa, atlantic, australia, france_italy (or {center, scale}).
 Title and chapter cards are added automatically. Captions are timed per word by force-aligning the script to
 the narration (torchaudio MMS_FA, the WhisperX method; `autopilot/align.py`), falling back to faster-whisper,
-and run all the way; big kinetic captions in the hook. Commons photos under 2000 px wide are upscaled with
+and run all the way; big kinetic captions in the hook. Caption look: `caption_style` in the channel yaml
+(`legacy` default, or `clean` / `redbox` / `karaoke` from the Dec 2026 caption study, `remotion/src/overlays/CaptionStyles.tsx`;
+the new styles show figures as digits and hide while a stat/quote/title card is on screen). Commons photos under 2000 px wide are upscaled with
 Real-ESRGAN (`autopilot/upscale.py`). Sound: a whoosh + hit on title/chapter cards, a soft swish on other
 scene changes (at most one every 3.5 s), a pop on stats, and a low music bed (YouTube Audio Library tracks
 in `assets/music/<mood>/`, else original generated music). Set `FORCED_ALIGN=0` or `UPSCALE=0` to skip.

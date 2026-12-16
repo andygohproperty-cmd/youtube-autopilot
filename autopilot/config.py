@@ -38,6 +38,7 @@ class Channel:
     visual_theme: str = "dark"          # animated look: "dark" or "light" (cartoon)
     grade: str = "natural"              # stock footage colour: "natural", "cinematic" (dark, muted) or "bright"
     captions: str = "words"             # "words" (word-by-word burned in) or "none" (documentary look)
+    caption_style: str = "legacy"       # Remotion: legacy | clean | redbox | karaoke (research/deep-round-2 captions study)
     hook_captions: bool = True          # long videos: big kinetic captions until the first chapter, then a title card
     look: str = "full"                  # stock shots "full" frame, "collage" (framed photo on a tinted grid) or "collage-hook" (collage in the hook only)
     tint: str = "red"                   # collage background tint on segments with a key number

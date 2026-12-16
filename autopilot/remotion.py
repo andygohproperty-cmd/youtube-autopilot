@@ -321,6 +321,7 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
         "fps": FPS, "width": channel.size[0], "height": channel.size[1], "duration": round(total, 3), "title": title,
         "channel": channel.name.upper(), "hookEnd": round(hook_end if hook_end is not None else min(30.0, total), 3),
         "noCaptions": quiet, "scenes": scenes, "words": words, "cuts": cuts,
+        "captionStyle": channel.caption_style,
     }
     return props, cues, assets.credits
 

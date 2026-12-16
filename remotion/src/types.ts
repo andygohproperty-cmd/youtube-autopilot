@@ -20,4 +20,5 @@ export type DocProps = {
   scenes: Scene[];
   words: Word[];
   cuts: number[];         // times of hard cuts that get a flash/whoosh treatment
+  captionStyle?: "legacy" | "clean" | "redbox" | "karaoke";   // overlays/CaptionStyles.tsx; legacy = Captions.tsx
 };

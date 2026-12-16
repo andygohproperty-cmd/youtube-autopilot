@@ -3,6 +3,7 @@ import {C} from "./theme";
 import type {DocProps} from "./types";
 import {SceneView} from "./scenes";
 import {Captions} from "./overlays/Captions";
+import {StyledCaptions} from "./overlays/CaptionStyles";
 import {Grain, Vignette, CutFlash} from "./overlays/Film";
 
 const FADE = 4; // frames each scene overlaps the next, so cuts never show a black frame
@@ -25,7 +26,11 @@ export const Doc = (props: DocProps) => {
       <Vignette />
       <Grain />
       <CutFlash cuts={props.cuts} />
-      <Captions words={props.words} hookEnd={props.hookEnd} hidden={props.noCaptions} />
+      {props.captionStyle && props.captionStyle !== "legacy" ? (
+        <StyledCaptions words={props.words} scenes={props.scenes} hidden={props.noCaptions} style={props.captionStyle} />
+      ) : (
+        <Captions words={props.words} hookEnd={props.hookEnd} hidden={props.noCaptions} />
+      )}
       </div>
     </AbsoluteFill>
   );
