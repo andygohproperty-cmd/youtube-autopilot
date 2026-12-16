@@ -1,0 +1,65 @@
+name: Caption lab (30 s McDonald's clip)
+
+# Renders research/caption-lab/plan.json (the first 7 segments of the McDonald's video) and commits the
+# Remotion props, the run's assets and the finished clip back to this branch, so caption styles can be
+# rendered over the same picture and sound without re-running TTS and asset search.
+on:
+  push:
+    branches: [claude/project-thread-47m0na]
+    paths: ["research/caption-lab/plan.json", ".github/workflows/caption-lab.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Free runner disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts
+          python -m playwright install --with-deps chromium
+          pip install faster-whisper num2words
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torchvision==0.21.0 spandrel
+          cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Cache Chatterbox model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-v1
+      - name: Render
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python -m autopilot.run produce --plan-file research/caption-lab/plan.json --dry-run
+      - name: Commit the bundle to this branch
+        run: |
+          d=$(dirname "$(ls -t out/*/*/upload.json | head -1)")
+          b=research/caption-lab/bundle
+          rm -rf $b && mkdir -p $b/public/run
+          cp "$d/remotion-props.json" $b/
+          cp remotion/public/run/* $b/public/run/ || true
+          v="$d/$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['video'])" "$d/upload.json")"
+          ffmpeg -loglevel error -y -i "$v" -vf scale=1280:-2 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 192k $b/current-style.mp4
+          ffmpeg -loglevel error -y -i "$v" -vn -c:a aac -b:a 256k $b/audio.m4a
+          ls -la $b $b/public/run; du -sh $b
+          git config user.name "autopilot"
+          git config user.email "autopilot@users.noreply.github.com"
+          git add $b && git commit -qm "caption lab: 30 s McDonald's bundle"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin claude/project-thread-47m0na && git push -q origin HEAD:claude/project-thread-47m0na && break; sleep $((i * 5)); done

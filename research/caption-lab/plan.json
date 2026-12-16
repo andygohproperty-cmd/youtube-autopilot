@@ -1,0 +1,154 @@
+{
+ "channel": "biz_explainers",
+ "channel_overrides": {
+  "target_minutes": 0.55,
+  "min_minutes": 0,
+  "tts": "chatterbox",
+  "voice": "default",
+  "exaggeration": 0.6,
+  "speed": 1.0
+ },
+ "research_notes": "MCD 10-K FY2025: revenue $26,885M; franchised revenues $16,548M; company-operated sales $9,690M; franchised margins $13,930M vs company-operated margins $1,422M; operating income $12,393M, margin 46.1%; 45,356 restaurants ~95% franchised; owns ~56% of land and ~80% of buildings (consolidated markets); rent and royalties based on % of sales; 20-year terms. Rents $10.4B / royalties $6.0B / fees $0.1B (FourWeekMBA citing 10-K; sums to the 10-K total).\nErlinger open letter 29 May 2024: Big Mac avg $4.39 (2019) -> $5.29 (+21%); $18 meal at 1 of 13,700+ locations; franchisees own >95% US restaurants and set prices to cover supply chain, wage and inflation costs. CNBC/NBC paraphrase: average menu item up ~40% since 2019.\nHistory: 1940 San Bernardino; 1948 Speedee, 15c hamburger; 1954 Kroc (mixer salesman); 15 Apr 1955 Des Plaines; 1961 buyout $2.7M (McDonald's history). Handshake 1% royalty claim only from a nephew (Wikipedia Ray Kroc).\nSonneborn: ex-Tastee-Freez finance VP; Franchise Realty 1957; land on 10-year contract for deed, bank loan for building, lease at 40% markup + 5% of sales above base; Kroc autobiography 'beginning of real income'; >100 restaurants 1959, ~200 Aug 1960; 1961 $1.5M loan from three insurers for 22.5% equity (Restaurant Finance). 'Real estate business' line is from The Founder (2016). First president 1959, resigned 8 Jun 1967 over expansion vs recession (Wikipedia).\nFDD (Franchise Chatter Oct 2026): fee $45,000; investment $1,472,000-$2,807,000; royalty 4-5%; advertising >=4%; effective rent 0-33.37% (2025); avg franchised US sales $4,057,000; operating income before occupancy $864K at $3.4M (25.4%).\nRoyalty 4% -> 5% for new US/Canada restaurants from 1 Jan 2024; ~$36,000/yr on $3.6M (The Takeout).\nNOA survey (>100 franchisees, via Restaurant Business, Sept 2026): 95% profit fell Q1 2026; 97% plan not improving cash flow; ~8 in 10 cash flow can't cover reinvestment; 99% higher food/paper costs; remodel cycle 2027-28 $400K-$700K per store; Kempczinski 'They've got a lot of borrowing capacity still.'\nJuly 29 2024: global comps -1%, first since pandemic; Kempczinski quote on price increases (NRN). Sept 2 2025: Extra Value Meals ~15% off; lower-income visits down double digits industrywide Q2; 'That absolutely is shaping value perceptions in a negative way.' (Fortune).",
+ "plan": {
+  "title": "Why McDonald's Got So Expensive (Follow the Rent)",
+  "alt_titles": [
+   "McDonald's Is a Landlord That Sells Burgers",
+   "How McDonald's Really Makes Money (It's Not Burgers)"
+  ],
+  "description": "McDonald's collected $10.4 billion in rent in 2025, more than it made from royalties. This is how McDonald's really makes money as a landlord, why menu prices rose about 40% since 2019, and why I think the rent model explains who pays when prices go up.\n\nHow McDonald's makes money: from Harry Sonneborn's 1957 Franchise Realty idea to a company with a 46% operating margin, plus what franchise owners and customers say about the squeeze.\n\nChapters:\n0:00 Intro\n0:45 The milkshake salesman\n1:50 The landlord\n4:00 The money machine\n5:40 The franchisee's side\n7:30 The customer pays\n8:50 The verdict\n\nSources:\nhttps://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm\nhttps://fourweekmba.com/mcdonalds-revenue-breakdown/\nhttps://corporate.mcdonalds.com/corpmcd/our-stories/article/providing-meaningful-value-to-our-fans-with-a-side-of-facts.html\nhttps://www.nbcdfw.com/news/national-international/mcdonalds-exec-says-average-menu-item-costs-40-more-than-2019/3553945/\nhttps://corporate.mcdonalds.com/corpmcd/our-company/who-we-are/our-history\nhttps://en.wikipedia.org/wiki/Ray_Kroc\nhttps://en.wikipedia.org/wiki/Harry_J._Sonneborn\nhttps://www.restfinance.com/restaurant-finance-across-america/ray-kroc-not-the-founder-but-a-financial-engineer/article_a3d94b01-60db-5a81-9ac9-6e1ec10d8d28.html\nhttps://www.franchisechatter.com/2026/10/11/mcdonalds-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/\nhttps://thetakeout.com/mcdonalds-new-location-franchises-higher-royalty-fees-1850871196\nhttps://lexpress-franchise.com/en-us/news/mcdonalds-franchisees-flag-falling-profits-as-remodel-costs-loom/\nhttps://www.nrn.com/quick-service/consumer-pullback-turns-mcdonald-s-sales-negative-first-time-covid\nhttps://fortune.com/2025/09/02/mcdonalds-slashes-prices-extra-value-meals-lower-income-consumer\n\nNarration is AI-generated. Educational content and opinion only, not financial advice.",
+  "tags": [
+   "why is mcdonalds so expensive",
+   "mcdonalds real estate",
+   "how mcdonalds makes money",
+   "mcdonalds franchise",
+   "mcdonalds prices",
+   "harry sonneborn",
+   "ray kroc",
+   "franchise business model",
+   "business documentary",
+   "fast food prices"
+  ],
+  "thumbnail_text": "*$10.4B* IN RENT",
+  "thumbnail_segment": 0,
+  "alt_thumbnail_text": "NOT THE *BURGERS*",
+  "alt_thumbnail_segment": 2,
+  "segments": [
+   {
+    "narration": "Every time you buy a Big Mac, part of what you pay ends up as rent.",
+    "broll_query": "fast food restaurant night",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "fast food restaurant drive-thru night",
+     "move": "in",
+     "tag": "Where your money goes"
+    }
+   },
+   {
+    "narration": "Last year, McDonald's collected ten point four billion dollars of it.",
+    "broll_query": "money counting",
+    "on_screen": "$10.4B IN RENT",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$10.4 BILLION",
+     "label": "Rent collected by McDonald's, 2025",
+     "color": "red",
+     "bgBroll": "money counting machine"
+    }
+   },
+   {
+    "narration": "Not from selling burgers. From renting buildings to the people who sell the burgers.",
+    "broll_query": "burger on tray",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "hamburger close up",
+     "move": "in",
+     "tag": "Not the burgers"
+    }
+   },
+   {
+    "narration": "Meanwhile, the price of a Big Mac in the US went from about four thirty-nine in 2019 to five twenty-nine by 2024. That's McDonald's own number.",
+    "broll_query": "burger close up",
+    "on_screen": "+21%",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Average US Big Mac price",
+     "unit": "$",
+     "items": [
+      {
+       "label": "2019",
+       "value": 4.39,
+       "prefix": "$",
+       "at": "four thirty"
+      },
+      {
+       "label": "2024",
+       "value": 5.29,
+       "prefix": "$",
+       "color": "red",
+       "at": "five twenty"
+      }
+     ],
+     "bgBroll": "burger close up"
+    }
+   },
+   {
+    "narration": "Across the menu, the average item cost around forty percent more than in 2019.",
+    "broll_query": "fast food menu board",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "~40%",
+     "label": "Average menu price rise since 2019",
+     "sub": "per McDonald's USA, 2024",
+     "bgBroll": "fast food menu board"
+    }
+   },
+   {
+    "narration": "So customers got angry. Franchise owners say they're barely making it. And the company makes more profit than ever from a percentage of every sale.",
+    "broll_query": "angry customer counter",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "fast food counter customers",
+     "tag": "Everyone's unhappy. Almost."
+    }
+   },
+   {
+    "narration": "Which raises a question. Who actually made McDonald's so expensive?",
+    "broll_query": "golden arches sign",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "fast food sign night",
+     "tag": "WHO MADE IT SO EXPENSIVE?"
+    }
+   }
+  ],
+  "sources": [
+   "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+   "https://fourweekmba.com/mcdonalds-revenue-breakdown/",
+   "https://corporate.mcdonalds.com/corpmcd/our-stories/article/providing-meaningful-value-to-our-fans-with-a-side-of-facts.html",
+   "https://www.nbcdfw.com/news/national-international/mcdonalds-exec-says-average-menu-item-costs-40-more-than-2019/3553945/",
+   "https://corporate.mcdonalds.com/corpmcd/our-company/who-we-are/our-history",
+   "https://en.wikipedia.org/wiki/Ray_Kroc",
+   "https://en.wikipedia.org/wiki/Harry_J._Sonneborn",
+   "https://www.restfinance.com/restaurant-finance-across-america/ray-kroc-not-the-founder-but-a-financial-engineer/article_a3d94b01-60db-5a81-9ac9-6e1ec10d8d28.html",
+   "https://www.franchisechatter.com/2026/10/11/mcdonalds-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "https://thetakeout.com/mcdonalds-new-location-franchises-higher-royalty-fees-1850871196",
+   "https://lexpress-franchise.com/en-us/news/mcdonalds-franchisees-flag-falling-profits-as-remodel-costs-loom/",
+   "https://www.nrn.com/quick-service/consumer-pullback-turns-mcdonald-s-sales-negative-first-time-covid",
+   "https://fortune.com/2025/09/02/mcdonalds-slashes-prices-extra-value-meals-lower-income-consumer"
+  ],
+  "uses_realistic_ai_media": false,
+  "originality_note": "Original script and structure (debate: who made McDonald's expensive?); no video analytics yet, so applied the playbook: sourced stakes in line one, rehook each chapter, movie-quote myth corrected, McDonald's side (real cost inflation, franchisees set prices) given before a labelled-opinion verdict."
+ }
+}
