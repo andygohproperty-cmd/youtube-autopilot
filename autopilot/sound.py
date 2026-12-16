@@ -84,8 +84,50 @@ def flick(length: float = 0.05) -> np.ndarray:
     return (noise * np.exp(-np.arange(n) / SR * 90) * 0.18).astype(np.float32)
 
 
+def thud(length: float = 0.45) -> np.ndarray:
+    """A rubber stamp hitting the desk: a short low knock plus a papery slap."""
+    t = np.arange(int(length * SR)) / SR
+    knock = np.sin(2 * np.pi * np.cumsum(110 * np.exp(-t * 8) + 55) / SR) * np.exp(-t * 14)
+    slap = np.random.default_rng(5).standard_normal(len(t)) * np.exp(-t * 45) * 0.35
+    return ((knock + slap) * 0.5).astype(np.float32)
+
+
+def paper(length: float = 0.3) -> np.ndarray:
+    """A sheet of paper sliding onto the desk: soft band-passed noise."""
+    n = int(length * SR)
+    noise = np.random.default_rng(6).standard_normal(n).astype(np.float32)
+    hp = np.diff(noise, prepend=0.0)
+    lp = np.convolve(hp, np.ones(6) / 6, mode="same")
+    env = np.sin(np.linspace(0, np.pi, n)) ** 0.8 * np.linspace(1, 0.4, n)
+    return (lp * env / (np.abs(lp).max() + 1e-9) * 0.22).astype(np.float32)
+
+
+def drop(length: float = 0.2) -> np.ndarray:
+    """A photo landing on the desk: a soft low tap with a flick on top."""
+    t = np.arange(int(length * SR)) / SR
+    tap = np.sin(2 * np.pi * 160 * t) * np.exp(-t * 35) * 0.45
+    f = flick()
+    tap[: len(f)] += f * 0.5
+    return (tap * 0.7).astype(np.float32)
+
+
+def tick(length: float = 1.2) -> np.ndarray:
+    """A counter rolling up: clicks that slow down."""
+    n = int(length * SR)
+    out = np.zeros(n, dtype=np.float32)
+    k = 0.0
+    while k < length * 0.95:
+        i = int(k * SR)
+        c = np.random.default_rng(int(k * 1000)).standard_normal(160).astype(np.float32) * np.exp(-np.arange(160) / 25)
+        out[i:i + 160] += c[: n - i] * 0.12
+        k += 0.035 + (k / length) ** 2 * 0.15
+    return out
+
+
 SFX = {"whoosh": whoosh, "flick": flick, "pop": pop, "impact": impact, "riser": riser,
-       "swish": lambda: whoosh(0.35) * 0.45}   # soft, for ordinary scene changes
+       "swish": lambda: whoosh(0.35) * 0.45,   # soft, for ordinary scene changes
+       "thud": thud, "paper": paper, "drop": drop, "tick": tick,
+       "rise": lambda: whoosh(0.3) * 0.55}     # evidence desk (remotion/src/scenes/desk.tsx)
 
 
 # --- music -----------------------------------------------------------------------
