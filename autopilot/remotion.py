@@ -170,6 +170,58 @@ class Assets:
                        check=True)
         return f"run/{dest.name}"
 
+    def cutout(self, info: dict) -> dict:
+        """Cut the subject out of a photo (rembg, MIT) for the evidence desk; {} when it can't."""
+        try:
+            from rembg import new_session, remove
+        except ImportError:
+            print("rembg not installed: desk photos stay framed")
+            return {}
+        if not hasattr(self, "_rembg"):
+            self._rembg = new_session("isnet-general-use")
+        src = RDIR / "public" / info["photo"]
+        dest = src.with_name(src.stem + "_cut.png")
+        try:
+            with Image.open(src) as im:
+                out = remove(im.convert("RGB"), session=self._rembg)
+            alpha = out.getchannel("A")
+            box = alpha.point(lambda v: 255 if v > 40 else 0).getbbox()
+            share = sum(1 for v in alpha.getdata() if v > 40) / (out.width * out.height)
+            if not box or not 0.04 < share < 0.9:   # nothing found, or the "subject" is the whole picture
+                return {}
+            out = out.crop(box)
+            out.save(dest)
+            return {"photo": f"run/{dest.name}", "pw": out.width, "ph": out.height}
+        except Exception as e:
+            print(f"cut-out failed for {src.name}: {e}")
+            return {}
+
+    def desk_items(self, items: list[dict], seconds: float) -> list[dict]:
+        out = []
+        for it in items:
+            it = dict(it)
+            if it.get("image"):
+                query = it.pop("image")
+                got = self.photo(query)
+                if got and it.get("cutout"):
+                    cut = self.cutout(got)
+                    if cut:
+                        got = {**got, **cut}
+                    else:
+                        it["cutout"] = False
+                it.update(got)
+                if not got.get("photo") and it.get("broll"):
+                    it["kind"] = "clip"
+            if it.get("broll"):
+                b = it.pop("broll")
+                if it.get("kind") == "clip" or not it.get("photo"):
+                    it["clip"] = self.clip(b, seconds)
+                    it["kind"] = "clip" if it["clip"] else it.get("kind", "photo")
+                    it.setdefault("pw", 16)
+                    it.setdefault("ph", 9)
+            out.append(it)
+        return out
+
     def resolve(self, spec: dict, seconds: float) -> dict:
         """Fetch the files a scene names and swap the names for paths."""
         s = dict(spec)
@@ -187,6 +239,8 @@ class Assets:
             s["clip"] = self.clip(s.pop("broll"), seconds)
         if s.get("bgBroll"):
             s["bgClip"] = self.clip(s.pop("bgBroll"), seconds)
+        if s.get("items") and s.get("type") == "desk":
+            s["items"] = self.desk_items(s["items"], seconds)
         if s.get("items") and s.get("type") == "collage":
             items = []
             for it in s["items"]:
@@ -214,7 +268,7 @@ class Assets:
 FALLBACK_BROLL = ("city skyline night timelapse", "busy city street", "money counting", "office workers")
 
 SCENE_TYPES = {"photo", "clip", "collage", "title", "chapter", "text", "stat", "quote", "versus", "brands", "empire",
-               "chain", "ledger", "bars", "waffle", "donut", "line", "timeline", "map", "intro"}   # remotion/src/scenes/index.tsx
+               "chain", "ledger", "bars", "waffle", "donut", "line", "timeline", "map", "intro", "desk"}   # remotion/src/scenes/index.tsx
 
 
 def plan_problems(plan) -> list[str]:
@@ -226,11 +280,12 @@ def plan_problems(plan) -> list[str]:
     # motion, not a slideshow: ~1 in 3 shots is video, and never 3 still photos in a row
     shots = [(i, sh) for i, seg in enumerate(plan.segments)
              for sh in ((seg.visual.get("shots") or [seg.visual]) if seg.visual else [])]
-    moving = sum(1 for _, sh in shots if sh.get("type") == "clip" or sh.get("bgBroll"))
+    moving = sum(1 for _, sh in shots if sh.get("type") in ("clip", "desk") or sh.get("bgBroll"))   # the desk camera never stops
     if len(shots) >= 12 and moving < len(shots) * 0.45:
         out.append(f"only {moving} of {len(shots)} shots are video (clip or bgBroll); make about half of them move")
     # andy 2026-12-15: "the start has no images, bad hook" and "more wordy than graphics or images".
-    pictured = lambda sh: sh.get("type") in ("clip", "photo", "collage", "map") or sh.get("bgBroll") or sh.get("bgImage")
+    pictured = lambda sh: (sh.get("type") in ("clip", "photo", "collage", "map") or sh.get("bgBroll") or sh.get("bgImage")
+                           or any(it.get("image") or it.get("broll") for it in sh.get("items") or []))
     for i, sh in shots[:8]:
         if not pictured(sh):
             out.append(f"segment {i}: the hook (first 8 shots) needs pictures: use a clip/photo, or give this "
@@ -240,7 +295,7 @@ def plan_problems(plan) -> list[str]:
         out.append(f"{texts} text-only cards; keep them under 1 in 12 shots (show it with a clip, photo or chart instead)")
     run = 0
     for i, sh in shots:
-        run = run + 1 if sh.get("type") in ("photo", "collage") else 0
+        run = run + 1 if sh.get("type") in ("photo", "collage") else 0   # (desk shots move, so they don't count)
         if run == 3:
             out.append(f"segment {i}: 3 photo/collage shots in a row; swap one for a clip or a graphic")
     return out
@@ -266,6 +321,40 @@ def _said(words: list[dict], key: str, after: float) -> float | None:
     return None
 
 
+DESK_SFX = {"photo": "drop", "clip": "drop", "headline": "paper", "receipt": "paper", "note": "paper", "card": "paper",
+            "stamp": "thud", "price": "pop", "word": "rise", "count": "tick", "string": "swish", "arrow": "swish",
+            "logo": "pop"}
+
+
+def _desk_times(spec: dict, a: float, b: float) -> list[tuple[float, str]]:
+    """Give each desk item the moment its cue word is said (scene-relative `t0`) and a sound hit there,
+    so picture and sound land together (visual study 2026-12-16: a sound on every visual event)."""
+    items, words = spec.get("items") or [], spec.get("words") or []
+    n, cues, last = len(items), [], -1.0
+    for k, it in enumerate(items):
+        at = None
+        if isinstance(it.get("at"), (int, float)):
+            at = a + float(it["at"])
+        elif it.get("at"):
+            at = _said(words, str(it["at"]), a - 0.05)
+            if at is None:
+                print(f"desk cue {it['at']!r} not heard; spacing it out")
+        if at is None:
+            at = a + (b - a) * 0.85 * k / max(1, n)
+        if k == 0:
+            at = a          # never an empty desk (andy 2026-12-15): the first item is there from the cut
+        at = min(max(at, a), b - 0.3)
+        it["t0"] = round(at - a, 3)
+        sfx = it.get("sfx", DESK_SFX.get(it.get("kind", ""), "pop"))
+        if sfx and at - last > 0.12:
+            cues.append((at - (0.05 if sfx in ("rise", "swish") else 0.0), sfx))
+            last = at
+    if spec.get("wide") and isinstance(spec["wide"], str):
+        w = _said(words, spec["wide"], a)
+        spec["wide"] = round((w if w is not None else a + (b - a) * 0.7) - a, 3)
+    return cues
+
+
 def _page(assets: Assets, scene: dict, k: int) -> str:
     """A flip-book page for this scene: its photo, or a frame from its clip."""
     if scene.get("photo"):
@@ -281,7 +370,9 @@ def _page(assets: Assets, scene: dict, k: int) -> str:
 
 def _intro(assets: Assets, scenes: list[dict], channel: Channel, length: float) -> tuple[dict, list[tuple[float, str]]]:
     """Flip-book cold open: pictures from across the whole video, then the channel name."""
-    pictured = [s for s in scenes if s.get("photo") or s.get("clip") or s.get("bgClip")]
+    # desk scenes keep their pictures on their items: a page per picture item
+    flat = [s for sc in scenes for s in ([sc] + [it for it in sc.get("items") or [] if sc.get("type") == "desk"])]
+    pictured = [s for s in flat if (s.get("photo") and not s.get("cutout")) or s.get("clip") or s.get("bgClip")]
     pick = [pictured[round(i * (len(pictured) - 1) / max(1, INTRO_PAGES - 1))] for i in range(INTRO_PAGES)] if pictured else []
     pages, seen = [], set()
     for k, sc in enumerate(pick):
@@ -295,11 +386,11 @@ def _intro(assets: Assets, scenes: list[dict], channel: Channel, length: float) 
     # same pacing as remotion/src/scenes/intro.tsx: a paper flick on every page, a riser into the name
     frames, n = round(length * reveal * FPS), len(pages)
     w = [1 / (1 + i * 0.22) for i in range(n)]
-    acc, cues = 0.0, [(0.0, "riser")]
+    acc, cues = 0.0, [(0.0, "swell")]
     for x in w:
         cues.append((acc / FPS, "flick"))
         acc += x / sum(w) * frames
-    cues += [(length * reveal - 0.03, "impact"), (length - 0.25, "whoosh")]
+    cues += [(length * reveal - 0.03, "braam")]
     return scene, cues
 
 
@@ -357,12 +448,14 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
                 quiet.append([a, b])        # hook: the big words are already on screen
             if spec["type"] in ("stat", "donut", "waffle"):
                 cues.append((a + 0.15, "pop"))
+            if spec["type"] == "desk":
+                cues += _desk_times(spec, a, b)
         t = end
     total = t
     if intro:
         scene, fx = _intro(assets, scenes, channel, intro)
         scenes.insert(0, scene)
-        cues += fx + [(intro, "impact")]
+        cues += fx
         quiet.append([0.0, intro])
         cuts.append(intro)
     props = {

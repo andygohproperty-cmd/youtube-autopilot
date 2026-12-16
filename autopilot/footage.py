@@ -128,7 +128,15 @@ def commons_image(query: str, dest: Path, used: set[str], min_width: int = 1600)
     if pages is None:
         return None
     if not pages:
-        print(f"commons search {query!r}: no results")
+        print(f"commons search {query!r}: no results; response: {r.text[:300]!r}")
+        if not query.startswith("File:") and params.get("gsrsearch", "").endswith(" filetype:bitmap"):
+            try:   # retry the plain search (no CirrusSearch keyword)
+                params["gsrsearch"] = query
+                r = requests.get(COMMONS_API, params=params, headers=UA, timeout=30)
+                pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+                print(f"commons plain search {query!r}: {len(pages)} results")
+            except (requests.RequestException, ValueError) as e:
+                print(f"commons plain search {query!r} failed: {str(e)[:160]}")
     for p in pages:
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata", {})

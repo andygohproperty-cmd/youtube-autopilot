@@ -7,7 +7,10 @@
   },
   "dependencies": {
     "@fontsource/anton": "5.2.6",
+    "@fontsource/caveat": "5.3.1",
+    "@fontsource/courier-prime": "5.3.1",
     "@fontsource/inter": "5.2.8",
+    "@fontsource/montserrat": "5.3.1",
     "@fontsource/playfair-display": "5.2.8",
     "@remotion/cli": "4.0.538",
     "@remotion/media": "4.0.538",

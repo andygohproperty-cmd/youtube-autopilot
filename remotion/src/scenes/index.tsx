@@ -5,6 +5,7 @@ import {Chapter, Quote, Stat, Text, Title, Versus} from "./cards";
 import {Clip, Collage, Photo} from "./media";
 import {MapScene} from "./map";
 import {Intro} from "./intro";
+import {Desk} from "./desk";
 
 const SCENES: Record<string, (p: SceneProps) => React.ReactElement> = {
   photo: Photo,
@@ -27,6 +28,7 @@ const SCENES: Record<string, (p: SceneProps) => React.ReactElement> = {
   timeline: Timeline,
   map: MapScene,
   intro: Intro,
+  desk: Desk,
 };
 
 export const SCENE_TYPES = Object.keys(SCENES);

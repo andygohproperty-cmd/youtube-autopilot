@@ -84,8 +84,74 @@ def flick(length: float = 0.05) -> np.ndarray:
     return (noise * np.exp(-np.arange(n) / SR * 90) * 0.18).astype(np.float32)
 
 
-SFX = {"whoosh": whoosh, "flick": flick, "pop": pop, "impact": impact, "riser": riser,
-       "swish": lambda: whoosh(0.35) * 0.45}   # soft, for ordinary scene changes
+def thud(length: float = 0.45) -> np.ndarray:
+    """A rubber stamp hitting the desk: a short low knock plus a papery slap."""
+    t = np.arange(int(length * SR)) / SR
+    knock = np.sin(2 * np.pi * np.cumsum(110 * np.exp(-t * 8) + 55) / SR) * np.exp(-t * 14)
+    slap = np.random.default_rng(5).standard_normal(len(t)) * np.exp(-t * 45) * 0.35
+    return ((knock + slap) * 0.5).astype(np.float32)
+
+
+def paper(length: float = 0.3) -> np.ndarray:
+    """A sheet of paper sliding onto the desk: soft band-passed noise."""
+    n = int(length * SR)
+    noise = np.random.default_rng(6).standard_normal(n).astype(np.float32)
+    hp = np.diff(noise, prepend=0.0)
+    lp = np.convolve(hp, np.ones(6) / 6, mode="same")
+    env = np.sin(np.linspace(0, np.pi, n)) ** 0.8 * np.linspace(1, 0.4, n)
+    return (lp * env / (np.abs(lp).max() + 1e-9) * 0.22).astype(np.float32)
+
+
+def drop(length: float = 0.2) -> np.ndarray:
+    """A photo landing on the desk: a soft low tap with a flick on top."""
+    t = np.arange(int(length * SR)) / SR
+    tap = np.sin(2 * np.pi * 160 * t) * np.exp(-t * 35) * 0.45
+    f = flick()
+    tap[: len(f)] += f * 0.5
+    return (tap * 0.7).astype(np.float32)
+
+
+def tick(length: float = 1.2) -> np.ndarray:
+    """A counter rolling up: clicks that slow down."""
+    n = int(length * SR)
+    out = np.zeros(n, dtype=np.float32)
+    k = 0.0
+    while k < length * 0.95:
+        i = int(k * SR)
+        c = np.random.default_rng(int(k * 1000)).standard_normal(160).astype(np.float32) * np.exp(-np.arange(160) / 25)
+        out[i:i + 160] += c[: n - i] * 0.12
+        k += 0.035 + (k / length) ** 2 * 0.15
+    return out
+
+
+def swell(length: float = 1.74) -> np.ndarray:
+    """Cinematic build into the flip-book title (andy 2026-12-16: "a more cinematic music entry"):
+    a sub drone and a reversed-cymbal swell that peak at the end."""
+    t = np.arange(int(length * SR)) / SR
+    k = t / length
+    drone = (np.sin(2 * np.pi * 41 * t) + 0.5 * np.sin(2 * np.pi * 61.5 * t)) * k ** 2.2 * 0.35
+    air = np.diff(np.random.default_rng(7).standard_normal(len(t)), prepend=0.0) * np.clip((t - 0.4) / (length - 0.4), 0, 1) ** 3 * 0.18
+    return np.tanh((drone + air) * 1.3).astype(np.float32) / 1.3
+
+
+def braam(length: float = 4.0) -> np.ndarray:
+    """The hit when the channel name lands: detuned low saws + sub boom, long tail."""
+    t = np.arange(int(length * SR)) / SR
+    saw = sum(a * (2 * ((f * t) % 1.0) - 1) for f, a in ((55, 1.0), (55.6, 0.8), (110, 0.6), (82.4, 0.5), (164.8, 0.25)))
+    y, out = 0.0, np.empty(len(t), dtype=np.float32)
+    for i, v in enumerate(saw):      # one-pole low-pass: dark, cinematic
+        y += 0.06 * (v - y)
+        out[i] = y
+    out *= (1 - np.exp(-t * 60)) * np.exp(-t * 0.9) * 0.32
+    boom = np.sin(2 * np.pi * np.cumsum(60 * np.exp(-t * 4) + 32) / SR) * np.exp(-t * 2.2) * 0.7
+    click = np.random.default_rng(8).standard_normal(len(t)) * np.exp(-t * 80) * 0.2
+    return (np.tanh((out + boom + click) * 1.3) / 1.3).astype(np.float32)
+
+
+SFX = {"whoosh": whoosh, "swell": swell, "braam": braam, "flick": flick, "pop": pop, "impact": impact, "riser": riser,
+       "swish": lambda: whoosh(0.35) * 0.45,   # soft, for ordinary scene changes
+       "thud": thud, "paper": paper, "drop": drop, "tick": tick,
+       "rise": lambda: whoosh(0.3) * 0.55}     # evidence desk (remotion/src/scenes/desk.tsx)
 
 
 # --- music -----------------------------------------------------------------------
