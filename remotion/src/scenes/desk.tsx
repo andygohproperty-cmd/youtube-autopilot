@@ -271,7 +271,7 @@ export const Desk = ({scene, index}: SceneProps) => {
   let slot = 0;
   raw.forEach((it, i) => {
     let h = it.h || (it.kind === "receipt" ? 170 + (it.lines || []).length * 58 + (it.total ? 80 : 0) : DEFAULT_H[it.kind] || 300);
-    if (it.kind === "stamp") h = Math.min(h, 1150 / (String(it.text).length * 0.6 + 0.6));
+    if (it.kind === "stamp") h = Math.min(h, (it.pos ? 1150 : 820) / (String(it.text).length * 0.6 + 0.6));
     const t0 = it.t0 ?? at(it.at, (i * dur) / Math.max(1, raw.length) * 0.8);
     const prev = [...items].reverse().find((p) => !["string", "arrow", "stamp", "price", "word"].includes(p.kind));
     let x: number, y: number;
@@ -279,7 +279,8 @@ export const Desk = ({scene, index}: SceneProps) => {
     if (it.pos) {
       [x, y] = it.pos;
     } else if (prev && it.kind === "stamp") {
-      [x, y] = [prev.x + 20, prev.y + 10];
+      // lower-right corner of the item, so its words stay readable
+      [x, y] = [prev.x + prev.w * 0.3, prev.y + prev.h * 0.42];
     } else if (prev && it.kind === "price") {
       [x, y] = [prev.x + prev.w / 2 - h * 0.25, prev.y - prev.h / 2 + h * 0.2];
       focus = focus ?? false;

@@ -370,7 +370,9 @@ def _page(assets: Assets, scene: dict, k: int) -> str:
 
 def _intro(assets: Assets, scenes: list[dict], channel: Channel, length: float) -> tuple[dict, list[tuple[float, str]]]:
     """Flip-book cold open: pictures from across the whole video, then the channel name."""
-    pictured = [s for s in scenes if s.get("photo") or s.get("clip") or s.get("bgClip")]
+    # desk scenes keep their pictures on their items: a page per picture item
+    flat = [s for sc in scenes for s in ([sc] + [it for it in sc.get("items") or [] if sc.get("type") == "desk"])]
+    pictured = [s for s in flat if (s.get("photo") and not s.get("cutout")) or s.get("clip") or s.get("bgClip")]
     pick = [pictured[round(i * (len(pictured) - 1) / max(1, INTRO_PAGES - 1))] for i in range(INTRO_PAGES)] if pictured else []
     pages, seen = [], set()
     for k, sc in enumerate(pick):
