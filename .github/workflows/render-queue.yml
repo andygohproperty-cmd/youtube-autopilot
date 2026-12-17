@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths: ["queue/*.json"]
+  schedule:
+    - cron: "17 */6 * * *"   # picks up plans a full run left for later (see the 2-per-run limit below)
   workflow_dispatch:
     inputs:
       sample:
@@ -23,7 +25,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -95,8 +97,12 @@ jobs:
           git config user.name "autopilot"
           git config user.email "autopilot@users.noreply.github.com"
           mkdir -p queue/done queue/failed queue/review review
+          start=$(date +%s); n=0
           for f in queue/*.json; do
             [ -e "$f" ] || continue
+            # A long video takes ~2.5 h and the job dies at 6 h: at most 2 per run, the rest wait for the next run.
+            if [ $n -ge 2 ] || [ $(( $(date +%s) - start )) -gt 10200 ]; then echo "leaving $f for the next run"; continue; fi
+            n=$((n + 1))
             name=$(basename "$f" .json)
             if [ "${{ vars.REVIEW_FIRST }}" = "false" ]; then
               # Fully automatic: render, upload private, open approval issue.

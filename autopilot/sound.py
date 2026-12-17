@@ -1,7 +1,7 @@
 """Audio mix: narration + ducked music bed + sparse sound effects, all built in numpy.
 
-Sound effects and (by default) music are synthesised, so they are original with no licence
-or Content ID questions. Licensed tracks dropped in assets/music/<mood>/*.mp3 are used instead.
+Sound effects are synthesised. Music: tracks no earlier video used, from assets/music/<mood>/*.mp3 or the
+Pixabay pool (assets/music/pixabay.json, none Content ID registered); generated music only if all are used up.
 """
 import random
 import subprocess
@@ -76,18 +76,81 @@ def riser(length: float = 1.6) -> np.ndarray:
     return ((tone + noise) * (t / length) ** 2 * 0.5).astype(np.float32)
 
 
-SFX = {"whoosh": whoosh, "pop": pop, "impact": impact, "riser": riser,
+def flick(length: float = 0.05) -> np.ndarray:
+    """A page riffling past: a tiny bright noise burst."""
+    n = int(length * SR)
+    noise = np.random.default_rng(4).standard_normal(n).astype(np.float32)
+    noise = np.diff(noise, prepend=0.0)          # brighter, papery
+    return (noise * np.exp(-np.arange(n) / SR * 90) * 0.18).astype(np.float32)
+
+
+SFX = {"whoosh": whoosh, "flick": flick, "pop": pop, "impact": impact, "riser": riser,
        "swish": lambda: whoosh(0.35) * 0.45}   # soft, for ordinary scene changes
 
 
 # --- music -----------------------------------------------------------------------
 
-def music_tracks(prefer: str) -> list[Path]:
-    """Tracks in assets/music, with the channel's mood folder first."""
+TRACKS_PER_VIDEO = 2      # alternated chapter by chapter; never used by another video
+
+
+def pixabay_pool(prefer: str) -> list[dict]:
+    """Pixabay tracks listed in assets/music/pixabay.json for this mood (none of them Content ID registered)."""
+    import json
+    f = ASSETS_DIR / "music" / "pixabay.json"
+    if not f.exists():
+        return []
+    pool = json.loads(f.read_text())
+    return pool.get(prefer) or [t for k, v in pool.items() if not k.startswith("_") for t in v]
+
+
+def music_credit(stem: str) -> str | None:
+    """Description credit for a Pixabay track ("pixabay-<id>")."""
+    if not stem.startswith("pixabay-"):
+        return None
+    import json
+    f = ASSETS_DIR / "music" / "pixabay.json"
+    pool = json.loads(f.read_text()) if f.exists() else {}
+    for k, v in pool.items():
+        for t in v if not k.startswith("_") else []:
+            if f"pixabay-{t['id']}" == stem:
+                return f"{t['name']} by {t['by']} (Pixabay)"
+    return None
+
+
+def _fetch_pixabay(t: dict) -> Path | None:
+    import urllib.request
+    dest = ASSETS_DIR / "music" / ".cache" / f"pixabay-{t['id']}.mp3"
+    if dest.exists() and dest.stat().st_size > 100_000:
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        req = urllib.request.Request(t["url"], headers={"User-Agent": "Mozilla/5.0", "Referer": "https://pixabay.com/"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            dest.write_bytes(r.read())
+        return dest
+    except Exception as e:      # noqa: BLE001
+        print(f"pixabay track {t['id']} download failed: {e}")
+        return None
+
+
+def music_tracks(prefer: str, avoid: set[str] = frozenset(), n: int = TRACKS_PER_VIDEO) -> list[Path]:
+    """Up to `n` tracks no earlier video used (andy 2026-12-15: every video gets different music):
+    MP3s in assets/music/<mood>/, then the Pixabay pool. Empty when every track is used up."""
     base = ASSETS_DIR / "music"
-    mood = sorted((base / prefer).glob("*.mp3")) if prefer else []
-    rest = sorted(p for p in base.rglob("*.mp3") if p not in mood)
-    return mood or rest
+    local = sorted((base / prefer).glob("*.mp3")) if prefer else []
+    fresh = [p for p in local if p.stem not in avoid]
+    random.shuffle(fresh)
+    pool = [t for t in pixabay_pool(prefer) if f"pixabay-{t['id']}" not in avoid]
+    random.shuffle(pool)
+    for t in pool:
+        if len(fresh) >= n:
+            break
+        got = _fetch_pixabay(t)
+        if got:
+            fresh.append(got)
+    if len(pool) < 6:
+        print(f"WARNING: only {len(pool)} unused Pixabay tracks left for {prefer!r}; add more to assets/music/pixabay.json")
+    return fresh[:n]
 
 
 def _generated(seconds: float, mood: str, seed: int, style: dict) -> np.ndarray:
@@ -106,9 +169,7 @@ def music_bed(total: float, sections: list[float], prefer: str,
     original generated music in a style no recent video used."""
     from . import musicgen
 
-    tracks = music_tracks(prefer)
-    random.shuffle(tracks)
-    tracks.sort(key=lambda p: p.stem in avoid)   # fresh tracks first
+    tracks = music_tracks(prefer, avoid)
     style = None
     if not tracks:
         rng = np.random.default_rng()

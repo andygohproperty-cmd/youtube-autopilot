@@ -296,6 +296,20 @@ def shot_length(channel: Channel, at: float) -> float:
     return 1.8 if at < 30 else 2.8
 
 
+def add_intro(narration: Path, durations: list[float], leads: list[float], seconds: float, workdir: Path) -> Path:
+    """Start the narration `seconds` later (the flip-book cold open plays first). Updates `durations` and
+    `leads` in place, so thumbnails and chapter times shift with it."""
+    import numpy as np
+    import soundfile as sf
+    audio, sr = sf.read(narration, dtype="float32")
+    pad = np.zeros((int(seconds * sr),) + audio.shape[1:], dtype=np.float32)
+    out = workdir / "narration-intro.wav"
+    sf.write(out, np.concatenate([pad, audio]), sr)
+    durations[0] += seconds
+    leads[0] += seconds
+    return out
+
+
 def leads_for(channel: Channel, segments: list[Segment]) -> list[float]:
     """Silence before a chapter's narration while its card shows; the first chapter (after the hook)
     also holds the title card."""
@@ -309,9 +323,11 @@ def leads_for(channel: Channel, segments: list[Segment]) -> list[float]:
     return leads
 
 
-def _recent_music(channel: Channel, last: int = 40) -> set[str]:
-    """Music used by this channel's recent videos, so every video gets a different bed."""
-    return {m for r in history(channel.id)[-last:] for m in r.get("music", [])}
+def _recent_music(channel: Channel, last: int = 100000) -> set[str]:
+    """Music any earlier video used: a track is never used twice (andy 2026-12-15)."""
+    from .config import DATA_DIR, _jsonl
+    booked = _jsonl(DATA_DIR / "music" / f"{channel.id}.jsonl")
+    return {m for r in history(channel.id)[-last:] + booked for m in r.get("music", [])}
 
 
 def render(channel: Channel, segments: list[Segment], durations: list[float], leads: list[float],
@@ -323,8 +339,11 @@ def render(channel: Channel, segments: list[Segment], durations: list[float], le
     silent = workdir / "silent.mp4"
     credits: list[str] = []
     if channel.visual_style == "remotion":   # React motion graphics with captions built in
-        from .remotion import render_remotion
-        cues, credits = render_remotion(channel, segments, durations, leads, narration, workdir, title, silent)
+        from .remotion import INTRO, render_remotion
+        intro = 0.0 if channel.is_short or not title else INTRO
+        if intro:
+            narration = add_intro(narration, durations, leads, intro, workdir)
+        cues, credits = render_remotion(channel, segments, durations, leads, narration, workdir, title, silent, intro)
         audio = workdir / "mix.wav"
         tracks = mix(narration, cues, _sections(segments, durations), channel.music_mood, audio,
                      avoid=_recent_music(channel))   # a low bed: documentaries keep music well under the voice

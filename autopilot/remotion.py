@@ -26,6 +26,8 @@ from .voice import PAUSE_S
 RDIR = ROOT / "remotion"
 FPS = 30
 TITLE_CARD = 2.6
+INTRO = 2.8          # flip-book cold open before the narration starts (long videos)
+INTRO_PAGES = 16
 CHAPTER_CARD = 1.8
 
 
@@ -212,7 +214,7 @@ class Assets:
 FALLBACK_BROLL = ("city skyline night timelapse", "busy city street", "money counting", "office workers")
 
 SCENE_TYPES = {"photo", "clip", "collage", "title", "chapter", "text", "stat", "quote", "versus", "brands", "empire",
-               "chain", "ledger", "bars", "waffle", "donut", "line", "timeline", "map"}   # remotion/src/scenes/index.tsx
+               "chain", "ledger", "bars", "waffle", "donut", "line", "timeline", "map", "intro"}   # remotion/src/scenes/index.tsx
 
 
 def plan_problems(plan) -> list[str]:
@@ -264,13 +266,53 @@ def _said(words: list[dict], key: str, after: float) -> float | None:
     return None
 
 
+def _page(assets: Assets, scene: dict, k: int) -> str:
+    """A flip-book page for this scene: its photo, or a frame from its clip."""
+    if scene.get("photo"):
+        return scene["photo"]
+    clip = scene.get("clip") or scene.get("bgClip")
+    if not clip:
+        return ""
+    dest = assets.dir / f"page_{k}.jpg"
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.8", "-i", str(RDIR / "public" / clip),
+                        "-frames:v", "1", "-vf", "scale=1280:-2", "-q:v", "3", str(dest)])
+    return f"run/{dest.name}" if r.returncode == 0 and dest.exists() else ""
+
+
+def _intro(assets: Assets, scenes: list[dict], channel: Channel, length: float) -> tuple[dict, list[tuple[float, str]]]:
+    """Flip-book cold open: pictures from across the whole video, then the channel name."""
+    pictured = [s for s in scenes if s.get("photo") or s.get("clip") or s.get("bgClip")]
+    pick = [pictured[round(i * (len(pictured) - 1) / max(1, INTRO_PAGES - 1))] for i in range(INTRO_PAGES)] if pictured else []
+    pages, seen = [], set()
+    for k, sc in enumerate(pick):
+        p = _page(assets, sc, k)
+        if p and p not in seen:
+            seen.add(p)
+            pages.append(p)
+    reveal = 0.62
+    scene = {"type": "intro", "start": 0.0, "end": length, "pages": pages, "channel": channel.name.upper(),
+             "reveal": reveal, "words": []}
+    # same pacing as remotion/src/scenes/intro.tsx: a paper flick on every page, a riser into the name
+    frames, n = round(length * reveal * FPS), len(pages)
+    w = [1 / (1 + i * 0.22) for i in range(n)]
+    acc, cues = 0.0, [(0.0, "riser")]
+    for x in w:
+        cues.append((acc / FPS, "flick"))
+        acc += x / sum(w) * frames
+    cues += [(length * reveal - 0.03, "impact"), (length - 0.25, "whoosh")]
+    return scene, cues
+
+
 def build_props(channel: Channel, segments: list[Segment], durations: list[float], leads: list[float],
-                words: list[dict], title: str, workdir: Path) -> tuple[dict, list[tuple[float, str]], list[str]]:
+                words: list[dict], title: str, workdir: Path,
+                intro: float = 0.0) -> tuple[dict, list[tuple[float, str]], list[str]]:
     assets = Assets(channel, workdir)
-    scenes, cues, cuts, quiet = [], [(0.0, "impact")], [], []
+    scenes, cues, cuts, quiet = [], [] if intro else [(0.0, "impact")], [], []
     t, chapter_no, hook_end, last_fx = 0.0, 0, None, 0.0
     for i, (seg, dur, lead) in enumerate(zip(segments, durations, leads)):
         start, end = t, t + dur
+        if i == 0 and intro:
+            start = intro            # the flip-book fills the silence before the first word
         if seg.chapter:
             chapter_no += 1
             if chapter_no == 1 and t > 0:
@@ -317,6 +359,12 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
                 cues.append((a + 0.15, "pop"))
         t = end
     total = t
+    if intro:
+        scene, fx = _intro(assets, scenes, channel, intro)
+        scenes.insert(0, scene)
+        cues += fx + [(intro, "impact")]
+        quiet.append([0.0, intro])
+        cuts.append(intro)
     props = {
         "fps": FPS, "width": channel.size[0], "height": channel.size[1], "duration": round(total, 3), "title": title,
         "channel": channel.name.upper(), "hookEnd": round(hook_end if hook_end is not None else min(30.0, total), 3),
@@ -334,10 +382,12 @@ def _title_lines(title: str) -> list[str]:
 
 
 def render_remotion(channel: Channel, segments: list[Segment], durations: list[float], leads: list[float],
-                    narration: Path, workdir: Path, title: str, dest: Path) -> tuple[list[tuple[float, str]], list[str]]:
-    """Render the silent picture (captions burned in) to `dest`; return SFX cues and photo credits."""
+                    narration: Path, workdir: Path, title: str, dest: Path,
+                    intro: float = 0.0) -> tuple[list[tuple[float, str]], list[str]]:
+    """Render the silent picture (captions burned in) to `dest`; return SFX cues and photo credits.
+    With `intro`, the narration already starts `intro` seconds in (see render.add_intro)."""
     words = word_times(narration, segments, durations, leads) if channel.captions != "none" else []
-    props, cues, credits = build_props(channel, segments, durations, leads, words, title, workdir)
+    props, cues, credits = build_props(channel, segments, durations, leads, words, title, workdir, intro)
     props_file = workdir / "remotion-props.json"
     props_file.write_text(json.dumps(props))
     if not (RDIR / "node_modules").exists():
