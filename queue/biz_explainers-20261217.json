@@ -1,0 +1,1311 @@
+{
+ "channel": "biz_explainers",
+ "research_notes": "PF FY2025 (Feb 24 2026 release): revenue $1.3B (+12.1%); franchise $468.0M, corporate clubs $546.1M, equipment $310.1M (+21.1%); net income $220.3M; adj EBITDA $551.6M, margin 41.7%; ~20.8M members; 2,896 clubs; system-wide sales $5.3B; same club sales +6.7%; Keating: first full year of 50% Classic increase. Q4 call: Black Card 66.5% record; ~80% of Q4 comp from rate; 1.1M net new members; 3.7M teens summer pass, 19M workouts, 8.3% converted; 1M+ intl members, 200+ clubs; ~$800M buybacks over two years; Black Card price rise after peak join season; 2026 180-190 openings. CNN/ABC7 May 10 2024: Classic $10->$15 new members summer 2024, first since 1998; Black Card $25; typical gym ~$50; Benson 'not going to come as a shock'; Zackfia 'odd time'; 40% never in a gym; 'get you off the couch price'. Entrepreneur 2020: 'We don't have pools...'; 15 people per store; cardio 5y, weights 7y, remodel 10y. Fortune 2013: north of 6,000 members/location; avg customer a couple days a week; 4.5M members; 'mowing my lawn'; Dover NH Gold's Gym, price cuts grew membership; Rondeau 1993; franchising 2003. Wikipedia: Grondahl brothers 1992 Dover; Berks Sunrise FL 1993, name from daughter's school project; bought name 2002; lunk alarm; Pizza Monday 1999-2020 first Monday; IPO Aug 6 2015. DellaVigna-Malmendier AER 2006: >$70/mo, 4.3 visits/mo, >$17/visit vs $10 pass, forgo $600.",
+ "plan": {
+  "title": "Planet Fitness Is Built for People Who Don't Show Up",
+  "alt_titles": [
+   "How Planet Fitness Really Makes Money (It's Not the $15)",
+   "Why Planet Fitness Has 7,000 Members Per Gym"
+  ],
+  "description": "Planet Fitness has about 20.8 million members and 2,896 clubs: more than 7,000 members per gym. This is how Planet Fitness really makes money, and why its business works best when many members stay home.\n\nHow Planet Fitness makes money: the $10 (now $15) Classic Card, the Black Card that 66.5% of members pay for, $310M a year in equipment sold to its own franchisees, and a 41.7% adjusted EBITDA margin. Figures marked 'my math' are my own calculations from the company's 2025 results. The verdict is my opinion.\n\nChapters:\n0:00 Intro\n0:45 A failing gym in Dover\n2:30 The ten dollar trick\n4:15 The real product\n5:45 Selling to its own gyms\n7:15 Who really pays\n8:45 Where it goes next\n\nSources:\nhttps://finance.yahoo.com/news/planet-fitness-inc-announces-fourth-113000255.html\nhttps://www.fool.com/earnings/call-transcripts/2026/02/24/planet-fitness-plnt-q4-2025-earnings-transcript\nhttps://abc7.com/post/planet-fitness-raising-prices-increase-membership-gym/14795537/\nhttps://www.entrepreneur.com/franchise/7-on-the-franchise-500-planet-fitness-knows-you-dont/344514\nhttps://fortune.com/2013/11/21/the-southwest-airlines-of-the-gym-business/\nhttps://en.wikipedia.org/wiki/Planet_Fitness\nhttps://econpapers.repec.org/RePEc:aea:aecrev:v:96:y:2006:i:3:p:694-719\n\nNarration is AI-generated. Visuals: stock footage and Wikimedia Commons images (credited below where used).",
+  "tags": [
+   "how planet fitness makes money",
+   "planet fitness",
+   "planet fitness business model",
+   "planet fitness black card",
+   "gym membership",
+   "planet fitness price increase",
+   "franchise business",
+   "business explained",
+   "how it makes money",
+   "gym economics"
+  ],
+  "thumbnail_text": "*7,000* PER GYM",
+  "thumbnail_segment": 3,
+  "alt_thumbnail_text": "PAYING *NOT* TO GO",
+  "alt_thumbnail_segment": 5,
+  "segments": [
+   {
+    "narration": "Planet Fitness has about twenty point eight million members. That's more people than live in New York State.",
+    "broll_query": "gym treadmills",
+    "on_screen": "20.8M",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "gym treadmills row",
+     "tag": "20.8 million members"
+    }
+   },
+   {
+    "narration": "Here's the question nobody asks. Where would they all go if they showed up on the same day?",
+    "broll_query": "crowded gym",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "crowded gym people",
+     "tag": "Where would they go?"
+    }
+   },
+   {
+    "narration": "The company runs two thousand, eight hundred and ninety-six clubs. Do the math, and that's more than seven thousand members per gym.",
+    "broll_query": "gym weights",
+    "on_screen": "7,000+",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "7,000+",
+     "label": "Members per club",
+     "sub": "20.8M members / 2,896 clubs, my math",
+     "bgBroll": "gym weights rack"
+    }
+   },
+   {
+    "narration": "No gym on Earth is built for seven thousand people at once. And Planet Fitness doesn't need it to be.",
+    "broll_query": "gym exterior night",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "Planet Fitness",
+     "tag": "One club. 7,000 members.",
+     "move": "in"
+    }
+   },
+   {
+    "narration": "I think this is one of the smartest business models in America. It's built for a customer most gyms are scared of.",
+    "broll_query": "empty gym",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "empty gym morning",
+     "tag": "The customer gyms fear"
+    }
+   },
+   {
+    "narration": "The person who pays every month, and mostly stays home.",
+    "broll_query": "couch tv",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "person couch watching tv",
+     "tag": "Pays. Stays home."
+    }
+   },
+   {
+    "narration": "Economists have a name for it. In a famous study, gym members paid over seventy dollars a month and went about four times.",
+    "broll_query": "locker room",
+    "on_screen": "$17 A VISIT",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$17",
+     "label": "Paid per visit",
+     "sub": "vs $10 with a pass (DellaVigna & Malmendier, 2006)",
+     "bgBroll": "gym locker room"
+    }
+   },
+   {
+    "narration": "They'd have saved money paying per visit. They didn't. The study's title says it all. Paying not to go to the gym.",
+    "broll_query": "gym entrance",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "Paying *Not to Go* to the Gym",
+     "who": "DellaVigna & Malmendier, American Economic Review",
+     "kicker": "2006",
+     "bgBroll": "gym entrance"
+    }
+   },
+   {
+    "narration": "Planet Fitness turned that idea into a five point three billion dollar machine. To see how, we have to go back to a failing gym in New Hampshire, in 1992.",
+    "broll_query": "small town street",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "timeline",
+     "from": 2026,
+     "to": 1992,
+     "label": "Back to the start",
+     "bgBroll": "small town street"
+    }
+   },
+   {
+    "narration": "In 1992, two brothers, Michael and Marc Grondahl, bought a struggling Gold's Gym franchise in Dover, New Hampshire.",
+    "broll_query": "small town new england",
+    "on_screen": "",
+    "chapter": "A failing gym in Dover",
+    "visual": {
+     "type": "map",
+     "view": "usa",
+     "tag": "Where it started",
+     "points": [
+      {
+       "name": "Dover, NH",
+       "sub": "1992",
+       "lon": -70.87,
+       "lat": 43.2,
+       "at": "Dover"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "It wasn't working. The town was small, and there just weren't enough people paying full price.",
+    "broll_query": "new england town",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "Dover, New Hampshire",
+     "tag": "Dover, New Hampshire",
+     "move": "right"
+    }
+   },
+   {
+    "narration": "So they did something odd. They cut the price. And membership went up.",
+    "broll_query": "gym front desk",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "PRICE DOWN",
+     "label": "Members up",
+     "sub": "Fortune, 2013",
+     "bgBroll": "gym membership desk"
+    }
+   },
+   {
+    "narration": "A college student named Chris Rondeau started working there in 1993. He'd later run the whole company.",
+    "broll_query": "gym desk",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "young man working gym desk",
+     "tag": "Chris Rondeau, 1993"
+    }
+   },
+   {
+    "narration": "Meanwhile, in Florida, a man named Rick Berks had opened his own gym called Planet Fitness. The name came from his daughter's school project.",
+    "broll_query": "florida street",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "map",
+     "view": "usa",
+     "tag": "Two gyms, one name",
+     "points": [
+      {
+       "name": "Dover, NH",
+       "sub": "the brothers",
+       "lon": -70.87,
+       "lat": 43.2
+      },
+      {
+       "name": "Sunrise, FL",
+       "sub": "Rick Berks, 1993",
+       "lon": -80.26,
+       "lat": 26.13,
+       "at": "Florida"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "In 2002, the brothers bought the Planet Fitness name from him. A year later, they started selling franchises.",
+    "broll_query": "business handshake",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "timeline",
+     "from": 1993,
+     "to": 2003,
+     "label": "Franchising begins",
+     "bgBroll": "business handshake"
+    }
+   },
+   {
+    "narration": "And they built the gym around one kind of person. Not the bodybuilder. The person who's scared of the bodybuilder.",
+    "broll_query": "bodybuilder lifting",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "bodybuilder lifting heavy weights",
+     "tag": "Not him"
+    }
+   },
+   {
+    "narration": "They called it the Judgement Free Zone. Purple and yellow walls. Rows of cardio machines. And no heavy grunting allowed.",
+    "broll_query": "cardio machines",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "gym cardio machines row",
+     "tag": "Judgement Free Zone"
+    }
+   },
+   {
+    "narration": "If someone dropped weights or grunted too loudly, staff could set off a siren with a flashing light. They call it the lunk alarm.",
+    "broll_query": "red siren light",
+    "on_screen": "LUNK ALARM",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "THE"
+      },
+      {
+       "text": "*LUNK ALARM*",
+       "at": "lunk"
+      }
+     ],
+     "bgBroll": "flashing red light"
+    }
+   },
+   {
+    "narration": "Serious lifters hated it. That was kind of the point.",
+    "broll_query": "dumbbells floor",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "man dropping dumbbells gym",
+     "tag": "That was the point"
+    }
+   },
+   {
+    "narration": "Then there was the pizza. Starting in 1999, many clubs gave out free pizza on the first Monday night of each month.",
+    "broll_query": "pizza slices",
+    "on_screen": "FREE PIZZA",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "pizza boxes slices",
+     "tag": "Pizza Monday"
+    }
+   },
+   {
+    "narration": "A gym, handing out pizza. It sounds like a joke. But it tells you exactly who they wanted. People who'd never set foot in a gym.",
+    "broll_query": "eating pizza",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "friends eating pizza laughing",
+     "tag": "Who they wanted"
+    }
+   },
+   {
+    "narration": "And it worked. By 2013, Planet Fitness had about four and a half million members.",
+    "broll_query": "gym exercising",
+    "on_screen": "4.5M",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "4.5 MILLION",
+     "label": "Members, 2013",
+     "sub": "Fortune",
+     "bgBroll": "gym people exercising"
+    }
+   },
+   {
+    "narration": "Back in 2012, members spent about six hundred and eighty million dollars across the whole system. Last year, it was five point three billion. Nearly eight times more.",
+    "broll_query": "city skyline timelapse",
+    "on_screen": "8X",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "System-wide sales",
+     "unit": "$B",
+     "items": [
+      {
+       "label": "2012",
+       "value": 0.68
+      },
+      {
+       "label": "2025",
+       "value": 5.3,
+       "color": "red",
+       "at": "five"
+      }
+     ],
+     "bgBroll": "city skyline timelapse"
+    }
+   },
+   {
+    "narration": "Fortune magazine said each location had north of six thousand members on average. And that the average customer came in only a couple of days a week.",
+    "broll_query": "gym entrance door",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "the average customer only comes in *a couple of days a week*",
+     "who": "Fortune",
+     "kicker": "2013",
+     "bgBroll": "gym entrance door"
+    }
+   },
+   {
+    "narration": "So how do you make money charging ten dollars a month? That's where it gets clever.",
+    "broll_query": "money cash register",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "cash register money",
+     "tag": "Ten dollars a month"
+    }
+   },
+   {
+    "narration": "Wall Street liked the answer. On August sixth, 2015, Planet Fitness went public on the New York Stock Exchange.",
+    "broll_query": "stock exchange",
+    "on_screen": "2015 IPO",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "New York Stock Exchange",
+     "tag": "IPO, August 6, 2015",
+     "move": "up"
+    }
+   },
+   {
+    "narration": "By the middle of 2019, it had one thousand, eight hundred and fifty-nine locations. And in five years, memberships had doubled, from seven million to more than fourteen million.",
+    "broll_query": "busy gym",
+    "on_screen": "14M",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "14 MILLION+",
+     "label": "Members by 2019",
+     "sub": "up from 7 million in five years (Entrepreneur)",
+     "bgBroll": "busy gym morning"
+    }
+   },
+   {
+    "narration": "Start with the cost side. A normal gym has pools, classes and trainers. Planet Fitness skipped all of that.",
+    "broll_query": "swimming pool empty",
+    "on_screen": "",
+    "chapter": "The ten dollar trick",
+    "visual": {
+     "type": "chain",
+     "steps": [
+      {
+       "label": "No pool"
+      },
+      {
+       "label": "No classes"
+      },
+      {
+       "label": "No instructors"
+      }
+     ],
+     "tag": "What they cut",
+     "bgBroll": "swimming pool empty"
+    }
+   },
+   {
+    "narration": "Rondeau put it plainly to Entrepreneur magazine.",
+    "broll_query": "office desk",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "office interview desk",
+     "tag": "The CEO"
+    }
+   },
+   {
+    "narration": "We don't have pools, we don't have classes, we don't have instructors to pay.",
+    "broll_query": "gym empty floor",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "We don't have pools, we don't have classes, we don't have *instructors to pay*.",
+     "who": "Chris Rondeau, then CEO, to Entrepreneur",
+     "kicker": "2020",
+     "bgBroll": "gym empty floor"
+    }
+   },
+   {
+    "narration": "He also said they run each store with about fifteen people.",
+    "broll_query": "gym staff",
+    "on_screen": "15 STAFF",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "15",
+     "label": "Staff per club",
+     "sub": "Chris Rondeau, 2020",
+     "bgBroll": "gym staff front desk"
+    }
+   },
+   {
+    "narration": "So the costs are low. But the real trick is on the other side. The price.",
+    "broll_query": "card payment",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "credit card payment terminal",
+     "tag": "The real trick"
+    }
+   },
+   {
+    "narration": "Ten dollars a month is what's called a get-you-off-the-couch price. It's so low that canceling feels pointless.",
+    "broll_query": "person couch",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "It's a *get you off the couch* price.",
+     "who": "Former Planet Fitness CEO, quoted by CNN",
+     "kicker": "2022",
+     "bgBroll": "person couch"
+    }
+   },
+   {
+    "narration": "Compare that to a typical American gym, which CNN says costs around fifty dollars a month.",
+    "broll_query": "gym membership card",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "versus",
+     "left": {
+      "name": "$10",
+      "sub": "Planet Fitness Classic, until 2024"
+     },
+     "right": {
+      "name": "~$50",
+      "sub": "typical US gym (CNN)",
+      "color": "red"
+     },
+     "vs": "VS",
+     "bgBroll": "gym membership card"
+    }
+   },
+   {
+    "narration": "At fifty dollars, you notice it on your bank statement. You feel guilty. You cancel.",
+    "broll_query": "bank app phone",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "bank statement phone app",
+     "tag": "You notice $50"
+    }
+   },
+   {
+    "narration": "At ten, you think, I'll start going next week. And you keep paying.",
+    "broll_query": "calendar",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "calendar flipping pages",
+     "tag": "Next week..."
+    }
+   },
+   {
+    "narration": "That's the economics study again, in real life. And Planet Fitness is honest about it, in its own way. Rondeau told Fortune that working out was like mowing his lawn.",
+    "broll_query": "lawn mower grass",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "I compare it to *mowing my lawn*.",
+     "who": "Chris Rondeau, to Fortune",
+     "kicker": "2013",
+     "bgBroll": "lawn mower grass"
+    }
+   },
+   {
+    "narration": "I don't want to do it. I know I have to.",
+    "broll_query": "mowing lawn",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "man mowing lawn",
+     "tag": "I know I have to"
+    }
+   },
+   {
+    "narration": "Another time, he said working out is a need to do, not a want to do.",
+    "broll_query": "alarm clock morning",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "working out is a *need to do*, not a want to do",
+     "who": "Chris Rondeau, to Entrepreneur",
+     "kicker": "2020",
+     "bgBroll": "alarm clock morning"
+    }
+   },
+   {
+    "narration": "That's the customer they built for. Someone who wants to want to go.",
+    "broll_query": "running shoes door",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "sneakers by door",
+     "tag": "Wants to want to go"
+    }
+   },
+   {
+    "narration": "Now, I'm not saying nobody goes. Plenty of people work out there every day. The company says forty percent of its members had never belonged to a gym before.",
+    "broll_query": "beginner workout",
+    "on_screen": "40%",
+    "chapter": "",
+    "visual": {
+     "type": "waffle",
+     "from": 0,
+     "to": 40,
+     "label": "Members who'd never joined a gym before (company)",
+     "toLabel": "40%",
+     "bgBroll": "gym beginner workout"
+    }
+   },
+   {
+    "narration": "That's a real achievement. But here's what makes the model work. It doesn't depend on everyone showing up. A club can sell far more memberships than it could ever hold at once.",
+    "broll_query": "quiet gym",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "gym quiet afternoon",
+     "tag": "Sold more than it can hold"
+    }
+   },
+   {
+    "narration": "And the ten dollars? It turns out that's not where the money is.",
+    "broll_query": "wallet money",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$10",
+     "label": "The bait?",
+     "bgBroll": "money wallet"
+    }
+   },
+   {
+    "narration": "Walk into any Planet Fitness and they'll offer you an upgrade. The Black Card.",
+    "broll_query": "black card",
+    "on_screen": "",
+    "chapter": "The real product",
+    "visual": {
+     "type": "clip",
+     "broll": "black credit card closeup",
+     "tag": "The upgrade"
+    }
+   },
+   {
+    "narration": "CNN reported it at about twenty-five dollars a month in 2024. You get any club, a guest, massage chairs, tanning.",
+    "broll_query": "massage chair",
+    "on_screen": "$25",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$25",
+     "label": "Black Card, per month",
+     "sub": "CNN, 2024",
+     "bgBroll": "massage chair"
+    }
+   },
+   {
+    "narration": "The Classic gets people in the door. The Black Card is what most of them end up paying for.",
+    "broll_query": "gym entrance",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "versus",
+     "left": {
+      "name": "Classic",
+      "sub": "gets you in"
+     },
+     "right": {
+      "name": "Black Card",
+      "sub": "what most pay",
+      "color": "red"
+     },
+     "vs": "\u2192",
+     "bgBroll": "gym entrance"
+    }
+   },
+   {
+    "narration": "At the end of 2025, sixty-six and a half percent of members were on the Black Card. A record.",
+    "broll_query": "tanning bed",
+    "on_screen": "66.5%",
+    "chapter": "",
+    "visual": {
+     "type": "donut",
+     "value": 66.5,
+     "title": "Members on the Black Card",
+     "sub": "end of 2025, record high",
+     "bgBroll": "gym tanning bed"
+    }
+   },
+   {
+    "narration": "Up two point six points in just one year. Every quarter, a few more people decide the upgrade is worth it.",
+    "broll_query": "massage chair",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "massage chair relaxing",
+     "tag": "Every quarter, more"
+    }
+   },
+   {
+    "narration": "So the cheap price is the hook. Two out of three members pay more than double it.",
+    "broll_query": "front desk",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "customer upgrade front desk",
+     "tag": "Two out of three"
+    }
+   },
+   {
+    "narration": "And then, in 2024, the hook itself got more expensive.",
+    "broll_query": "price tag",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "timeline",
+     "from": 2013,
+     "to": 2024,
+     "label": "The price hike",
+     "bgBroll": "price tag"
+    }
+   },
+   {
+    "narration": "For the first time since 1998, Planet Fitness raised the Classic Card for new members. From ten dollars to fifteen. A fifty percent jump.",
+    "broll_query": "price increase sign",
+    "on_screen": "+50%",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Classic Card, new members",
+     "unit": "$",
+     "items": [
+      {
+       "label": "1998-2024",
+       "value": 10
+      },
+      {
+       "label": "Summer 2024",
+       "value": 15,
+       "color": "red",
+       "at": "fifteen"
+      }
+     ],
+     "bgBroll": "price increase sign"
+    }
+   },
+   {
+    "narration": "An analyst on the call said it seemed like an odd time to take a fifty percent price increase.",
+    "broll_query": "stock market screen",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "it does seem like an *odd time* to take a 50% price increase",
+     "who": "Sharon Zackfia, William Blair analyst",
+     "kicker": "May 2024",
+     "bgBroll": "stock market screen"
+    }
+   },
+   {
+    "narration": "The interim CEO's answer? People are used to prices going up.",
+    "broll_query": "grocery prices shelf",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "it is not going to come as a *shock* to anybody",
+     "who": "Craig Benson, interim CEO",
+     "kicker": "May 2024",
+     "bgBroll": "grocery prices shelf"
+    }
+   },
+   {
+    "narration": "And he was right. Members didn't leave. In 2025, the company added one point one million net new members.",
+    "broll_query": "gym evening",
+    "on_screen": "+1.1M",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "+1.1 MILLION",
+     "label": "Net new members, 2025",
+     "sub": "company earnings call",
+     "bgBroll": "gym crowd evening"
+    }
+   },
+   {
+    "narration": "Same club sales were up six point seven percent for the year. And about eighty percent of the growth at the end of the year came from higher prices, not more people.",
+    "broll_query": "money counting",
+    "on_screen": "80%",
+    "chapter": "",
+    "visual": {
+     "type": "donut",
+     "value": 80,
+     "approx": true,
+     "title": "Q4 same club growth from higher rates",
+     "sub": "the rest from more members",
+     "bgBroll": "money counting"
+    }
+   },
+   {
+    "narration": "That's the power of a price nobody thinks about. You can raise it, and people still stay.",
+    "broll_query": "city street",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "people walking city street",
+     "tag": "Nobody thinks about it"
+    }
+   },
+   {
+    "narration": "But even the memberships aren't the whole story. The quietest part of this business is the treadmills.",
+    "broll_query": "treadmill closeup",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "treadmills closeup running",
+     "tag": "The treadmills"
+    }
+   },
+   {
+    "narration": "Most Planet Fitness clubs aren't owned by Planet Fitness. They're owned by franchisees, business owners who pay to use the brand.",
+    "broll_query": "business owners meeting",
+    "on_screen": "",
+    "chapter": "Selling to its own gyms",
+    "visual": {
+     "type": "empire",
+     "center": "Planet Fitness",
+     "nodes": [
+      {
+       "label": "Franchisees",
+       "sub": "own most clubs"
+      },
+      {
+       "label": "Royalties",
+       "sub": "from members' fees"
+      },
+      {
+       "label": "Equipment",
+       "sub": "sold to franchisees"
+      },
+      {
+       "label": "Own clubs",
+       "sub": "run directly"
+      }
+     ],
+     "bgBroll": "business owners meeting"
+    }
+   },
+   {
+    "narration": "Those franchisees pay royalties. But they also have to buy their equipment from Planet Fitness.",
+    "broll_query": "delivery truck",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "gym equipment delivery truck",
+     "tag": "Bought from headquarters"
+    }
+   },
+   {
+    "narration": "And the rules are strict. Cardio machines get replaced after five years. Weight machines after seven. The whole club gets remodeled every ten.",
+    "broll_query": "new gym equipment",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "ledger",
+     "title": "Replacement rules",
+     "rows": [
+      {
+       "year": "5 yrs",
+       "name": "Cardio machines",
+       "at": "Cardio"
+      },
+      {
+       "year": "7 yrs",
+       "name": "Weight machines",
+       "at": "Weight"
+      },
+      {
+       "year": "10 yrs",
+       "name": "Full remodel",
+       "at": "remodeled"
+      }
+     ],
+     "bgBroll": "new gym equipment"
+    }
+   },
+   {
+    "narration": "Every new club needs a full set. Every old club needs new machines, again and again.",
+    "broll_query": "gym machines",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "gym machines rows new",
+     "tag": "Again and again"
+    }
+   },
+   {
+    "narration": "In 2025, Planet Fitness made three hundred and ten million dollars just selling equipment. Up twenty-one percent.",
+    "broll_query": "factory machines",
+    "on_screen": "$310M",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$310 MILLION",
+     "label": "Equipment revenue, 2025",
+     "sub": "up 21.1%",
+     "bgBroll": "treadmill factory"
+    }
+   },
+   {
+    "narration": "Here's the full picture for 2025. Corporate clubs brought in five hundred and forty-six million. Franchise fees, four hundred and sixty-eight million. Equipment, three hundred and ten million.",
+    "broll_query": "financial charts",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Planet Fitness revenue, 2025",
+     "unit": "$M",
+     "items": [
+      {
+       "label": "Corporate clubs",
+       "value": 546,
+       "at": "Corporate"
+      },
+      {
+       "label": "Franchise",
+       "value": 468,
+       "at": "Franchise"
+      },
+      {
+       "label": "Equipment",
+       "value": 310,
+       "at": "Equipment",
+       "color": "red"
+      }
+     ],
+     "bgBroll": "financial charts"
+    }
+   },
+   {
+    "narration": "Total, one point three billion dollars in revenue. And two hundred and twenty million in profit.",
+    "broll_query": "office night",
+    "on_screen": "$1.3B",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$1.3 BILLION",
+     "label": "Revenue, 2025",
+     "sub": "net income $220.3M",
+     "bgBroll": "office skyline night"
+    }
+   },
+   {
+    "narration": "Here's what I find wild. Members across the whole system spent five point three billion dollars at Planet Fitness clubs last year. The company keeps a slice of almost every dollar, without owning most of the buildings.",
+    "broll_query": "shopping mall exterior",
+    "on_screen": "$5.3B",
+    "chapter": "",
+    "visual": {
+     "type": "versus",
+     "left": {
+      "name": "$5.3B",
+      "sub": "system-wide sales"
+     },
+     "right": {
+      "name": "$1.3B",
+      "sub": "Planet Fitness revenue",
+      "color": "red"
+     },
+     "vs": "\u2192",
+     "bgBroll": "shopping mall exterior"
+    }
+   },
+   {
+    "narration": "Its adjusted profit margin, before interest, taxes and some other costs, was about forty-two percent.",
+    "broll_query": "stock chart",
+    "on_screen": "41.7%",
+    "chapter": "",
+    "visual": {
+     "type": "donut",
+     "value": 41.7,
+     "title": "Adjusted EBITDA margin, 2025",
+     "sub": "$551.6M on $1.3B",
+     "bgBroll": "stock chart screen"
+    }
+   },
+   {
+    "narration": "Think about that. A gym chain, with margins like a software company. That's the machine.",
+    "broll_query": "data center",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "server room lights",
+     "tag": "Like a software company"
+    }
+   },
+   {
+    "narration": "So who pays for it? And is anyone getting a bad deal?",
+    "broll_query": "thinking window",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "person thinking window",
+     "tag": "Who pays?"
+    }
+   },
+   {
+    "narration": "Let's be fair here. Fifteen dollars for a clean gym with hundreds of machines is a good price. If you go.",
+    "broll_query": "woman treadmill",
+    "on_screen": "",
+    "chapter": "Who really pays",
+    "visual": {
+     "type": "clip",
+     "broll": "woman running treadmill",
+     "tag": "A good deal. If you go."
+    }
+   },
+   {
+    "narration": "Plenty of members do. For them, it's one of the cheapest gyms in the country.",
+    "broll_query": "man dumbbells",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "man lifting dumbbells gym",
+     "tag": "For regulars"
+    }
+   },
+   {
+    "narration": "But the model is built so the club works even if many members barely show. The people who stay home are paying for the people who come.",
+    "broll_query": "empty gym evening",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "chain",
+     "steps": [
+      {
+       "label": "Members who rarely go"
+      },
+      {
+       "label": "Pay every month",
+       "owned": true
+      },
+      {
+       "label": "Keep the club cheap for regulars",
+       "owned": true
+      }
+     ],
+     "ownedText": "the deal",
+     "tag": "Who pays for whom",
+     "bgBroll": "empty gym evening"
+    }
+   },
+   {
+    "narration": "Remember the study. People paid seventy dollars a month and went about four times. On average, they gave up six hundred dollars they could have saved.",
+    "broll_query": "money falling",
+    "on_screen": "$600",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$600",
+     "label": "Savings members gave up",
+     "sub": "DellaVigna & Malmendier, 2006",
+     "bgBroll": "money falling"
+    }
+   },
+   {
+    "narration": "The same study found something else. Members on monthly plans were seventeen percent more likely to still be signed up after a year than people who paid yearly. The monthly charge is easy to forget. So it keeps running.",
+    "broll_query": "subscription app",
+    "on_screen": "+17%",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "+17%",
+     "label": "More likely to stay enrolled past a year",
+     "sub": "monthly vs annual contracts (DellaVigna & Malmendier)",
+     "bgBroll": "phone subscription app"
+    }
+   },
+   {
+    "narration": "That study wasn't about Planet Fitness. But it explains why a cheap monthly plan is so powerful. We all think future us is going to the gym.",
+    "broll_query": "new year gym",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "new year resolution gym",
+     "tag": "Future you"
+    }
+   },
+   {
+    "narration": "And Planet Fitness is very good at finding new customers early. In 2025, more than three point seven million teens used its free summer pass.",
+    "broll_query": "teens workout",
+    "on_screen": "3.7M",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "3.7 MILLION",
+     "label": "Teens on the free summer pass, 2025",
+     "sub": "19 million workouts",
+     "bgBroll": "teenagers gym workout"
+    }
+   },
+   {
+    "narration": "The company says eight point three percent of them became paying members. Free in summer. Fifteen dollars a month after that.",
+    "broll_query": "teenagers phone",
+    "on_screen": "8.3%",
+    "chapter": "",
+    "visual": {
+     "type": "waffle",
+     "from": 0,
+     "to": 8.3,
+     "label": "Summer pass teens who became paying members",
+     "toLabel": "8.3%",
+     "bgBroll": "teenagers phone"
+    }
+   },
+   {
+    "narration": "The pass started in 2019. By May 2025, the company said ten million students had used it. That's a whole generation that learned to work out inside a purple and yellow box.",
+    "broll_query": "teens gym",
+    "on_screen": "10M",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "teenagers working out gym",
+     "tag": "10 million students"
+    }
+   },
+   {
+    "narration": "And the money keeps flowing up. Over the last two years, Planet Fitness spent nearly eight hundred million dollars buying back its own stock.",
+    "broll_query": "wall street",
+    "on_screen": "$800M",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "~$800 MILLION",
+     "label": "Stock buybacks, last two years",
+     "sub": "per the CFO, Feb 2026",
+     "bgBroll": "wall street building"
+    }
+   },
+   {
+    "narration": "That's money returned to shareholders. Some of it, you could say, from people who signed up in January and never came back.",
+    "broll_query": "snow gym window",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "gym empty january snow",
+     "tag": "Signed up in January"
+    }
+   },
+   {
+    "narration": "Now, is that a scam? No. Nobody's forced to join, and cancelling is your choice.",
+    "broll_query": "contract signing",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "A scam?"
+      },
+      {
+       "text": "*No.*"
+      }
+     ],
+     "bgBroll": "gym contract signing"
+    }
+   },
+   {
+    "narration": "But I think it's worth being honest about what you're buying.",
+    "broll_query": "reading contract",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "person reading contract",
+     "tag": "What you're buying"
+    }
+   },
+   {
+    "narration": "Today, Planet Fitness is still growing. It plans one hundred and eighty to one hundred and ninety new clubs in 2026. It passed one million members outside the US last year.",
+    "broll_query": "world map lights",
+    "on_screen": "180-190",
+    "chapter": "Where it goes next",
+    "visual": {
+     "type": "map",
+     "view": "world",
+     "tag": "Still growing",
+     "points": [
+      {
+       "name": "USA",
+       "sub": "2,896 clubs total",
+       "lon": -98,
+       "lat": 39
+      },
+      {
+       "name": "1M+ members abroad",
+       "sub": "200+ clubs",
+       "lon": 10,
+       "lat": 50,
+       "at": "outside"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "It also has a new boss. Rondeau left in 2023, and Colleen Keating became CEO in 2024. Her first big call was riding out the price hike.",
+    "broll_query": "office window",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "business woman office window",
+     "tag": "New CEO, 2024"
+    }
+   },
+   {
+    "narration": "Her forecast for 2026 is more of the same. Revenue up about nine percent, and same club sales up four to five percent.",
+    "broll_query": "stock chart",
+    "on_screen": "+9%",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "+9%",
+     "label": "Revenue forecast, 2026",
+     "sub": "same club sales +4% to 5%",
+     "bgBroll": "stock chart rising"
+    }
+   },
+   {
+    "narration": "And the Black Card price is next. The company has said it plans to raise it after the busy January season.",
+    "broll_query": "price tag",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "price tag change",
+     "tag": "Next: the Black Card"
+    }
+   },
+   {
+    "narration": "If history is any guide, most members won't even notice.",
+    "broll_query": "busy street",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "people walking busy street",
+     "tag": "Will anyone notice?"
+    }
+   },
+   {
+    "narration": "So here's my verdict. Planet Fitness didn't build a gym. It built a membership business, with a gym attached.",
+    "broll_query": "gym night",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "A membership business"
+      },
+      {
+       "text": "with *a gym attached*"
+      }
+     ],
+     "bgBroll": "gym exterior night"
+    }
+   },
+   {
+    "narration": "The low price gets you in. The Black Card raises the bill. The franchisees buy the machines. And the members who stay home keep the whole thing cheap for everyone who shows up.",
+    "broll_query": "gym machines",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "chain",
+     "steps": [
+      {
+       "label": "Low price"
+      },
+      {
+       "label": "Black Card",
+       "owned": true
+      },
+      {
+       "label": "Equipment sales",
+       "owned": true
+      },
+      {
+       "label": "Members who stay home",
+       "owned": true
+      }
+     ],
+     "ownedText": "the machine",
+     "tag": "The machine",
+     "bgBroll": "gym machines"
+    }
+   },
+   {
+    "narration": "So if you've got a membership you're not using, maybe this is your sign. Either go tomorrow, or cancel it.",
+    "broll_query": "tying shoes",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "sneakers tying laces",
+     "tag": "Go, or cancel"
+    }
+   },
+   {
+    "narration": "And if you want to see another business that makes money when you don't use what you paid for, watch my video on how Costco really makes money. Subscribe for the next one.",
+    "broll_query": "warehouse store",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "warehouse store aisles",
+     "tag": "Next: Costco"
+    }
+   }
+  ],
+  "sources": [
+   "https://finance.yahoo.com/news/planet-fitness-inc-announces-fourth-113000255.html",
+   "https://www.fool.com/earnings/call-transcripts/2026/02/24/planet-fitness-plnt-q4-2025-earnings-transcript",
+   "https://abc7.com/post/planet-fitness-raising-prices-increase-membership-gym/14795537/",
+   "https://www.entrepreneur.com/franchise/7-on-the-franchise-500-planet-fitness-knows-you-dont/344514",
+   "https://fortune.com/2013/11/21/the-southwest-airlines-of-the-gym-business/",
+   "https://en.wikipedia.org/wiki/Planet_Fitness",
+   "https://econpapers.repec.org/RePEc:aea:aecrev:v:96:y:2006:i:3:p:694-719"
+  ],
+  "uses_realistic_ai_media": false,
+  "originality_note": "Original script from Planet Fitness's FY2025 results and Q4 call, CNN, Fortune, Entrepreneur and the DellaVigna-Malmendier study; no analytics file yet (uploads still private), so applied the packaging playbook: take-a-side title, line one states the stakes, chapter rehooks, pictures from the first second."
+ }
+}
