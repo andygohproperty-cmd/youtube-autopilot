@@ -18,7 +18,7 @@ blurred background.
 
 | type | fields |
 | --- | --- |
-| photo | image, tag, move (in/out/left/right/up), frame (true: framed on blur; default when not wide) |
+| photo | image, tag, move (in/out/left/right/up), focus ("50% 30%"), frame (true: framed on blur; off by default: andy wants full-screen pictures, never cut-outs) |
 | clip | broll, tag, bw |
 | collage | items [{image or label, label, at, pos [x,y], h}], stamp {text, at} |
 | text | lines [{text, at, size, color: "red", mark: "red", serif}] |
