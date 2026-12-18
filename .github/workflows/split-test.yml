@@ -10,6 +10,6 @@ jobs:
   test:
     uses: ./.github/workflows/render-split.yml
     with:
-      plan: versions/biz_explainers-20261216-sfx-preview.json
-      mode: test
+      plan: versions/biz_explainers-20261102-v4.json
+      mode: review
     secrets: inherit
