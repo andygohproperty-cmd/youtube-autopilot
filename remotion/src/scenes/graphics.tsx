@@ -283,7 +283,7 @@ export const Bars = ({scene}: SceneProps) => {
                   <div style={{height: "100%", width: `${(it.value / max) * 100 * k}%`, backgroundColor: it.color === "muted" ? C.muted : it.color === "gold" ? C.gold : C.red}} />
                 </div>
                 <div style={{width: 200, textAlign: "right", fontFamily: F.display, fontSize: 76, color: C.ink}}>
-                  {it.prefix || ""}{(it.value * k).toFixed(it.decimals || 0)}{scene.unit || ""}
+                  {it.prefix || ""}{(it.value * k).toFixed(it.decimals || 0)}{it.suffix ?? (it.prefix ? "" : scene.unit || "")}
                 </div>
               </div>
             );

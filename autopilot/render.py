@@ -323,11 +323,28 @@ def leads_for(channel: Channel, segments: list[Segment]) -> list[float]:
     return leads
 
 
-def _recent_music(channel: Channel, last: int = 100000) -> set[str]:
-    """Music any earlier video used: a track is never used twice (andy 2026-12-15)."""
+def _recent_music(channel: Channel, title: str = "", last: int = 100000) -> set[str]:
+    """Music any earlier video used: a track is never used twice (andy 2026-12-15). A re-render of the
+    same video (same title) may keep its own tracks."""
     from .config import DATA_DIR, _jsonl
     booked = _jsonl(DATA_DIR / "music" / f"{channel.id}.jsonl")
-    return {m for r in history(channel.id)[-last:] + booked for m in r.get("music", [])}
+    return {m for r in history(channel.id)[-last:] + booked
+            if not (title and r.get("title") == title) for m in r.get("music", [])}
+
+
+def _music_blocks(segments: list[Segment], durations: list[float], start: float = 0.0) -> list[tuple[float, str]]:
+    """[(start, mood)] for the hook and each chapter: a segment's `music` field, else musicplan's arc.
+    The hook's music starts as the narration does (after the flip-book intro)."""
+    from .musicplan import chapter_moods
+    starts, t = [(start, segments[0].music if segments else "")], 0.0
+    for seg, dur in zip(segments, durations):
+        if seg.chapter and t > 0:
+            starts.append((t, seg.music))
+        t += dur
+    if len(starts) == 1:          # no chapters (Shorts): the channel's single bed
+        return []
+    arc = chapter_moods(len(starts) - 1)
+    return [(at, mood or arc[k]) for k, (at, mood) in enumerate(starts)]
 
 
 def render(channel: Channel, segments: list[Segment], durations: list[float], leads: list[float],
@@ -346,10 +363,11 @@ def render(channel: Channel, segments: list[Segment], durations: list[float], le
         cues, credits = render_remotion(channel, segments, durations, leads, narration, workdir, title, silent, intro)
         audio = workdir / "mix.wav"
         tracks = mix(narration, cues, _sections(segments, durations), channel.music_mood, audio,
-                     avoid=_recent_music(channel))   # a low bed: documentaries keep music well under the voice
+                     avoid=_recent_music(channel, title), blocks=_music_blocks(segments, durations, intro),
+                     seed=title)
         out = workdir / "final.mp4"
         _ff("-i", str(silent), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out))
+            "-c:a", "aac", "-b:a", "384k", "-shortest", "-movflags", "+faststart", str(out))
         return out, tracks, credits
     if animated:
         from .animate import render_scenes
@@ -363,7 +381,7 @@ def render(channel: Channel, segments: list[Segment], durations: list[float], le
                      title=title if channel.hook_captions else "")
     audio = workdir / "mix.wav"
     tracks = mix(narration, cues, _sections(segments, durations), channel.music_mood, audio,
-                 avoid=_recent_music(channel))
+                 avoid=_recent_music(channel, title), blocks=_music_blocks(segments, durations), seed=title)
 
     out = workdir / "final.mp4"
     fonts = ASSETS_DIR / "fonts"

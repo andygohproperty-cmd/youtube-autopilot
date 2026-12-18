@@ -45,3 +45,14 @@ scene changes (at most one every 3.5 s), a pop on stats, and a low music bed (Yo
 in `assets/music/<mood>/`, else original generated music). Set `FORCED_ALIGN=0` or `UPSCALE=0` to skip.
 
 Preview locally: `cd remotion && npm ci && npx remotion studio`.
+
+## Evidence desk (`desk`, 2026-12-16)
+One dark desk per video; items land on it as they are said and a camera glides between them (every shot
+moves). `{"type": "desk", "items": [...], "wide": "cue word"?, "surface": "desk"|"cork"|"blueprint"}`.
+Each item: `kind`, `at` (cue word; the first item is always there from the cut), optional `pos [x,y]`, `h`.
+- photo `{image, label, cutout?, broll?}` (cutout = rembg sticker; broll = moving fallback), clip `{broll, label}`
+- headline `{text, source, date, highlight}` (our own card, never a screenshot), card `{title, lines[]}`
+- receipt `{title, lines [[name, amount]], total, mark}`, note `{text}` (handwritten), price `{value, label}`
+- stamp `{text, color}` (lands on the item before it), word `{text, color}` (big keyword behind the item before it)
+- count `{value, label}` (rolls up), string/arrow `{from, to, label}` (item indexes; list them after both items)
+Every item gets a sound hit (autopilot/remotion.py DESK_SFX). Example plan: versions/build_mcd_desk.py.
