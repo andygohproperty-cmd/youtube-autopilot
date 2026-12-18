@@ -14,7 +14,7 @@ Report goes to branch `previews` as `<name>-qa.md` / `<name>-qa.json`, next to `
 | Pictures from second 1 | first 1.5 s must not be a plain screen |
 | Full-screen pictures | share of time on plain backgrounds (text cards / small cut-outs) |
 | Hook + visual cadence | longest hold without a visual change (hook <= 3 s, body <= 8 s) |
-| Music under voice | dB gap voice vs bed (stems if saved, else estimated from mix), target 25-30 dB |
+| Music under voice | dB gap voice vs bed (stems if saved, else estimated from mix), target ~14 dB (andy, 18 Dec: 19 dB felt 'missing') |
 | Loudness / dead air | ebur128 (~-14 LUFS), silences > 3 s |
 | Length | long-form 11-13 min, Shorts <= 60 s |
 | CTA + ending | subscribe nudge (`subscribe_at` / props `cta` / narration), "watch next" close |

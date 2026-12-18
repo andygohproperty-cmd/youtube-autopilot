@@ -2,8 +2,14 @@
  "about": "andy's taste, applied by the QA gate (autopilot/qa.py) to every video. Rules grow from his verdicts (python -m autopilot.qa feedback). Thresholds are the measured-check limits.",
  "graduate_after": 10,
  "thresholds": {
-  "long_minutes": [11, 13],
-  "music_gap_db": [25, 30],
+  "long_minutes": [
+   11,
+   13
+  ],
+  "music_gap_db": [
+   12,
+   17
+  ],
   "empty_max_s": 1.0,
   "card_share": 0.6,
   "card_max_s": 4,
@@ -17,15 +23,45 @@
   "silence_max_s": 3
  },
  "rules": [
-  {"rule": "Never an empty or blank screen: every second shows a picture, graphic or words.", "source": "andy 2026-12-15"},
-  {"rule": "The hook opens on pictures from the very first second, never a title card or black screen.", "source": "andy 2026-12-15"},
-  {"rule": "Prefer full-screen photos/footage over small cut-out pictures on a plain background.", "source": "andy 2026-12-18"},
-  {"rule": "More pictures and graphics, fewer words on screen; avoid text-only cards.", "source": "andy 2026-12-15"},
-  {"rule": "Music clearly quieter than the voice-over.", "source": "andy 2026-12-15"},
-  {"rule": "Every video uses different music; never reuse a track. No cheap/generated-sounding music.", "source": "andy 2026-12-15"},
-  {"rule": "Captions small and clean; word-by-word changing captions are liked.", "source": "andy 2026-12-15"},
-  {"rule": "The opening must feel exciting, not boring: flip-book cold open of the video's own photos (no words), starting on a high with cinematic music.", "source": "andy 2026-12-16"},
-  {"rule": "Thumbnails must not show brand logos or political banners as the main image.", "source": "QA review 2026-12-17"},
-  {"rule": "Every video has a like/subscribe nudge.", "source": "andy 2026-12-18"}
+  {
+   "rule": "Never an empty or blank screen: every second shows a picture, graphic or words.",
+   "source": "andy 2026-12-15"
+  },
+  {
+   "rule": "The hook opens on pictures from the very first second, never a title card or black screen.",
+   "source": "andy 2026-12-15"
+  },
+  {
+   "rule": "Prefer full-screen photos/footage over small cut-out pictures on a plain background.",
+   "source": "andy 2026-12-18"
+  },
+  {
+   "rule": "More pictures and graphics, fewer words on screen; avoid text-only cards.",
+   "source": "andy 2026-12-15"
+  },
+  {
+   "rule": "Every video uses different music; never reuse a track. No cheap/generated-sounding music.",
+   "source": "andy 2026-12-15"
+  },
+  {
+   "rule": "Captions small and clean; word-by-word changing captions are liked.",
+   "source": "andy 2026-12-15"
+  },
+  {
+   "rule": "The opening must feel exciting, not boring: flip-book cold open of the video's own photos (no words), starting on a high with cinematic music.",
+   "source": "andy 2026-12-16"
+  },
+  {
+   "rule": "Thumbnails must not show brand logos or political banners as the main image.",
+   "source": "QA review 2026-12-17"
+  },
+  {
+   "rule": "Every video has a like/subscribe nudge.",
+   "source": "andy 2026-12-18"
+  },
+  {
+   "rule": "Music sits about 14 dB under the voice (ducked under speech): clearly audible, never drowning the voice. ~19 dB under felt 'missing'.",
+   "source": "andy 2026-12-18 (McDonald's v4)"
+  }
  ]
 }

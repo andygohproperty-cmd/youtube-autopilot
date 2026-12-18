@@ -207,12 +207,12 @@ def check_audio(video: Path, seconds: float, rules: dict, stems: Path | None) ->
     if gap is not None:
         lo, hi = rules["music_gap_db"]
         stats["voice_over_music_db"] = round(gap, 1)
-        st = PASS if lo - 3 <= gap <= hi + 4 else FAIL if gap < lo - 8 else WARN
+        st = PASS if lo - 2 <= gap <= hi + 2 else FAIL if gap < lo - 5 or gap > hi + 5 else WARN
         checks.append(Check("music_under_voice", st,
                             f"Voice sits {gap:.0f} dB over the music ({how}; target {lo}-{hi} dB).",
                             "" if st == PASS else ("Turn the music down under the voice." if gap < lo
                                                    else "Music is barely there; bring it up a little."),
-                            "music_down" if st == FAIL and gap < lo else ""))
+                            "music_down" if st == FAIL and gap < lo else "music_up" if st == FAIL else ""))
     lufs, peak = _loudness(video)
     stats.update(lufs=lufs, true_peak=peak)
     if lufs is not None:
@@ -543,6 +543,7 @@ AUTOFIX_NOTES = {
     "hook_cuts": "re-write hook segments into shorter shots",
     "split_long_shots": "split long segments so the picture changes more often",
     "music_down": "re-mix with the music lower under the voice",
+    "music_up": "re-mix with the music louder (andy: too quiet = missing)",
     "rebook_music": "book unused tracks and re-mix",
     "lengthen": "re-write the script to the target length",
     "thumbnail": "re-make the thumbnail",
