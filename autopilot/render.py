@@ -8,6 +8,7 @@ Editing style (studied from top business-explainer and facts-Shorts channels):
 - music bed that changes per chapter and ducks under the voice, sparse whoosh/pop/impact
 """
 import random
+import json
 import subprocess
 from pathlib import Path
 
@@ -349,18 +350,35 @@ def _music_blocks(segments: list[Segment], durations: list[float], start: float 
 
 def render(channel: Channel, segments: list[Segment], durations: list[float], leads: list[float],
            narration: Path, workdir: Path, hook_text: str = "",
-           title: str = "") -> tuple[Path, list[str], list[str]]:
-    """Returns the final video, the music tracks used and the photo credits (for attribution)."""
+           title: str = "", stage: str = "") -> tuple[Path | None, list[str], list[str]]:
+    """Returns the final video, the music tracks used and the photo credits (for attribution).
+
+    Remotion videos can be split across machines: stage "prepare" makes the props and assets and
+    stops (stage.json keeps what the rest needs); other machines draw parts (remotion.render_chunk);
+    stage "finish" joins the parts and mixes the sound."""
     w, h = channel.size
     animated = channel.visual_style == "animated"
     silent = workdir / "silent.mp4"
     credits: list[str] = []
     if channel.visual_style == "remotion":   # React motion graphics with captions built in
-        from .remotion import INTRO, render_remotion
-        intro = 0.0 if channel.is_short or not title else INTRO
-        if intro:
-            narration = add_intro(narration, durations, leads, intro, workdir)
-        cues, credits = render_remotion(channel, segments, durations, leads, narration, workdir, title, silent, intro)
+        from .remotion import INTRO, join_chunks, render_remotion
+        state = workdir / "stage.json"
+        if stage == "finish":
+            st = json.loads(state.read_text())
+            narration, intro, credits = workdir / st["narration"], st["intro"], st["credits"]
+            cues = [tuple(c) for c in st["cues"]]
+            durations[:], leads[:] = st["durations"], st["leads"]
+            join_chunks(workdir, silent)
+        else:
+            intro = 0.0 if channel.is_short or not title else INTRO
+            if intro:
+                narration = add_intro(narration, durations, leads, intro, workdir)
+            cues, credits = render_remotion(channel, segments, durations, leads, narration, workdir, title, silent,
+                                            intro, draw=stage != "prepare")
+            if stage == "prepare":
+                state.write_text(json.dumps({"narration": narration.name, "intro": intro, "credits": credits,
+                                             "cues": cues, "durations": durations, "leads": leads}))
+                return None, [], credits
         audio = workdir / "mix.wav"
         tracks = mix(narration, cues, _sections(segments, durations), channel.music_mood, audio,
                      avoid=_recent_music(channel, title), blocks=_music_blocks(segments, durations, intro),

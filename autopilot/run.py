@@ -211,7 +211,9 @@ def _share_thumbnails(video_id: str, files: list) -> list[str]:
 
 
 def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str | None = None,
-            review: bool = False) -> None:
+            review: bool = False, stage: str = "", work_dir: str = "") -> None:
+    """stage "prepare" stops once the picture is ready to draw (out/STAGED names its folder);
+    stage "finish" (with work_dir) joins the parts drawn on other machines and does the rest."""
     from .render import render
     from .voice import narrate_cached as narrate
 
@@ -225,18 +227,27 @@ def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str |
             return
         notes = research(channel)
         plan = write_plan(channel, notes)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
-    work = OUT_DIR / channel.id / f"{stamp}-{_slug(plan.title)}"
-    work.mkdir(parents=True, exist_ok=True)
-    (work / "research.md").write_text(notes)
-    (work / "plan.json").write_text(plan.model_dump_json(indent=2))
+    if stage == "finish":
+        work = Path(work_dir)
+        durations, leads = [], []   # filled from stage.json by render
+    else:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+        work = OUT_DIR / channel.id / f"{stamp}-{_slug(plan.title)}"
+        work.mkdir(parents=True, exist_ok=True)
+        (work / "research.md").write_text(notes)
+        (work / "plan.json").write_text(plan.model_dump_json(indent=2))
 
-    from .render import leads_for
-    texts = [s.narration for s in plan.segments]
-    leads = leads_for(channel, plan.segments)
-    durations = narrate(channel, texts, work / "narration.wav", leads)
+        from .render import leads_for
+        texts = [s.narration for s in plan.segments]
+        leads = leads_for(channel, plan.segments)
+        durations = narrate(channel, texts, work / "narration.wav", leads)
     video, tracks, photo_credits = render(channel, plan.segments, durations, leads, work / "narration.wav", work,
-                                          hook_text=plan.thumbnail_text.replace("*", ""), title=plan.title)
+                                          hook_text=plan.thumbnail_text.replace("*", ""), title=plan.title,
+                                          stage=stage)
+    if stage == "prepare":
+        (OUT_DIR / "STAGED").write_text(str(work))
+        print(f"prepared {work}")
+        return
     thumb = _thumbnail(channel, plan, durations, leads, work, plan.thumbnail_segment, plan.thumbnail_text,
                        work / "thumbnail.jpg")
     thumb_b = None
@@ -378,6 +389,17 @@ def main() -> None:
     pr.add_argument("--dry-run", action="store_true")
     pr.add_argument("--force", action="store_true")
     pr.add_argument("--review", action="store_true", help="render only; upload later with upload-rendered")
+    pr.add_argument("--stage", choices=["", "prepare", "finish"], default="",
+                    help="split render: prepare, then `chunk` on several machines, then finish --work")
+    pr.add_argument("--work", default="", help="with --stage finish: the folder prepare made")
+    ns = sub.add_parser("narrate-shard")   # voice every Nth sentence into SENTENCE_CACHE (parallel jobs)
+    ns.add_argument("--plan-file", required=True)
+    ns.add_argument("--index", type=int, required=True)
+    ns.add_argument("--of", type=int, required=True)
+    ck = sub.add_parser("chunk")           # draw one part of a prepared Remotion picture
+    ck.add_argument("--work", required=True)
+    ck.add_argument("--index", type=int, required=True)
+    ck.add_argument("--of", type=int, required=True)
     ur = sub.add_parser("upload-rendered")
     ur.add_argument("workdir")
     ap = sub.add_parser("approve")
@@ -394,7 +416,17 @@ def main() -> None:
     if a.cmd == "produce":
         if not (a.channel or a.plan_file):
             p.error("produce needs --channel or --plan-file")
-        produce(a.channel, a.dry_run, a.force, a.plan_file, a.review)
+        if a.stage == "finish" and not a.work:
+            p.error("--stage finish needs --work")
+        produce(a.channel, a.dry_run, a.force, a.plan_file, a.review, a.stage, a.work)
+    elif a.cmd == "narrate-shard":
+        from .voice import narrate_shard
+        channel, plan, _ = load_plan_file(a.plan_file)
+        n = narrate_shard(channel, [s.narration for s in plan.segments], a.index, a.of)
+        print(f"voiced {n} sentences (part {a.index + 1} of {a.of})")
+    elif a.cmd == "chunk":
+        from .remotion import render_chunk
+        print(f"drew {render_chunk(Path(a.work), a.index, a.of)}")
     elif a.cmd == "upload-rendered":
         publish(Path(a.workdir))
     elif a.cmd == "narrate":

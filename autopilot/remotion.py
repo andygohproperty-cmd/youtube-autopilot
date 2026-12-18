@@ -477,22 +477,63 @@ def _title_lines(title: str) -> list[str]:
 
 def render_remotion(channel: Channel, segments: list[Segment], durations: list[float], leads: list[float],
                     narration: Path, workdir: Path, title: str, dest: Path,
-                    intro: float = 0.0) -> tuple[list[tuple[float, str]], list[str]]:
+                    intro: float = 0.0, draw: bool = True) -> tuple[list[tuple[float, str]], list[str]]:
     """Render the silent picture (captions burned in) to `dest`; return SFX cues and photo credits.
-    With `intro`, the narration already starts `intro` seconds in (see render.add_intro)."""
+    With `intro`, the narration already starts `intro` seconds in (see render.add_intro).
+    With draw=False only the props and assets are made; render_chunk then draws parts on other machines."""
     words = word_times(narration, segments, durations, leads) if channel.captions != "none" else []
     props, cues, credits = build_props(channel, segments, durations, leads, words, title, workdir, intro)
     props_file = workdir / "remotion-props.json"
     props_file.write_text(json.dumps(props))
+    if draw:
+        _draw(props_file, dest)
+    return cues, credits
+
+
+def _draw(props_file: Path, dest: Path, frames: str = "") -> None:
     if not (RDIR / "node_modules").exists():
         subprocess.run(["npm", "ci", "--no-audit", "--no-fund"], cwd=RDIR, check=True)
     cmd = ["npx", "remotion", "render", "src/index.ts", "Doc", str(dest.resolve()), f"--props={props_file.resolve()}",
            f"--concurrency={os.cpu_count() or 2}", "--codec=h264", "--crf=16",
            "--muted", "--log=info"]
+    if frames:
+        cmd.append(f"--frames={frames}")
     if os.environ.get("REMOTION_BROWSER"):
         cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER']}")
     subprocess.run(cmd, cwd=RDIR, check=True)
-    return cues, credits
+
+
+def chunk_range(workdir: Path, index: int, of: int) -> tuple[int, int]:
+    """Frames [a, b] (inclusive) of part `index` of `of`, split on whole seconds."""
+    props = json.loads((workdir / "remotion-props.json").read_text())
+    total = max(1, round(props["duration"] * props["fps"]))
+    step = -(-total // of)
+    step = -(-step // FPS) * FPS   # whole seconds, so every part starts on a fresh keyframe at a clean time
+    a = index * step
+    return a, min(total, a + step) - 1
+
+
+def render_chunk(workdir: Path, index: int, of: int) -> Path | None:
+    """Draw part `index` of `of` of the prepared picture (one machine each) to workdir/chunks/."""
+    a, b = chunk_range(workdir, index, of)
+    if a > b:
+        return None
+    dest = workdir / "chunks" / f"{index:03d}.mp4"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    _draw(workdir / "remotion-props.json", dest, f"{a}-{b}")
+    return dest
+
+
+def join_chunks(workdir: Path, dest: Path) -> Path:
+    """Join the drawn parts in order without re-encoding (each part starts on a keyframe)."""
+    parts = sorted((workdir / "chunks").glob("*.mp4"))
+    if not parts:
+        raise SystemExit(f"no drawn parts in {workdir / 'chunks'}")
+    lst = workdir / "chunks" / "list.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-c", "copy", str(dest)], check=True)
+    return dest
 
 
 def remotion_still(workdir: Path, at: float, dest: Path) -> Path:
