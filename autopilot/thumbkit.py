@@ -198,7 +198,7 @@ def scene_text(spec: dict) -> Image.Image:
                         ACCENTS.get(spec.get("glow", ""), None))
     words = spec["text"]
     hi = spec.get("highlight")
-    f = fit_font(words, FONT_CAPS, W - 2 * SAFE, 190)
+    f = fit_font(words, FONT_CAPS, W - 2 * SAFE - (90 if hi else 0), 190)   # room for the tape padding
     if hi and hi in words:
         before = words[: words.index(hi)].strip()
         fb = f
@@ -206,7 +206,12 @@ def scene_text(spec: dict) -> Image.Image:
         if before:
             text_shadowed(img, (x, 30), before, fb, stroke=6)
             x += int(ImageDraw.Draw(img).textlength(before + " ", font=fb))
-        tape_label(img, (x, 34), hi, _font(FONT_CAPS, int(fb.size * 0.86)), angle=spec.get("tape_angle", -2))
+        hf = _font(FONT_CAPS, int(fb.size * 0.86))
+        tape_label(img, (x, 34), hi, hf, angle=spec.get("tape_angle", -2))
+        after = words[words.index(hi) + len(hi):].strip()
+        if after:   # words after the taped one (was dropped: "IT'S *NOT* THE BURGERS" showed "IT'S NOT")
+            x += int(ImageDraw.Draw(img).textlength(hi, font=hf)) + 44 + int(ImageDraw.Draw(img).textlength(" ", font=fb))
+            text_shadowed(img, (x, 30), after, fb, stroke=6)
     else:
         text_shadowed(img, (W // 2, 30), words, f, stroke=6, anchor="ma")
     if spec.get("arrow"):

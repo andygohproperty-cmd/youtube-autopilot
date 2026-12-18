@@ -203,9 +203,9 @@ plan.update({
     "alt_titles": ["Why McDonald's Got So Expensive (Follow the Rent)", "McDonald's Doesn't Set Its Prices. So Who Does?"],
     "segments": segments,
     "thumbnail_text": "WHO GETS YOUR *$18*",
-    "thumbnail_segment": 33,
+    "thumbnail_segment": 9,
     "alt_thumbnail_text": "IT'S *NOT* THE BURGERS",
-    "alt_thumbnail_segment": 21,
+    "alt_thumbnail_segment": 8,
 })
 plan["sources"] = plan["sources"] + [
     "https://www.dir.ca.gov/dlse/Fast-Food-Minimum-Wage-FAQ.htm",
