@@ -336,6 +336,8 @@ def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str |
         "tags": plan.tags, "synthetic": plan.uses_realistic_ai_media, "seconds": round(sum(durations)),
         "music": music, "voice": f"{channel.tts}:{channel.voice}", "alt_titles": plan.alt_titles,
         "originality_note": plan.originality_note, "sources": plan.sources,
+        "subscribe_at": (json.loads((work / "remotion-props.json").read_text()).get("cta", [])
+                         if (work / "remotion-props.json").exists() else []),
     }, indent=1))
     if dry_run or review:
         return
