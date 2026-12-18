@@ -231,7 +231,8 @@ jobs:
           if [ "${{ inputs.mode }}" = "upload" ]; then
             python -m autopilot.run produce --plan-file "$plan" --stage finish --work "$work"
           else
-            python -m autopilot.run produce --plan-file "$plan" --review --stage finish --work "$work"
+            dry=""; [ "${{ inputs.mode }}" = "test" ] && dry="--dry-run"   # tests book no music
+            python -m autopilot.run produce --plan-file "$plan" --review $dry --stage finish --work "$work"
             mkdir -p review && cp -r "$work" "review/$name" && rm -rf "review/$name/chunks"
           fi
       - name: Keep the render for upload after review
