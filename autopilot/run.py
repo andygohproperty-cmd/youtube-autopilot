@@ -127,6 +127,50 @@ def _packaging_problems(channel, plan) -> list[str]:
     return out
 
 
+BANNED_OPENERS = ("in this video", "today", "welcome", "have you ever wondered", "hey guys", "what's up")
+
+
+def _script_problems(channel, plan) -> tuple[list[str], list[str]]:
+    """Writer rulebook (research/writer-rulebook-2026-12-16.md) lint: (problems that block, warnings)."""
+    out, warn = [], []
+    if channel.is_short:
+        return out, warn
+    texts = [s.narration for s in plan.segments]
+    full = " ".join(texts)
+    words = full.split()
+    n = max(1, len(words))
+    first = texts[0].strip().lower() if texts else ""
+    if first.startswith(BANNED_OPENERS):
+        out.append(f"line 1 opens with a banned opener ({first[:30]!r}): start on a scene, a person or a paradox")
+    # like + subscribe (andy, 2026-12-18): one short spoken ask about a third in, never the last line
+    at, said = 0, []
+    for t in texts:
+        if re.search(r"\bsubscri", t, re.I):
+            said.append(at / n)
+        at += len(t.split())
+    if not said:
+        out.append("no like/subscribe line: add one short line about 25-45% in, right after a payoff "
+                   "(e.g. \"If this is useful, a like and a subscribe really help the channel.\")")
+    elif not any(0.2 <= x <= 0.5 for x in said):
+        out.append(f"the subscribe line is at {said[0]:.0%}; put it 25-45% in, right after a payoff")
+    if texts and re.search(r"\bsubscri", texts[-1], re.I):
+        out.append("the last line asks to subscribe: end on a story line (irony callback or a new loop)")
+    buts = len(re.findall(r"\b(but|yet|except|however)\b", full, re.I)) * 1000 / n
+    if buts < 6:
+        warn.append(f"'but/yet' {buts:.1f} per 1,000 words (aim 6+): join beats with but/therefore, not 'and then'")
+    nums = len(re.findall(r"\$?\d[\d,.]*%?|\b(?:thousand|million|billion|percent)\b", full)) * 1000 / n
+    if nums > 35:
+        warn.append(f"{nums:.0f} numbers per 1,000 words (aim at most 35): one number per beat, always paired")
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", full) if x.strip()]
+    avg = n / max(1, len(sents))
+    if not 11 <= avg <= 18:
+        warn.append(f"sentences average {avg:.1f} words (aim 12-16): mix long lines with short punches")
+    yous = len(re.findall(r"\byou(r|'re|'ve)?\b", full, re.I)) * 1000 / n
+    if yous < 6:
+        warn.append(f"'you' {yous:.1f} per 1,000 words (aim 8-15)")
+    return out, warn
+
+
 def _visual_problems(channel, plan) -> list[str]:
     """Animated channels: every segment needs a `visual` from ANIMATION.md, using icons that exist."""
     from .animate import icon_exists
@@ -454,6 +498,10 @@ def main() -> None:
     elif a.cmd == "check-plan":
         channel, plan, _ = load_plan_file(a.plan_file)
         problems = _packaging_problems(channel, plan)
+        script_blockers, warnings = _script_problems(channel, plan)
+        problems += script_blockers
+        for w in warnings:
+            print(f"warning: {w}")
         problems += _visual_problems(channel, plan) if channel.visual_style == "animated" else []
         if channel.visual_style == "remotion":
             from .remotion import plan_problems
