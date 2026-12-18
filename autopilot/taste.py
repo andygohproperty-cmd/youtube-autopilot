@@ -10,6 +10,7 @@ for what he liked or disliked. When QA's verdict has matched his on `graduate_af
 channel, QA reports that the channel is ready for automatic mode. Only the owner switches it on.
 """
 import json
+import os
 from datetime import datetime, timezone
 
 from .config import DATA_DIR
@@ -69,7 +70,8 @@ def _last_qa(name: str) -> dict | None:
     return runs[-1] if runs else None
 
 
-def record_feedback(name: str, verdict: str, notes: str = "", channel_id: str = "", learn: bool = True) -> str:
+def record_feedback(name: str, verdict: str, notes: str = "", channel_id: str = "", learn: bool = True,
+                    rules: list[str] | None = None) -> str:
     qa = _last_qa(name)
     channel_id = channel_id or (qa or {}).get("channel") or name.rsplit("-", 1)[0]
     agree = None
@@ -78,7 +80,10 @@ def record_feedback(name: str, verdict: str, notes: str = "", channel_id: str = 
     _append(TASTE / "owner-log.jsonl", {"at": _now(), "channel": channel_id, "name": name, "verdict": verdict,
                                         "notes": notes, "qa_verdict": (qa or {}).get("verdict"), "agree": agree})
     msg = f"Logged {verdict} for {name}" + ("" if agree is None else f" (QA {'agreed' if agree else 'disagreed'})")
-    if learn and (notes or agree is False):
+    if rules:   # rules the reviewing Claude session already distilled from his words
+        added = add_rules(rules, f"from {name} ({verdict}) {_now()[:10]}")
+        msg += "\nNew taste rules: " + "; ".join(added)
+    elif learn and (notes or agree is False) and os.environ.get("ANTHROPIC_API_KEY"):
         try:
             added = learn_rules(channel_id, name, verdict, notes, qa)
             if added:
@@ -115,9 +120,15 @@ rule. If QA disagreed with him, include a rule that would have made QA agree. Re
     if resp.stop_reason == "refusal":
         return []
     new = json.loads(next(b.text for b in resp.content if b.type == "text"))["rules"][:3]
+    return add_rules(new, f"learned from {name} ({verdict}) {_now()[:10]}")
+
+
+def add_rules(rules: list[str], source: str) -> list[str]:
+    path = TASTE / "profile.json"
+    prof = json.loads(path.read_text())
     known = {r["rule"].lower() for r in prof["rules"]}
-    new = [r for r in new if r.lower() not in known]
-    prof["rules"] += [{"rule": r, "source": f"learned from {name} ({verdict}) {_now()[:10]}"} for r in new]
+    new = [r for r in rules if r.strip() and r.lower() not in known]
+    prof["rules"] += [{"rule": r, "source": source} for r in new]
     path.write_text(json.dumps(prof, indent=1, ensure_ascii=False) + "\n")
     return new
 

@@ -25,6 +25,15 @@ Report goes to branch `previews` as `<name>-qa.md` / `<name>-qa.json`, next to `
 
 Thresholds and andy's taste rules: `data/taste/profile.json`.
 
+## Claude scorecard without an API key
+andy runs Claude on his plan, not the API. With no `ANTHROPIC_API_KEY` secret the workflow still does every measured
+check and pushes `previews/<name>-qa-review/` (frame sheets, thumbnails, `request.md`, `schema.json`). The Claude
+session that sends andy the preview then:
+1. reads `request.md` + its images and writes `review.json` (format: `schema.json`);
+2. runs `python -m autopilot.qa merge-review <dir with qa.json> review.json` -> final verdict in qa.md;
+3. if it fails, writes the fixed plan itself as `queue/<name>-fix1.json` (one try) and pushes it.
+With the secret set, all of this happens inside the workflow.
+
 ## Auto-fix
 A failed render gets one try: Claude rewrites only the weak segments of the plan, it goes back in `queue/` as
 `<name>-fix1` and re-renders. Pipeline problems (music level, caption position) are reported, not auto-fixed.
@@ -36,5 +45,6 @@ After andy's verdict on a video:
 python -m autopilot.qa feedback --name <name> --verdict approve|changes --notes "his words"
 ```
 This logs it (`data/taste/owner-log.jsonl`), checks whether QA agreed, and turns his words into new taste rules
-that every later QA run enforces. `python -m autopilot.qa status` shows the agreement streak; after
+that every later QA run enforces (via the API, or pass `--rule "..."` with rules the Claude session wrote).
+Commit `data/taste/` after. `python -m autopilot.qa status` shows the agreement streak; after
 `graduate_after` (10) agreements in a row QA says the channel is ready for automatic mode. andy decides.

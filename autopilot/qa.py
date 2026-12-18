@@ -16,6 +16,7 @@ import argparse
 import base64
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -415,11 +416,9 @@ def _schema() -> dict:
     }
 
 
-def claude_review(work: Path, video: Path, m: dict, plan: dict, channel, seconds: float,
-                  measured: list[Check], profile: dict) -> dict:
-    import anthropic
-    from .llm import MODEL
-
+def review_request(work: Path, video: Path, m: dict, plan: dict, channel, seconds: float,
+                   measured: list, profile: dict) -> tuple[str, list[dict]]:
+    """The reviewer's system prompt and message content (frame sheets, thumbnails, script, measured checks)."""
     sheets = contact_sheets(video, seconds, channel.is_short)
     thumbs = [work / m[k] for k in ("thumb", "thumb_b") if m.get(k) and (work / m[k]).exists()]
     segs = plan.get("segments", [])
@@ -466,16 +465,60 @@ The owner's taste rules (learned from his past verdicts; treat as hard requireme
 {rules}
 
 Return must_fix as short, concrete instructions (what + where), empty when the video can go up."""
-    client = anthropic.Anthropic()
-    resp = client.messages.create(
+    return system, content
+
+
+def claude_review(system: str, content: list[dict]) -> dict:
+    import anthropic
+    from .llm import MODEL
+
+    resp = anthropic.Anthropic().messages.create(
         model=MODEL, max_tokens=16000, system=system,
         output_config={"effort": "high", "format": {"type": "json_schema", "schema": _schema()}},
         messages=[{"role": "user", "content": content}],
     )
     if resp.stop_reason == "refusal":
         raise RuntimeError("QA review refused")
-    text = next(b.text for b in resp.content if b.type == "text")
-    return json.loads(text)
+    return json.loads(next(b.text for b in resp.content if b.type == "text"))
+
+
+def write_review_bundle(work: Path, system: str, content: list[dict]) -> Path:
+    """Without an API key the scorecard is done by a Claude session (the owner's Claude plan): save what the
+    API call would have sent, as files it can read, plus the answer format. Answer with `qa merge-review`."""
+    out = work / "qa-review"
+    out.mkdir(exist_ok=True)
+    text, n = [], 0
+    for block in content:
+        if block["type"] == "image":
+            n += 1
+            name = f"image-{n}.jpg"
+            (out / name).write_bytes(base64.standard_b64decode(block["source"]["data"]))
+            text.append(f"[{name}]")
+        else:
+            text.append(block["text"])
+    (out / "request.md").write_text(
+        "# QA review request\n\nRead every image named below, then write review.json matching schema.json and run\n"
+        f"`python -m autopilot.qa merge-review <dir with qa.json> review.json`.\n\n## Instructions\n\n{system}\n\n"
+        "## Material\n\n" + "\n\n".join(text) + "\n")
+    (out / "schema.json").write_text(json.dumps(_schema(), indent=1))
+    return out
+
+
+def apply_review(result: dict, review: dict, synthetic: bool) -> dict:
+    """Fold a Claude scorecard into a QA result and recompute the verdict."""
+    checks = [Check(**c) for c in result["checks"] if c["id"] not in ("claude_review", "ai_disclosure",
+                                                                     "thumbnail_honest")]
+    if review.get("needs_ai_disclosure") and not synthetic:
+        checks.append(Check("ai_disclosure", FAIL, "Reviewer sees realistic AI media but the "
+                            "'altered or synthetic' flag is off.", "Set synthetic=true in upload.json."))
+    if not review.get("thumbnail_matches_video", True):
+        checks.append(Check("thumbnail_honest", FAIL, "Thumbnail promises something the video doesn't "
+                            "deliver (misleading-thumbnail policy).", "Re-make the thumbnail.", "thumbnail"))
+    v, reasons = verdict(checks, review)
+    result.update(verdict=v, reasons=reasons, review=review, checks=[asdict(c) for c in checks],
+                  score=round(10 * sum(review["scores"][k]["score"] for k in SCORE_KEYS) / len(SCORE_KEYS)),
+                  autofix=sorted({c.autofix for c in checks if c.autofix and c.status == FAIL}))
+    return result
 
 
 # ---------------------------------------------------------------- verdict, report, auto-fix
@@ -620,30 +663,31 @@ def run_check(work: Path, use_claude: bool = True) -> dict:
     checks += check_meta(work, m, plan, channel, seconds, rules)
     checks += check_thumbnails(work, m, channel.is_short)
 
-    review = None
-    if use_claude:
-        try:
-            review = claude_review(work, video, m, plan, channel, seconds, checks, profile)
-            if review.get("needs_ai_disclosure") and not m.get("synthetic"):
-                checks.append(Check("ai_disclosure", FAIL, "Reviewer sees realistic AI media but the "
-                                    "'altered or synthetic' flag is off.", "Set synthetic=true in upload.json."))
-            if not review.get("thumbnail_matches_video", True):
-                checks.append(Check("thumbnail_honest", FAIL, "Thumbnail promises something the video doesn't "
-                                    "deliver (misleading-thumbnail policy).", "Re-make the thumbnail.", "thumbnail"))
-        except Exception as e:   # the measured checks still stand; flag that the review is missing
-            checks.append(Check("claude_review", WARN, f"Claude review not run: {e}"))
-
-    v, reasons = verdict(checks, review)
-    score = None
-    if review:
-        score = round(10 * sum(review["scores"][k]["score"] for k in SCORE_KEYS) / len(SCORE_KEYS))
     result = {
         "name": work.name, "channel": channel.id, "title": m.get("title"), "seconds": round(seconds),
-        "verdict": v, "score": score, "reasons": reasons, "stats": stats,
-        "checks": [asdict(c) for c in checks], "review": review,
-        "autofix": sorted({c.autofix for c in checks if c.autofix and c.status == FAIL}),
-        "graduation": taste.graduation_note(channel.id),
+        "verdict": "", "score": None, "reasons": [], "stats": stats, "checks": [asdict(c) for c in checks],
+        "review": None, "autofix": [], "graduation": taste.graduation_note(channel.id),
     }
+    review, pending = None, ""
+    if use_claude:
+        try:
+            system, content = review_request(work, video, m, plan, channel, seconds, checks, profile)
+            if os.environ.get("ANTHROPIC_API_KEY"):
+                review = claude_review(system, content)
+            else:
+                write_review_bundle(work, system, content)
+                pending = "Claude scorecard pending: a Claude session reviews qa-review/ (no API key on this runner)."
+        except Exception as e:   # the measured checks still stand; flag that the review is missing
+            pending = f"Claude review not run: {e}"
+    if review:
+        apply_review(result, review, bool(m.get("synthetic")))
+    else:
+        if pending:
+            checks.append(Check("claude_review", WARN, pending))
+            result["checks"] = [asdict(c) for c in checks]
+        v, reasons = verdict(checks, None)
+        result.update(verdict=v, reasons=reasons,
+                      autofix=sorted({c.autofix for c in checks if c.autofix and c.status == FAIL}))
     (work / "qa.json").write_text(json.dumps(result, indent=1))
     (work / "qa.md").write_text(report_md(work.name, result))
     taste.log_qa(channel.id, work.name, result)
@@ -665,6 +709,10 @@ def main(argv=None) -> None:
     x = sub.add_parser("autofix", help="write a corrected plan for a failed render to queue/")
     x.add_argument("dir")
     x.add_argument("--max-attempts", type=int, default=1)
+    mr = sub.add_parser("merge-review", help="fold a scorecard written by a Claude session into qa.json/qa.md")
+    mr.add_argument("dir")
+    mr.add_argument("review")
+    f.add_argument("--rule", action="append", default=[], help="add a taste rule (written by the reviewing session)")
     sub.add_parser("status")
     a = ap.parse_args(argv)
     if a.cmd == "check":
@@ -675,7 +723,21 @@ def main(argv=None) -> None:
             bad += r["verdict"] != "upload"
         sys.exit(0)   # a "needs changes" verdict is a result, not a job failure
     elif a.cmd == "feedback":
-        print(taste.record_feedback(a.name, a.verdict, a.notes, a.channel, learn=not a.no_learn))
+        print(taste.record_feedback(a.name, a.verdict, a.notes, a.channel, learn=not a.no_learn, rules=a.rule))
+    elif a.cmd == "merge-review":
+        work = Path(a.dir)
+        result = json.loads((work / "qa.json").read_text())
+        review = json.loads(Path(a.review).read_text())
+        missing = [k for k in _schema()["required"] if k not in review]
+        if missing or set(review["scores"]) != set(SCORE_KEYS):
+            raise SystemExit(f"review.json does not match schema.json (missing {missing or 'score keys'})")
+        synthetic = json.loads((work / "upload.json").read_text()).get("synthetic") if (work / "upload.json").exists() \
+            else False
+        apply_review(result, review, bool(synthetic))
+        (work / "qa.json").write_text(json.dumps(result, indent=1))
+        (work / "qa.md").write_text(report_md(result["name"], result))
+        taste.log_qa(result["channel"], result["name"], result)
+        print(report_md(result["name"], result))
     elif a.cmd == "autofix":
         work = Path(a.dir)
         result = json.loads((work / "qa.json").read_text())

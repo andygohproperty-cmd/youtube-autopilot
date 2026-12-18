@@ -4,6 +4,8 @@ name: QA check renders
 # its preview on branch `previews` (<name>-qa.md). It never uploads: the owner still approves every video until
 # he says "automatic". A failed render gets one auto-fix: Claude rewrites the plan's weak parts, the plan goes
 # back in queue/ as <name>-fix1, and a re-render starts. Repo var QA_AUTOFIX=false turns that off.
+# With no ANTHROPIC_API_KEY secret (the owner runs Claude on his plan, not the API) the measured checks still run
+# here and the Claude scorecard + auto-fix are done by the Claude session that sends him the preview (QA.md).
 on:
   workflow_run:
     workflows: ["Render queued videos", "Render style versions", "Render one video (split across machines)"]
@@ -68,6 +70,8 @@ jobs:
           for d in review/*/; do
             n=$(basename "$d"); [ -f "$d/qa.md" ] || continue
             cp "$d/qa.md" "/tmp/pv/$n-qa.md"; cp "$d/qa.json" "/tmp/pv/$n-qa.json"
+            # No API key: frames + prompt for a Claude session to score (python -m autopilot.qa merge-review).
+            if [ -d "$d/qa-review" ]; then rm -rf "/tmp/pv/$n-qa-review"; cp -r "$d/qa-review" "/tmp/pv/$n-qa-review"; fi
           done
           cd /tmp/pv && git add -A && git commit -qm "qa: run $RUN_ID" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin previews 2>/dev/null; git push -q origin previews && break; sleep $((i * 5)); done
@@ -76,6 +80,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          # Without an API key the Claude session that sends the preview writes the fixed plan instead.
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "No ANTHROPIC_API_KEY: auto-fix left to the Claude session"; exit 0; }
           for d in review/*/; do
             [ -f "$d/qa.json" ] || continue
             python -m autopilot.qa autofix "$d" || echo "autofix failed for $d"
