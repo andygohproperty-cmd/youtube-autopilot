@@ -488,9 +488,9 @@ def _duck_gains(voice: np.ndarray, n: int) -> tuple[np.ndarray, np.ndarray]:
 
 # --- mix -------------------------------------------------------------------------
 
-BODY_UNDER_VOICE_DB = -19.0   # music under speech vs the voice's speech RMS (refs: ~25-27 dB peak-to-bed gap)
+BODY_UNDER_VOICE_DB = -14.0   # music under speech vs speech RMS; -19 (study) was inaudible on phones (andy, 18 Dec), v2 at ~-12 fought the voice
 GAP_LIFT_DB = 6.0             # how far the bed comes back up in pauses and chapter cards
-MID_DIP_DB = 3.0              # extra cut of the music's 300 Hz-4 kHz band while the narrator talks
+MID_DIP_DB = 2.0              # extra cut of the music's 300 Hz-4 kHz band while the narrator talks
 
 
 def mix(narration: Path, cues: list[tuple[float, str]], sections: list[float], prefer: str,
