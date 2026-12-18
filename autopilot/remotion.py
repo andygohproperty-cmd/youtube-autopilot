@@ -386,7 +386,7 @@ def _intro(assets: Assets, scenes: list[dict], channel: Channel, length: float) 
     # same pacing as remotion/src/scenes/intro.tsx: a paper flick on every page, a riser into the name
     frames, n = round(length * reveal * FPS), len(pages)
     w = [1 / (1 + i * 0.22) for i in range(n)]
-    acc, cues = 0.0, [(0.0, "swell")]
+    acc, cues = 0.0, [(0.0, "impact")]   # open on a boom (andy 18 Dec), not a build
     for x in w:
         cues.append((acc / FPS, "flick"))
         acc += x / sum(w) * frames

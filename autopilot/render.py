@@ -381,7 +381,7 @@ def render(channel: Channel, segments: list[Segment], durations: list[float], le
                 return None, [], credits
         audio = workdir / "mix.wav"
         tracks = mix(narration, cues, _sections(segments, durations), channel.music_mood, audio,
-                     avoid=_recent_music(channel, title), blocks=_music_blocks(segments, durations, intro),
+                     avoid=_recent_music(channel, title), blocks=_music_blocks(segments, durations),   # music from frame 1, under the flip-book (andy 18 Dec)
                      seed=title)
         out = workdir / "final.mp4"
         _ff("-i", str(silent), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy",

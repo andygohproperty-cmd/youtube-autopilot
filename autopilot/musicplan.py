@@ -47,7 +47,7 @@ FALLBACK = {
 
 SEAM_FADE = 2.0       # old track fades out over this long ...
 SEAM_GAP = 0.5        # ... and stops this long before the chapter starts
-HOOK_BOOST_DB = 4.0   # refs: the hook's music sits ~3-5 dB higher than the body's
+HOOK_BOOST_DB = 7.0   # refs ~3-5 dB; andy (18 Dec) wants the hook music clearly heard
 
 
 @dataclass
