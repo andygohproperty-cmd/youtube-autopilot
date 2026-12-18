@@ -173,6 +173,43 @@ def check_visuals(video: Path, seconds: float, is_short: bool, rules: dict) -> t
     return checks, stats
 
 
+def _db(x: np.ndarray, win: int) -> np.ndarray:
+    n = len(x) // win
+    return 20 * np.log10(np.sqrt((x[: n * win].reshape(n, win) ** 2).mean(1)) + 1e-9)
+
+
+def check_hook_sound(video: Path, seconds: float, stems: Path | None) -> list[Check]:
+    """andy (2026-12-18): the hook has music too, and the video starts with a boom."""
+    sr, win = 16000, 800                         # 50 ms windows
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-ac", "1", "-ar", str(sr), "-af",
+                          "lowpass=f=150,lowpass=f=150", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    low = _db(np.frombuffer(raw, np.float32), win)
+    start = float(low[: 10].max())               # first 0.5 s
+    ref = float(np.percentile(low, 99))
+    boom = start >= ref - 6
+    out = [Check("opening_boom", PASS if boom else FAIL,
+                 f"Low-end hit at the start {start - ref:+.0f} dB vs the video's loudest bass moments."
+                 + ("" if boom else " No boom at 0:00."),
+                 "" if boom else "Start on a boom/impact (sub hit) at 0:00 (owner rule).", "" if boom else "opening_boom",
+                 [0] if not boom else [])]
+    hook = min(30.0, seconds)
+    if stems and (stems / "music.wav").exists():
+        m = _db(_audio(stems / "music.wav"), win)[: int(hook * 20)]
+        present = float(np.median(m)) > -45
+        how = f"music stem median {np.median(m):.0f} dBFS"
+    else:
+        full = _db(_audio(video), win)[: int(hook * 20)]
+        k = 60
+        floors = np.percentile(full[: len(full) // k * k].reshape(-1, k), 10, axis=1)
+        present = float(np.median(floors)) > -45
+        how = f"bed between words {np.median(floors):.0f} dBFS"
+    out.append(Check("hook_music", PASS if present else FAIL,
+                     f"Music under the hook: {'yes' if present else 'none'} ({how}).",
+                     "" if present else "Run the music bed through the hook (owner rule).",
+                     "" if present else "hook_music"))
+    return out
+
+
 def check_audio(video: Path, seconds: float, rules: dict, stems: Path | None) -> tuple[list[Check], dict]:
     checks, stats = [], {}
     sr = 16000
@@ -213,6 +250,7 @@ def check_audio(video: Path, seconds: float, rules: dict, stems: Path | None) ->
                             "" if st == PASS else ("Turn the music down under the voice." if gap < lo
                                                    else "Music is barely there; bring it up a little."),
                             "music_down" if st == FAIL and gap < lo else "music_up" if st == FAIL else ""))
+    checks += check_hook_sound(video, seconds, stems)
     lufs, peak = _loudness(video)
     stats.update(lufs=lufs, true_peak=peak)
     if lufs is not None:
@@ -543,6 +581,8 @@ AUTOFIX_NOTES = {
     "hook_cuts": "re-write hook segments into shorter shots",
     "split_long_shots": "split long segments so the picture changes more often",
     "music_down": "re-mix with the music lower under the voice",
+    "opening_boom": "re-mix with a boom on the first frame",
+    "hook_music": "re-mix with music under the hook",
     "music_up": "re-mix with the music louder (andy: too quiet = missing)",
     "rebook_music": "book unused tracks and re-mix",
     "lengthen": "re-write the script to the target length",

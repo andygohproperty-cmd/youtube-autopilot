@@ -62,6 +62,10 @@
   {
    "rule": "Music sits about 14 dB under the voice (ducked under speech): clearly audible, never drowning the voice. ~19 dB under felt 'missing'.",
    "source": "andy 2026-12-18 (McDonald's v4)"
+  },
+  {
+   "rule": "The hook has music under it too, and the video starts with a boom (impact) at 0:00.",
+   "source": "andy 2026-12-18 (McDonald's v4)"
   }
  ]
 }
