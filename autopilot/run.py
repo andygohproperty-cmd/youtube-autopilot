@@ -163,7 +163,7 @@ def _names(x) -> set[str]:
     return found
 
 
-def _thumbnail(channel, plan, durations, leads, work, segment, text, dest, fallback=0.3):
+def _thumbnail(channel, plan, durations, leads, work, segment, text, dest, fallback=0.3, spec=None):
     """A thumbnail from a frame late in `segment` (or `fallback` of the way in), with `text` on it."""
     from .thumbnail import make_thumbnail
 
@@ -178,6 +178,20 @@ def _thumbnail(channel, plan, durations, leads, work, segment, text, dest, fallb
         from .remotion import remotion_still
         src, at = remotion_still(work, sum(durations) * fallback if at is None else at,
                                  dest.with_name(dest.stem + "-src.png")), 0.0
+        if not channel.is_short:
+            # thumbkit (thumbnail study, 16 Dec 2026): full-bleed scene, 1-3 words in the TOP band, the *word* on tape.
+            # A plan can pick another template with thumbnail_spec / alt_thumbnail_spec.
+            from . import thumbkit
+            import re as _re
+            spec = dict(spec or {})
+            spec.setdefault("template", "scene_text")
+            spec.setdefault("background", str(src))
+            if "text" not in spec:
+                spec["text"] = text.replace("*", "").upper()
+                hi = _re.search(r"\*([^*]+)\*", text)
+                if hi:
+                    spec["highlight"] = hi.group(1).upper()
+            return thumbkit.render(spec, dest)
     return make_thumbnail(src, text, dest, at, side)
 
 
@@ -249,12 +263,12 @@ def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str |
         print(f"prepared {work}")
         return
     thumb = _thumbnail(channel, plan, durations, leads, work, plan.thumbnail_segment, plan.thumbnail_text,
-                       work / "thumbnail.jpg")
+                       work / "thumbnail.jpg", spec=plan.thumbnail_spec)
     thumb_b = None
     if plan.alt_thumbnail_text:   # option B for YouTube's thumbnail Test & Compare
         seg = plan.alt_thumbnail_segment if plan.alt_thumbnail_segment >= 0 else plan.thumbnail_segment
         thumb_b = _thumbnail(channel, plan, durations, leads, work, seg, plan.alt_thumbnail_text,
-                             work / "thumbnail-b.jpg", fallback=0.55)
+                             work / "thumbnail-b.jpg", fallback=0.55, spec=plan.alt_thumbnail_spec)
     music = tracks
     if not dry_run:   # booked at render time, so videos waiting for review never share a track
         append_record("music", channel.id, {"title": plan.title, "music": music})

@@ -1,0 +1,127 @@
+[
+ {
+  "name": "mcd-A-scene-landlord",
+  "template": "scene_text",
+  "title": "Why McDonald's Got So Expensive (Follow the Rent)",
+  "background": "assets-thumb/mcdonalds-904054_1280.jpg",
+  "focus": [
+   0.5,
+   0.78
+  ],
+  "hero": "assets-thumb/cut-fast-food-4023905_1280.png",
+  "hero_x": 0.72,
+  "hero_scale": 1.0,
+  "hero_drop": 10,
+  "glow": "yellow",
+  "text": "THEY'RE THE LANDLORD",
+  "highlight": "LANDLORD",
+  "bg_blur": 6
+ },
+ {
+  "name": "mcd-B-chart-rent",
+  "template": "chart_bars",
+  "title": "Why McDonald's Got So Expensive (Follow the Rent)",
+  "text": "...it's not the burgers",
+  "lowercase": true,
+  "bars": [
+   {
+    "label": "RENT+FEES",
+    "value": 13.93,
+    "display": "$13.9B",
+    "color": "yellow"
+   },
+   {
+    "label": "OWN STORES",
+    "value": 1.42,
+    "display": "$1.4B",
+    "color": "red"
+   }
+  ],
+  "glow_bar": 0,
+  "hero": "assets-thumb/cut-chachbrand-burger-10512748_1280.png",
+  "hero_bar": 1,
+  "hero_h": 190,
+  "col_w": 380,
+  "gap": 200,
+  "note": "McDonald's profit margins, 2025 (10-K)"
+ },
+ {
+  "name": "mcd-C-hero-price",
+  "template": "hero_glow",
+  "title": "Why McDonald's Got So Expensive (Follow the Rent)",
+  "background": "assets-thumb/mcdonalds-904054_1280.jpg",
+  "hero": "assets-thumb/cut-chachbrand-burger-10512748_1280.png",
+  "glow": "orange",
+  "hero_x": 0.4,
+  "hero_scale": 0.68,
+  "text": "+21% since 2019",
+  "price_tag": {
+   "old": "$4.39",
+   "new": "$5.29"
+  }
+ },
+ {
+  "name": "tm-A-scene-overcharged",
+  "template": "scene_text",
+  "title": "Ticketmaster Is a Monopoly. A Jury Just Agreed.",
+  "background": "assets-thumb/audience-1853662_1280.jpg",
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "text": "FANS OVERCHARGED",
+  "highlight": "OVERCHARGED",
+  "hero": "assets-thumb/cut-gavel-8436504_1280.png",
+  "hero_x": 0.74,
+  "hero_scale": 0.62,
+  "hero_drop": -20,
+  "glow": "red"
+ },
+ {
+  "name": "tm-B-number-venues",
+  "template": "big_number",
+  "title": "Ticketmaster Is a Monopoly. A Jury Just Agreed.",
+  "background": "assets-thumb/audience-648476_1280.jpg",
+  "number": "80%",
+  "number_x": 0.3,
+  "label": "OF BIG VENUES",
+  "pie": 0.8,
+  "number_color": "yellow",
+  "number_size": 340,
+  "pie_x": 0.8,
+  "pie_r": 170
+ },
+ {
+  "name": "tm-C-breakup",
+  "template": "scene_text",
+  "title": "Ticketmaster Is a Monopoly. A Jury Just Agreed.",
+  "background": "assets-thumb/audience-1867754_1280.jpg",
+  "text": "BREAK IT UP?",
+  "highlight": "UP?",
+  "extra": [
+   {
+    "kind": "ticket",
+    "lines": [],
+    "split": true,
+    "xy": [
+     90,
+     270
+    ],
+    "height": 330,
+    "angle": 0,
+    "glow": "yellow"
+   },
+   {
+    "kind": "cutout",
+    "path": "assets-thumb/cut-club-2492011_1280.png",
+    "height": 300,
+    "xy": [
+     800,
+     200
+    ],
+    "angle": -18,
+    "glow": "red"
+   }
+  ]
+ }
+]

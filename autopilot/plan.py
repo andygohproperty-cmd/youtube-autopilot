@@ -25,3 +25,5 @@ class VideoPlan(BaseModel):
     thumbnail_segment: int = -1     # segment whose visual is the thumbnail background (-1: 30% into the video)
     alt_thumbnail_text: str = ""    # thumbnail B for YouTube's Test & Compare (same rules as thumbnail_text)
     alt_thumbnail_segment: int = -1
+    thumbnail_spec: dict = {}       # optional thumbkit spec (template chart_bars, big_number, ...); default scene_text
+    alt_thumbnail_spec: dict = {}
