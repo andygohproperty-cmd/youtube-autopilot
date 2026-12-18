@@ -12,16 +12,17 @@ const MOVES: Record<string, number[]> = {
   up: [1.14, 1.14, 0, 3, 0, -3],
 };
 
-/** A real photo: full-frame Ken Burns, or framed on a blurred copy of itself when it isn't wide. */
+/** A real photo, full screen with a Ken Burns move (andy 2026-12-18: full-screen pictures, not cut-outs).
+ *  `frame: true` puts it in a frame on a blurred copy instead, only when asked for. */
 export const Photo = ({scene, index}: SceneProps) => {
   const {t, dur, fps, frame} = useScene(scene);
   const move = scene.move || ["in", "right", "out", "left"][index % 4];
   const [s0, s1, x0, y0, x1, y1] = MOVES[move] || MOVES.in;
   const k = interpolate(t, [0, dur], [0, 1], {...clamp, easing: inOut});
-  const wide = (scene.pw || 16) / (scene.ph || 9) >= 1.45;
-  const framed = scene.frame ?? !wide;
+  const tall = (scene.pw || 16) / (scene.ph || 9) < 1.2;   // portrait photos: keep the top (heads, signs) in view
+  const framed = scene.frame === true;   // was: framed whenever the photo is not wide
   const img = src(scene.photo);
-  const focus = scene.focus || "50% 50%";
+  const focus = scene.focus || (tall ? "50% 30%" : "50% 50%");
 
   if (!framed) {
     return (

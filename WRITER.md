@@ -33,7 +33,7 @@ You are the writer for this repo's YouTube channels. Each run:
      **Pictures over words (andy, 2026-12-15: "the start has no images, bad hook"; "more wordy than graphics
      or images").** The first 8 shots are all pictures: clips, photos or cards with a `bgBroll`. About half of
      all shots move. Text-only cards are rare (under 1 in 12): show the idea with footage, a photo or a chart and
-     let the captions carry the words. Give stat, quote and chart cards a `bgBroll` so there is always a picture
+     let the captions carry the words. Pictures fill the whole screen (andy, 2026-12-18: "full screen images instead of cut outs"); never cut-outs or small framed photos. Give stat, quote and chart cards a `bgBroll` so there is always a picture
      behind the number. `check-plan` enforces this.
    - **Script pass before saving** (long videos): load and apply these skills in order, then rewrite:
      `social-media-skills:youtube-long-form` (structure, chapters, mid-video rehooks),
