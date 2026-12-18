@@ -399,7 +399,7 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
                 intro: float = 0.0) -> tuple[dict, list[tuple[float, str]], list[str]]:
     assets = Assets(channel, workdir)
     scenes, cues, cuts, quiet = [], [] if intro else [(0.0, "impact")], [], []
-    t, chapter_no, hook_end, last_fx = 0.0, 0, None, 0.0
+    t, chapter_no, hook_end, last_fx, n_trans = 0.0, 0, None, 0.0, 0
     for i, (seg, dur, lead) in enumerate(zip(segments, durations, leads)):
         start, end = t, t + dur
         if i == 0 and intro:
@@ -443,7 +443,13 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
                         words=[w for w in seg_words if a - 0.05 <= w["start"] < b])
             scenes.append(spec)
             if a - last_fx > 3.5 and a > 0.5:   # a soft swish on scene changes, never back to back
-                cues.append((a - 0.12, "swish"))
+                media = spec["type"] in ("photo", "clip", "collage") and len(scenes) > 1 and scenes[-2]["type"] in ("photo", "clip", "collage")
+                if media and hook_end is not None:   # body cuts between pictures: a whip or push now and then
+                    n_trans += 1
+                    spec["enter"] = ("whip", "zoom", "push")[n_trans % 3]
+                    cues.append((a - 0.08, "whoosh" if spec["enter"] == "whip" else "swish"))
+                else:
+                    cues.append((a - 0.12, "swish"))
                 last_fx = a
             if spec["type"] == "text" and hook_end is None:
                 quiet.append([a, b])        # hook: the big words are already on screen
@@ -459,12 +465,33 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
         cues += fx
         quiet.append([0.0, intro])
         cuts.append(intro)
+    cta = _cta_times(words, total, hook_end, quiet) if not channel.is_short else []
+    for c in cta:
+        cues += [(c + 0.9, "click"), (c + 1.75, "click"), (c + 1.8, "pop")]
     props = {
         "fps": FPS, "width": channel.size[0], "height": channel.size[1], "duration": round(total, 3), "title": title,
         "channel": channel.name.upper(), "hookEnd": round(hook_end if hook_end is not None else min(30.0, total), 3),
-        "noCaptions": quiet, "scenes": scenes, "words": words, "cuts": cuts,
+        "noCaptions": quiet, "scenes": scenes, "words": words, "cuts": cuts, "cta": cta,
     }
     return props, cues, assets.credits
+
+
+def _cta_times(words: list[dict], total: float, hook_end: float | None, quiet: list) -> list[float]:
+    """When the like + subscribe nudge shows (andy, 2026-12-18: a CTA in every video). Where the narration
+    says "subscribe" (WRITER.md: one short line about a third in, after a payoff), else about 35% in.
+    Never in the hook, on a title/chapter card, or in the last 20 s (end screen)."""
+    def free(t: float) -> bool:
+        return (t > (hook_end or 30.0) + 5 and t + 3.6 < total - 20
+                and not any(a - 0.5 < t + 3.6 and t < b + 0.5 for a, b in quiet))
+    said = [w["start"] for w in words if _norm(w["text"]).startswith("subscri")]
+    for t in said:
+        if free(t - 0.6):
+            return [round(t - 0.6, 3)]
+    for k in range(0, 200):   # nearest free moment to 35%
+        for t in (total * 0.35 + k * 0.5, total * 0.35 - k * 0.5):
+            if free(t):
+                return [round(t, 3)]
+    return []
 
 
 def _title_lines(title: str) -> list[str]:
