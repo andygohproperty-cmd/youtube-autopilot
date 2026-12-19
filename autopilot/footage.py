@@ -97,12 +97,18 @@ def find_clips(query: str, portrait: bool, used: set[str], n: int) -> list[dict]
                 pool.append(clip)
         if sum(relevance(query, c.get("words", "")) >= 0.5 for c in pool) >= n:
             break                                                    # enough good matches: save API calls
+    content = [_stem(w) for w in re.findall(r"[a-z]+", query.lower()) if w not in _STOP]
+    head = content[-1] if content else ""       # "fast food WORKER": a pizza tagged "fast food" isn't it
+
+    def has_head(clip: dict) -> bool:
+        return not head or head in {_stem(w) for w in re.findall(r"[a-z]+", clip.get("words", "").lower())}
+
     picks = []
-    for floor in (0.5, 0.01, -1.0):
+    for floor, need_head in ((0.5, True), (0.5, False), (0.01, False), (-1.0, False)):
         for clip in pool:
             if len(picks) == n:
                 break
-            if clip["id"] in used or relevance(query, clip.get("words", "")) < floor:
+            if clip["id"] in used or relevance(query, clip.get("words", "")) < floor or (need_head and not has_head(clip)):
                 continue
             if floor < 0:
                 print(f"clip for {query!r}: no title match, using search's first pick {clip['id']}")

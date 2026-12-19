@@ -483,6 +483,11 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
 MAX_HOLD = 4.0
 HOOK_MAX_HOLD = 3.0
 STILL_TYPES = ("stat", "photo", "clip", "text", "quote")
+# Animated graphics (versus, donut, bars, line...) build on word cues, but a 12 s "A vs B" card still drags
+# (andy, 19 Dec). Past GRAPHIC_HOLD they alternate with footage and come back, ending on the graphic so a
+# late reveal ("...and McDonald's") still lands on it.
+GRAPHIC_HOLD = 6.0
+NO_SPLIT = ("desk", "map", "intro", "chapter", "title", "timeline", "collage")
 
 
 def _cap_holds(shots: list[dict], bounds: list[float], seg: Segment, seg_words: list[dict],
@@ -493,14 +498,27 @@ def _cap_holds(shots: list[dict], bounds: list[float], seg: Segment, seg_words: 
     out, cut = [], [bounds[0]]
     for k, sh in enumerate(shots):
         a, b = bounds[k], bounds[k + 1]
-        if sh.get("type", "clip") not in STILL_TYPES or b - a <= cap + 0.5:
+        kind = sh.get("type", "clip")
+        queries = [q for q in (sh.get("bgBroll"), sh.get("broll"), sh.get("image"),
+                               getattr(seg, "broll_query", "")) if q] or ["city street"]
+        if kind not in STILL_TYPES and kind not in NO_SPLIT and b - a > GRAPHIC_HOLD + 0.5:
+            n = max(3, int((b - a) // cap))
+            n += 1 - n % 2                      # odd: graphic, footage, graphic (... ends on the graphic)
+            step = (b - a) / n
+            for j in range(n):
+                if j:
+                    t = a + j * step
+                    starts = [w["start"] for w in seg_words if cut[-1] + 1.5 < w["start"] < b - 1.5]
+                    cut.append(min(starts, key=lambda s: abs(s - t)) if starts else t)
+                out.append(sh if j % 2 == 0 else {"type": "clip", "broll": queries[(j // 2) % len(queries)]})
+            cut.append(b)
+            continue
+        if kind not in STILL_TYPES or b - a <= cap + 0.5:
             out.append(sh)
             cut.append(b)
             continue
         n = -(-(b - a) // cap)  # ceil
         step = (b - a) / n
-        queries = [q for q in (sh.get("bgBroll"), sh.get("broll"), sh.get("image"),
-                               getattr(seg, "broll_query", "")) if q] or ["city street"]
         out.append(sh)
         for j in range(1, int(n)):
             t = a + j * step
