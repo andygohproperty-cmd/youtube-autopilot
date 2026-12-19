@@ -1,0 +1,104 @@
+name: QA check renders
+
+# Checks every render waiting for review and writes a verdict ("upload" / "needs changes" + reasons) next to
+# its preview on branch `previews` (<name>-qa.md). It never uploads: the owner still approves every video until
+# he says "automatic". A failed render gets one auto-fix: Claude rewrites the plan's weak parts, the plan goes
+# back in queue/ as <name>-fix1, and a re-render starts. Repo var QA_AUTOFIX=false turns that off.
+# With no ANTHROPIC_API_KEY secret (the owner runs Claude on his plan, not the API) the measured checks still run
+# here and the Claude scorecard + auto-fix are done by the Claude session that sends him the preview (QA.md).
+on:
+  workflow_run:
+    workflows: ["Render queued videos", "Render style versions", "Render one video (split across machines)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID of the render run whose review artifact(s) to check"
+        required: true
+      autofix:
+        description: "Auto-fix and re-render a failed video"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write     # download the render's artifacts, start the re-render
+
+concurrency:
+  group: qa
+  cancel-in-progress: false
+
+jobs:
+  qa:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - name: Fetch the renders waiting for review
+        id: get
+        run: |
+          # Single-job renders keep one artifact "review"; split renders keep "review-<name>".
+          names=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID/artifacts?per_page=100" \
+                  --jq '.artifacts[] | select(.name == "review" or (.name | startswith("review-"))) | .name')
+          [ -n "$names" ] || { echo "No review artifacts in run $RUN_ID"; echo "found=false" >> "$GITHUB_OUTPUT"; exit 0; }
+          for n in $names; do gh run download "$RUN_ID" -n "$n" -D review; done
+          ls review
+          echo "found=true" >> "$GITHUB_OUTPUT"
+      - name: QA each render
+        if: steps.get.outputs.found == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          for d in review/*/; do [ -f "$d/upload.json" ] && python -m autopilot.qa check "$d"; done
+      - name: Put the verdicts next to the previews (branch previews)
+        if: steps.get.outputs.found == 'true'
+        run: |
+          git config user.name "autopilot"; git config user.email "autopilot@users.noreply.github.com"
+          git fetch -q origin previews && git worktree add -q -B previews /tmp/pv origin/previews
+          for d in review/*/; do
+            n=$(basename "$d"); [ -f "$d/qa.md" ] || continue
+            cp "$d/qa.md" "/tmp/pv/$n-qa.md"; cp "$d/qa.json" "/tmp/pv/$n-qa.json"
+            # No API key: frames + prompt for a Claude session to score (python -m autopilot.qa merge-review).
+            if [ -d "$d/qa-review" ]; then rm -rf "/tmp/pv/$n-qa-review"; cp -r "$d/qa-review" "/tmp/pv/$n-qa-review"; fi
+          done
+          cd /tmp/pv && git add -A && git commit -qm "qa: run $RUN_ID" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin previews 2>/dev/null; git push -q origin previews && break; sleep $((i * 5)); done
+      - name: Auto-fix failed renders (one try each)
+        if: steps.get.outputs.found == 'true' && vars.QA_AUTOFIX != 'false' && (github.event_name != 'workflow_dispatch' || inputs.autofix)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # Without an API key the Claude session that sends the preview writes the fixed plan instead.
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "No ANTHROPIC_API_KEY: auto-fix left to the Claude session"; exit 0; }
+          for d in review/*/; do
+            [ -f "$d/qa.json" ] || continue
+            python -m autopilot.qa autofix "$d" || echo "autofix failed for $d"
+          done
+          for f in queue/*-fix*.json; do
+            [ -e "$f" ] || continue
+            python -m autopilot.run check-plan "$f" || { echo "fixed plan $f fails check-plan; dropped"; rm "$f"; }
+          done
+      - name: Save the QA log (and any fixed plans), start the re-render
+        if: always() && steps.get.outputs.found == 'true'
+        run: |
+          git config user.name "autopilot"; git config user.email "autopilot@users.noreply.github.com"
+          git add -A data/taste queue
+          git diff --cached --quiet && exit 0
+          git commit -qm "qa: run $RUN_ID"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i * 5)); done
+          # A push made with this token doesn't trigger workflows, so start the render explicitly.
+          if git show --name-only --format= HEAD | grep -q '^queue/.*-fix[0-9]*\.json$'; then
+            gh workflow run "Render queued videos" --ref main
+          fi
