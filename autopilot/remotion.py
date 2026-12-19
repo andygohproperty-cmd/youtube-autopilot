@@ -433,6 +433,7 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
             bounds.append(at)
             cursor = at
         bounds.append(end)
+        shots, bounds = _cap_holds(shots, bounds, seg, seg_words, HOOK_MAX_HOLD if hook_end is None else MAX_HOLD)
         for k, sh in enumerate(shots):
             a, b = bounds[k], bounds[k + 1]
             spec = {key: v for key, v in sh.items() if key != "cue"}
@@ -474,6 +475,42 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
         "noCaptions": quiet, "scenes": scenes, "words": words, "cuts": cuts, "cta": cta,
     }
     return props, cues, assets.credits
+
+
+# No still picture stays up too long (andy, 2026-12-19: "the first image lasted 6 secs, isn't that too
+# long"; refs: hook event every 1.5-3 s, body every 3-5 s). Animated graphics (bars, waffle, desk, map...)
+# keep their time: they change on word cues.
+MAX_HOLD = 4.0
+HOOK_MAX_HOLD = 3.0
+STILL_TYPES = ("stat", "photo", "clip", "text", "quote")
+
+
+def _cap_holds(shots: list[dict], bounds: list[float], seg: Segment, seg_words: list[dict],
+               cap: float) -> tuple[list[dict], list[float]]:
+    """Split any still shot longer than `cap` (+0.5 s slack): it keeps its first part, then fresh footage of
+    the same subject (a stat's own background, the photo's subject, a new clip of the same search, then the
+    segment's b-roll) takes over, cut on a word start so the change lands with the voice."""
+    out, cut = [], [bounds[0]]
+    for k, sh in enumerate(shots):
+        a, b = bounds[k], bounds[k + 1]
+        if sh.get("type", "clip") not in STILL_TYPES or b - a <= cap + 0.5:
+            out.append(sh)
+            cut.append(b)
+            continue
+        n = -(-(b - a) // cap)  # ceil
+        step = (b - a) / n
+        queries = [q for q in (sh.get("bgBroll"), sh.get("broll"), sh.get("image"),
+                               getattr(seg, "broll_query", "")) if q] or ["city street"]
+        out.append(sh)
+        for j in range(1, int(n)):
+            t = a + j * step
+            starts = [w["start"] for w in seg_words if cut[-1] + 1.5 < w["start"] < b - 1.5]
+            if starts:
+                t = min(starts, key=lambda s: abs(s - t))
+            cut.append(t)
+            out.append({"type": "clip", "broll": queries[(j - 1) % len(queries)]})
+        cut.append(b)
+    return out, cut
 
 
 def _cta_times(words: list[dict], total: float, hook_end: float | None, quiet: list) -> list[float]:
