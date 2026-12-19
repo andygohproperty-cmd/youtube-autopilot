@@ -1,0 +1,354 @@
+name: Render one video (split across machines)
+
+# One video, split so it takes ~30-45 min instead of ~3.5 h (andy, 2026-12-18: "render faster").
+# The repo is public, so GitHub-hosted minutes are free and unlimited; at most 20 jobs run at once.
+#   voice  (16 machines): each speaks every 16th sentence into a sentence cache
+#   prepare (1): joins the cached sentences into the narration, fetches pictures, builds the Remotion props
+#   draw   (16 machines): each draws one stretch of the picture (whole seconds, so the joins are clean)
+#   finish (1): joins the stretches without re-encoding, mixes voice + music + SFX, thumbnails,
+#               then review (artifact + preview) or upload, and moves the plan file.
+on:
+  workflow_call:
+    inputs:
+      plan:
+        description: "Plan file, e.g. queue/biz_explainers-20261221.json or versions/x.json"
+        type: string
+        required: true
+      mode:
+        description: "review (andy watches first), upload, or test (render only, no queue moves)"
+        type: string
+        default: review
+      patch_from:
+        description: "Patch: run id of the last render of this same video. Its voice, pictures and unchanged parts are reused; only changed parts are drawn again"
+        type: string
+        default: ""
+      refetch:
+        description: "Patch: comma-separated searches to fetch fresh footage/photos for (e.g. a bad clip's search)"
+        type: string
+        default: ""
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "Plan file, e.g. versions/biz_explainers-20261102-v4.json"
+        required: true
+      mode:
+        description: "review, upload or test"
+        default: test
+      patch_from:
+        description: "Patch: run id of the last render of this video (reuse its voice, pictures, unchanged parts)"
+        default: ""
+      refetch:
+        description: "Patch: comma-separated searches to fetch again (bad clips)"
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+  actions: read      # patch renders download the last render's artifacts
+
+env:
+  PARTS: 16
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.n.outputs.name }}
+    steps:
+      - id: n
+        run: |
+          p="${{ inputs.plan }}"; n=$(basename "$p" .json)
+          echo "name=$n" >> "$GITHUB_OUTPUT"
+
+  voice:
+    needs: meta
+    strategy:
+      fail-fast: true
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"   # Chatterbox's watermark library fails to load on 3.12
+          cache: pip
+      - name: Free runner disk (PyTorch for Chatterbox needs room)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-v1
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+      - name: Download Kokoro (channels that use it)
+        run: |
+          mkdir -p models
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro-v1.0.int8.onnx ] || curl -sSL -o models/kokoro-v1.0.int8.onnx $base/kokoro-v1.0.int8.onnx
+          [ -f models/voices-v1.0.bin ] || curl -sSL -o models/voices-v1.0.bin $base/voices-v1.0.bin
+      - name: Sentences already spoken in the last render (patch)
+        if: inputs.patch_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ needs.meta.outputs.name }}-sent-*
+          path: sent
+          merge-multiple: true
+          run-id: ${{ inputs.patch_from }}
+          github-token: ${{ github.token }}
+      - name: Speak my share of the sentences
+        env:
+          SENTENCE_CACHE: sent
+        run: python -m autopilot.run narrate-shard --plan-file "${{ inputs.plan }}" --index ${{ matrix.index }} --of $PARTS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.meta.outputs.name }}-sent-${{ matrix.index }}
+          path: sent/
+          retention-days: 14   # patch renders reuse these
+          if-no-files-found: ignore
+
+  prepare:
+    needs: [meta, voice]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      work: ${{ steps.prep.outputs.work }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt faster-whisper num2words
+          # Real-ESRGAN upscaling + forced alignment (torchaudio < 2.9 still has forced_align)
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0
+          pip install spandrel
+          cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - uses: actions/cache/restore@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ needs.meta.outputs.name }}-sent-*
+          path: sent
+          merge-multiple: true
+      - name: Pictures and footage from the last render (patch)
+        if: inputs.patch_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.meta.outputs.name }}-work
+          path: prev
+          run-id: ${{ inputs.patch_from }}
+          github-token: ${{ github.token }}
+      - name: Narration, pictures and props (no drawing)
+        id: prep
+        env:
+          PATCH_ASSETS: ${{ inputs.patch_from != '' && 'prev/remotion/public/run' || '' }}
+          PATCH_REFETCH: ${{ inputs.refetch }}
+          SENTENCE_CACHE: sent
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python -m autopilot.run produce --plan-file "${{ inputs.plan }}" --review --stage prepare
+          echo "work=$(cat out/STAGED)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.meta.outputs.name }}-work
+          path: |
+            out/
+            remotion/public/run/
+          retention-days: 14
+
+  draw:
+    needs: [meta, prepare]
+    strategy:
+      fail-fast: true
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install (Python)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.meta.outputs.name }}-work
+      - name: My part from the last render (patch)
+        if: inputs.patch_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.meta.outputs.name }}-part-${{ matrix.index }}
+          path: prev_parts
+          run-id: ${{ inputs.patch_from }}
+          github-token: ${{ github.token }}
+      - name: Unchanged since the last render?
+        id: same
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from autopilot.remotion import chunk_digest
+          i, work = ${{ matrix.index }}, Path("${{ needs.prepare.outputs.work }}")
+          key = Path(f"prev_parts/{i:03d}.key")
+          same = key.exists() and Path(f"prev_parts/{i:03d}.mp4").exists() and key.read_text().strip() == chunk_digest(work, i, int(os.environ["PARTS"]))
+          print("reusing the last render's part" if same else "drawing")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"same={'true' if same else 'false'}\n")
+          PY
+      - name: Install (Remotion)
+        if: steps.same.outputs.same != 'true'
+        run: cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Draw my stretch (or copy it when unchanged)
+        run: python -m autopilot.run chunk --work "${{ needs.prepare.outputs.work }}" --index ${{ matrix.index }} --of $PARTS --prev prev_parts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.meta.outputs.name }}-part-${{ matrix.index }}
+          path: |
+            ${{ needs.prepare.outputs.work }}/chunks/*.mp4
+            ${{ needs.prepare.outputs.work }}/chunks/*.key
+          retention-days: 14   # patch renders reuse unchanged parts
+          if-no-files-found: ignore
+
+  finish:
+    needs: [meta, prepare, draw]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - uses: actions/cache/restore@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.meta.outputs.name }}-work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ needs.meta.outputs.name }}-part-*
+          path: ${{ needs.prepare.outputs.work }}/chunks
+          merge-multiple: true
+      - name: Ensure approval label exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh label create approval --color FBCA04 --description "Video waiting for approval" --force
+      - name: Join, mix, thumbnails (and upload in upload mode)
+        id: fin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_BIZ: ${{ secrets.YT_REFRESH_TOKEN_BIZ }}
+          YT_REFRESH_TOKEN_FACTS: ${{ secrets.YT_REFRESH_TOKEN_FACTS }}
+        run: |
+          plan="${{ inputs.plan }}"; name=$(basename "$plan" .json); work="${{ needs.prepare.outputs.work }}"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          if [ "${{ inputs.mode }}" = "upload" ]; then
+            python -m autopilot.run produce --plan-file "$plan" --stage finish --work "$work"
+          else
+            dry=""; [ "${{ inputs.mode }}" = "test" ] && dry="--dry-run"   # tests book no music
+            python -m autopilot.run produce --plan-file "$plan" --review $dry --stage finish --work "$work"
+            mkdir -p review && cp -r "$work" "review/$name" && rm -rf "review/$name/chunks"
+          fi
+      - name: Keep the render for upload after review
+        if: inputs.mode != 'upload'
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-${{ steps.fin.outputs.name }}
+          path: review/
+          retention-days: 30
+      - name: Push a small preview copy (branch previews)
+        if: inputs.mode != 'upload'
+        run: |
+          name="${{ steps.fin.outputs.name }}"
+          f="review/$name/$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['video'])" "review/$name/upload.json")"
+          for w in 1280 854; do   # GitHub refuses files over 100 MB
+            ffmpeg -loglevel error -y -i "$f" -vf scale=$w:-2 -c:v libx264 -preset veryfast -crf 28 -c:a aac -b:a 128k "/tmp/$name.mp4"
+            [ $(stat -c %s "/tmp/$name.mp4") -lt 95000000 ] && break
+          done
+          git config user.name "autopilot"; git config user.email "autopilot@users.noreply.github.com"
+          git fetch -q origin previews && git worktree add -q -B previews /tmp/pv origin/previews
+          cp "/tmp/$name.mp4" /tmp/pv/
+          for t in thumbnail thumbnail-b; do [ -f "review/$name/$t.jpg" ] && cp "review/$name/$t.jpg" "/tmp/pv/$name-$t.jpg"; done
+          cd /tmp/pv && git add "$name"* && git commit -qm "preview: $name"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin previews 2>/dev/null; git push -q origin previews && break; sleep $((i * 5)); done
+      - name: Save history (music bookings) and move the plan
+        if: always()
+        run: |
+          git config user.name "autopilot"; git config user.email "autopilot@users.noreply.github.com"
+          plan="${{ inputs.plan }}"
+          case "$plan" in queue/*)
+            mkdir -p queue/review queue/done queue/failed
+            if [ "${{ job.status }}" != "success" ] || [ "${{ needs.draw.result }}" != "success" ]; then dest=queue/failed
+            elif [ "${{ inputs.mode }}" = "upload" ]; then dest=queue/done; else dest=queue/review; fi
+            [ -f "$plan" ] && git mv "$plan" "$dest/";;
+          esac
+          git add -A data queue
+          git diff --cached --quiet && exit 0
+          git commit -m "render: $(basename "$plan")"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i * 5)); done
+
+  failed:
+    needs: [meta, voice, prepare, draw, finish]
+    if: failure() && startsWith(inputs.plan, 'queue/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move the plan to queue/failed
+        run: |
+          git config user.name "autopilot"; git config user.email "autopilot@users.noreply.github.com"
+          plan="${{ inputs.plan }}"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase
+            [ -f "$plan" ] || exit 0
+            mkdir -p queue/failed && git mv "$plan" queue/failed/ && git commit -qm "render failed: $(basename "$plan")"
+            git push -q && exit 0
+            git reset -q --hard origin/main; sleep $((i * 5))
+          done

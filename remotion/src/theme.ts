@@ -5,6 +5,10 @@ import "@fontsource/inter/800.css";
 import "@fontsource/inter/900.css";
 import "@fontsource/playfair-display/700.css";
 import "@fontsource/playfair-display/700-italic.css";
+import "@fontsource/montserrat/900.css";
+import "@fontsource/courier-prime/400.css";
+import "@fontsource/courier-prime/700.css";
+import "@fontsource/caveat/700.css";
 
 // "Dossier": dark documentary look modelled on MagnatesMedia / How Money Works.
 export const C = {
@@ -23,4 +27,7 @@ export const F = {
   display: "Anton, Impact, sans-serif",
   sans: "Inter, Arial, sans-serif",
   serif: "'Playfair Display', Georgia, serif",
+  heavy: "Montserrat, Inter, Arial, sans-serif",   // keyword slams (weight 900)
+  type: "'Courier Prime', 'Courier New', monospace",   // receipts, dossier labels
+  hand: "Caveat, cursive",   // notes written on the desk
 };

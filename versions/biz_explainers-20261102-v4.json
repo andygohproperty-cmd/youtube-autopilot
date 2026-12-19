@@ -1,0 +1,1344 @@
+{
+ "channel": "biz_explainers",
+ "channel_overrides": {
+  "grade": "cinematic"
+ },
+ "research_notes": "MCD 10-K FY2025: revenue $26,885M; franchised revenues $16,548M; company-operated sales $9,690M; franchised margins $13,930M vs company-operated margins $1,422M; operating income $12,393M, margin 46.1%; 45,356 restaurants ~95% franchised; owns ~56% of land and ~80% of buildings (consolidated markets); rent and royalties based on % of sales; 20-year terms. Rents $10.4B / royalties $6.0B / fees $0.1B (FourWeekMBA citing 10-K; sums to the 10-K total).\nErlinger open letter 29 May 2024: Big Mac avg $4.39 (2019) -> $5.29 (+21%); $18 meal at 1 of 13,700+ locations; franchisees own >95% US restaurants and set prices to cover supply chain, wage and inflation costs. CNBC/NBC paraphrase: average menu item up ~40% since 2019.\nHistory: 1940 San Bernardino; 1948 Speedee, 15c hamburger; 1954 Kroc (mixer salesman); 15 Apr 1955 Des Plaines; 1961 buyout $2.7M (McDonald's history). Handshake 1% royalty claim only from a nephew (Wikipedia Ray Kroc).\nSonneborn: ex-Tastee-Freez finance VP; Franchise Realty 1957; land on 10-year contract for deed, bank loan for building, lease at 40% markup + 5% of sales above base; Kroc autobiography 'beginning of real income'; >100 restaurants 1959, ~200 Aug 1960; 1961 $1.5M loan from three insurers for 22.5% equity (Restaurant Finance). 'Real estate business' line is from The Founder (2016). First president 1959, resigned 8 Jun 1967 over expansion vs recession (Wikipedia).\nFDD (Franchise Chatter Oct 2026): fee $45,000; investment $1,472,000-$2,807,000; royalty 4-5%; advertising >=4%; effective rent 0-33.37% (2025); avg franchised US sales $4,057,000; operating income before occupancy $864K at $3.4M (25.4%).\nRoyalty 4% -> 5% for new US/Canada restaurants from 1 Jan 2024; ~$36,000/yr on $3.6M (The Takeout).\nNOA survey (>100 franchisees, via Restaurant Business, Sept 2026): 95% profit fell Q1 2026; 97% plan not improving cash flow; ~8 in 10 cash flow can't cover reinvestment; 99% higher food/paper costs; remodel cycle 2027-28 $400K-$700K per store; Kempczinski 'They've got a lot of borrowing capacity still.'\nJuly 29 2024: global comps -1%, first since pandemic; Kempczinski quote on price increases (NRN). Sept 2 2025: Extra Value Meals ~15% off; lower-income visits down double digits industrywide Q2; 'That absolutely is shaping value perceptions in a negative way.' (Fortune).",
+ "plan": {
+  "title": "Why McDonald's Wins Every Time Your Burger Gets Pricier",
+  "alt_titles": [
+   "Why McDonald's Got So Expensive (Follow the Rent)",
+   "McDonald's Doesn't Set Its Prices. So Who Does?"
+  ],
+  "description": "When a Big Mac gets pricier, who gets the extra money? Not the cook, and usually not the owner. This is the 1957 deal by Harry Sonneborn that turned McDonald's into a landlord paid off the top of every sale, why owners say they've lost control of prices, and what that means for your next order.\n\nChapters:\n0:00 Intro\n1:00 The bill everyone agrees on\n2:15 The salesman who wasn't getting paid\n4:10 Own the ground\n6:05 The machine today\n8:00 Follow one dollar\n10:05 Who really sets the price?\n11:35 The verdict\n\nThe typical owner in this video is an example built from McDonald's own disclosures (FDD 2025), not a real person.\n\nSources:\nhttps://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm\nhttps://fourweekmba.com/mcdonalds-revenue-breakdown/\nhttps://corporate.mcdonalds.com/corpmcd/our-stories/article/providing-meaningful-value-to-our-fans-with-a-side-of-facts.html\nhttps://www.nbcdfw.com/news/national-international/mcdonalds-exec-says-average-menu-item-costs-40-more-than-2019/3553945/\nhttps://corporate.mcdonalds.com/corpmcd/our-company/who-we-are/our-history\nhttps://en.wikipedia.org/wiki/Ray_Kroc\nhttps://en.wikipedia.org/wiki/Harry_J._Sonneborn\nhttps://www.restfinance.com/restaurant-finance-across-america/ray-kroc-not-the-founder-but-a-financial-engineer/article_a3d94b01-60db-5a81-9ac9-6e1ec10d8d28.html\nhttps://www.franchisechatter.com/2026/10/11/mcdonalds-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/\nhttps://thetakeout.com/mcdonalds-new-location-franchises-higher-royalty-fees-1850871196\nhttps://lexpress-franchise.com/en-us/news/mcdonalds-franchisees-flag-falling-profits-as-remodel-costs-loom/\nhttps://www.nrn.com/quick-service/consumer-pullback-turns-mcdonald-s-sales-negative-first-time-covid\nhttps://fortune.com/2025/09/02/mcdonalds-slashes-prices-extra-value-meals-lower-income-consumer\nhttps://www.dir.ca.gov/dlse/Fast-Food-Minimum-Wage-FAQ.htm\nhttps://thehustle.co/why-it-only-costs-10k-to-own-a-chick-fil-a-franchise",
+  "tags": [
+   "why is mcdonalds so expensive",
+   "mcdonalds real estate",
+   "how mcdonalds makes money",
+   "mcdonalds franchise",
+   "mcdonalds prices",
+   "harry sonneborn",
+   "ray kroc",
+   "franchise business model",
+   "business documentary",
+   "fast food prices"
+  ],
+  "thumbnail_text": "WHO GETS YOUR *$18*",
+  "thumbnail_segment": 9,
+  "alt_thumbnail_text": "IT'S *NOT* THE BURGERS",
+  "alt_thumbnail_segment": 8,
+  "segments": [
+   {
+    "narration": "In May twenty twenty-four, McDonald's did something big companies almost never do: it published its own prices, just to win an argument with the internet.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "smartphone scrolling news at night",
+       "tag": "MAY 2024"
+      },
+      {
+       "type": "photo",
+       "image": "McDonald's restaurant sign night",
+       "tag": "AN OPEN LETTER",
+       "cue": "published"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "An eighteen-dollar Big Mac meal had gone viral, and the company's answer was a letter that said, in effect, that's one restaurant out of thirteen thousand seven hundred, and anyway, we don't set the prices. Our owners do.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "stat",
+       "value": "$18",
+       "label": "One Big Mac meal that went viral",
+       "bgBroll": "fast food receipt printing"
+      },
+      {
+       "type": "stat",
+       "value": "1 OF 13,700",
+       "label": "US McDonald's restaurants",
+       "bgBroll": "highway restaurants aerial",
+       "cue": "thirteen"
+      },
+      {
+       "type": "quote",
+       "text": "We don't set the prices. *Our owners do.*",
+       "who": "McDonald's USA open letter, May 2024",
+       "bgBroll": "fast food counter",
+       "cue": "we don't"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "But you weren't imagining it. A Big Mac went from four thirty-nine to five twenty-nine in five years, and that's McDonald's own number.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Average US Big Mac price",
+     "items": [
+      {
+       "label": "2019",
+       "value": 4.39,
+       "prefix": "$",
+       "at": "four"
+      },
+      {
+       "label": "2024",
+       "value": 5.29,
+       "prefix": "$",
+       "color": "red",
+       "at": "five twenty"
+      }
+     ],
+     "bgBroll": "burger close up"
+    }
+   },
+   {
+    "narration": "But here's what the letter didn't mention: every time that price goes up, someone takes a cut of the extra money you pay, and it isn't the cook, and it's usually not the owner either.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "cashier taking payment fast food",
+       "tag": "THE EXTRA MONEY"
+      },
+      {
+       "type": "clip",
+       "broll": "fast food kitchen cook grill",
+       "cue": "cook"
+      },
+      {
+       "type": "clip",
+       "broll": "restaurant manager counting cash",
+       "cue": "owner"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "Ninety-five percent of owners say their profits fell, and customers walked away. And the company? Its operating margin was forty-six percent, the kind of number you'd expect from a software firm, not a burger chain.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "stat",
+       "value": "95%",
+       "label": "of owners say their profits fell",
+       "sub": "independent owners' survey, 2026",
+       "color": "red",
+       "bgBroll": "empty restaurant interior"
+      },
+      {
+       "type": "stat",
+       "value": "46%",
+       "label": "McDonald's operating margin, 2025",
+       "sub": "company 10-K",
+       "bgBroll": "stock market screen",
+       "cue": "operating"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "The reason goes back to a deal from nineteen fifty-seven, dreamed up by a man most people have never heard of. And it explains something even stranger: why the people who are supposed to set McDonald's prices say they no longer really do.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "photo",
+       "image": "1950s contract document signing",
+       "tag": "A DEAL FROM 1957",
+       "move": "in"
+      },
+      {
+       "type": "clip",
+       "broll": "menu board fast food prices",
+       "cue": "stranger"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "So let's follow one dollar from your tray, and find out who actually made McDonald's so expensive.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "dollar bill on table close up",
+     "tag": "FOLLOW ONE DOLLAR"
+    }
+   },
+   {
+    "narration": "First, the honest part. A lot of this really is costs.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "The bill everyone agrees on",
+    "visual": {
+     "type": "clip",
+     "broll": "restaurant kitchen busy",
+     "tag": "THE HONEST PART"
+    }
+   },
+   {
+    "narration": "Wages went up, and in California the fast-food minimum jumped to twenty dollars an hour in twenty twenty-four. Beef, paper, packaging and energy all went up too, and ninety-nine percent of owners say they felt it.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "stat",
+       "value": "$20/HR",
+       "label": "California fast-food minimum wage, April 2024",
+       "bgBroll": "fast food worker"
+      },
+      {
+       "type": "clip",
+       "broll": "beef patties grill",
+       "cue": "Beef"
+      },
+      {
+       "type": "waffle",
+       "from": 0,
+       "to": 99,
+       "label": "of owners say costs rose",
+       "bgBroll": "warehouse food boxes",
+       "cue": "ninety-nine"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "If that were the whole story, this video would be two minutes long. Everything costs more, so burgers do too. The end.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "hamburger close up",
+     "tag": "THE END?",
+     "move": "out"
+    }
+   },
+   {
+    "narration": "But it isn't the whole story, because those costs land on one person, and the extra money you pay lands on someone else.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "versus",
+     "left": {
+      "name": "COSTS",
+      "sub": "land on the owner",
+      "at": "costs"
+     },
+     "right": {
+      "name": "YOUR EXTRA $",
+      "sub": "lands on someone else",
+      "color": "red",
+      "at": "extra"
+     },
+     "bgBroll": "fast food counter customers"
+    }
+   },
+   {
+    "narration": "To see who, meet the person in the middle. Call her the owner of a typical American McDonald's, an example we've built from McDonald's own disclosures.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "restaurant owner behind counter",
+     "tag": "A TYPICAL OWNER (EXAMPLE)"
+    }
+   },
+   {
+    "narration": "Her restaurant sells about four million dollars a year, which sounds like a fortune. Hold onto that number, because later we're going to find out how much of it she actually keeps.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$4,060,000",
+     "label": "average US franchised restaurant sales a year",
+     "sub": "McDonald's FDD 2025",
+     "bgBroll": "drive thru cars night"
+    }
+   },
+   {
+    "narration": "But first, we need to know who she pays. And that story starts with a milkshake salesman who had the opposite problem: everyone was getting rich except him.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "milkshake being made"
+      },
+      {
+       "type": "photo",
+       "image": "vintage milkshake mixer",
+       "tag": "1954",
+       "move": "in",
+       "cue": "salesman"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "In nineteen fifty-four, Ray Kroc was fifty-two and selling milkshake mixers, when one tiny restaurant in San Bernardino, California, ordered eight of them. Nobody needed eight.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "The salesman who wasn't getting paid",
+    "visual": {
+     "shots": [
+      {
+       "type": "photo",
+       "image": "Ray Kroc",
+       "tag": "RAY KROC, 52",
+       "move": "in"
+      },
+      {
+       "type": "map",
+       "view": "usa",
+       "points": [
+        {
+         "name": "San Bernardino",
+         "sub": "1954",
+         "lon": -117.29,
+         "lat": 34.11,
+         "at": "San"
+        }
+       ],
+       "tag": "8 MIXERS",
+       "cue": "San Bernardino"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "So he drove out to see why. He found the McDonald brothers selling fifteen-cent hamburgers so fast that the line never stopped.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "vintage car driving desert road"
+      },
+      {
+       "type": "photo",
+       "image": "McDonald's San Bernardino 1950s",
+       "tag": "15¢ HAMBURGERS",
+       "move": "left",
+       "cue": "brothers"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "Kroc talked his way into becoming their franchise agent. He'd sell the McDonald's system to owners across the country and take a small cut of their sales.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "photo",
+       "image": "oldest McDonald's Downey California",
+       "tag": "THE FRANCHISE AGENT",
+       "move": "right"
+      },
+      {
+       "type": "clip",
+       "broll": "american highway road trip",
+       "cue": "across"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "How small? Kroc's company kept just one point four percent of each restaurant's sales. A busy McDonald's might take in two hundred and fifty thousand dollars a year. Kroc's share of that was about three thousand five hundred, before his own costs.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "donut",
+       "value": 1.4,
+       "title": "Kroc's cut of sales",
+       "bgBroll": "cash register vintage"
+      },
+      {
+       "type": "stat",
+       "value": "~$3,500",
+       "label": "Kroc's share of a $250,000 year",
+       "bgBroll": "counting coins",
+       "cue": "Kroc's share"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "And the contract with the brothers was strict. Kroc couldn't change it without them, and they weren't keen to change anything.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "signing contract pen close up",
+     "tag": "A STRICT CONTRACT"
+    }
+   },
+   {
+    "narration": "So the owners he signed up were doing well, and the brothers were doing well. But Ray Kroc's company, the one selling the whole idea, was struggling to pay its bills.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Who was doing well",
+     "items": [
+      {
+       "label": "Owners",
+       "value": 8,
+       "at": "owners"
+      },
+      {
+       "label": "Brothers",
+       "value": 7,
+       "at": "brothers"
+      },
+      {
+       "label": "Kroc",
+       "value": 1,
+       "color": "red",
+       "at": "Kroc's"
+      }
+     ],
+     "bgBroll": "unpaid bills desk"
+    }
+   },
+   {
+    "narration": "That's when a man called Harry Sonneborn walked in. He'd been a finance executive at Tastee-Freez, and he took a big pay cut to join a company that wasn't making money.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "1950s office businessman",
+       "tag": "HARRY SONNEBORN"
+      },
+      {
+       "type": "photo",
+       "image": "Tastee-Freez sign",
+       "tag": "EX-TASTEE-FREEZ FINANCE",
+       "move": "in",
+       "cue": "Tastee"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "Why would he do that? Because he'd spotted something everyone else had missed. The money in McDonald's wasn't in the burgers. It was under them.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "burger on tray"
+      },
+      {
+       "type": "clip",
+       "broll": "aerial view land plot construction",
+       "tag": "UNDER THEM",
+       "cue": "under"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "In nineteen fifty-seven, Sonneborn set up a company called Franchise Realty. Here's how it worked, in three steps.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "Own the ground",
+    "visual": {
+     "type": "photo",
+     "image": "McDonald's restaurant 1960s",
+     "tag": "FRANCHISE REALTY, 1957",
+     "move": "in"
+    }
+   },
+   {
+    "narration": "One: find a good corner and buy the land on a long payment plan. Two: get a bank loan to put up the building. Three: lease the whole thing to the owner, with a markup on top. That markup started at twenty percent and later rose to forty.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "empty street corner lot",
+       "tag": "1. BUY THE LAND"
+      },
+      {
+       "type": "clip",
+       "broll": "building construction timelapse",
+       "tag": "2. BORROW TO BUILD",
+       "cue": "Two"
+      },
+      {
+       "type": "clip",
+       "broll": "handing over keys",
+       "tag": "3. LEASE IT TO THE OWNER",
+       "cue": "Three"
+      },
+      {
+       "type": "bars",
+       "title": "Markup on the lease",
+       "items": [
+        {
+         "label": "Start",
+         "value": 20,
+         "prefix": "+",
+         "at": "twenty"
+        },
+        {
+         "label": "Later",
+         "value": 40,
+         "prefix": "+",
+         "color": "red",
+         "at": "forty"
+        }
+       ],
+       "unit": "%",
+       "bgBroll": "real estate documents",
+       "cue": "markup started"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "And once a restaurant's sales passed a set level, the rent rose with them. Five percent of everything above the line.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "line",
+     "direction": "up",
+     "label": "Rent: 5% of sales above the line",
+     "tag": "RENT RISES WITH SALES",
+     "bgBroll": "stock chart rising"
+    }
+   },
+   {
+    "narration": "Now think about what that does. McDonald's gets paid twice, once for the brand and once for the building, and if an owner fails, the land still belongs to McDonald's.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "versus",
+       "left": {
+        "name": "BRAND",
+        "sub": "royalty",
+        "at": "brand"
+       },
+       "right": {
+        "name": "BUILDING",
+        "sub": "rent",
+        "color": "red",
+        "at": "building"
+       },
+       "vs": "+",
+       "bgBroll": "money counting machine"
+      },
+      {
+       "type": "clip",
+       "broll": "for lease sign empty restaurant",
+       "tag": "THE LAND STAYS",
+       "cue": "fails"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "If this is useful so far, a like and a subscribe really help the channel. Because the next part is where it gets strange.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "aerial suburb restaurants night"
+    }
+   },
+   {
+    "narration": "Kroc later wrote that this was the beginning of real income for McDonald's.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "the beginning of *real income*",
+     "who": "Ray Kroc, on Franchise Realty",
+     "bgBroll": "old book pages turning"
+    }
+   },
+   {
+    "narration": "You might have heard the famous line, you're not in the burger business, you're in the real estate business. To be accurate, that exact sentence comes from the twenty sixteen film The Founder. But the idea was real. Sonneborn sold bankers on McDonald's as a property business.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "old film projector",
+       "tag": "A MOVIE LINE (2016)"
+      },
+      {
+       "type": "clip",
+       "broll": "bank vault door",
+       "tag": "BUT THE IDEA WAS REAL",
+       "cue": "But the idea"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "And bankers bought it. By nineteen fifty-nine, the hundredth McDonald's had opened. In nineteen sixty-one, three insurance companies lent one and a half million dollars, and Kroc used the money machine to buy out the brothers for two point seven million.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "stat",
+       "value": "100",
+       "label": "McDonald's restaurants by 1959",
+       "bgBroll": "vintage american diner"
+      },
+      {
+       "type": "stat",
+       "value": "$2.7M",
+       "label": "Buyout of the McDonald brothers, 1961",
+       "color": "red",
+       "bgBroll": "signing cheque",
+       "cue": "buy out"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "But the man who built the machine didn't stay to run it. In nineteen sixty-seven Sonneborn thought a recession was coming and wanted to stop building. Kroc wanted to keep going. Sonneborn resigned.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "versus",
+       "left": {
+        "name": "SONNEBORN",
+        "sub": "stop building",
+        "at": "Sonneborn thought"
+       },
+       "right": {
+        "name": "KROC",
+        "sub": "keep going",
+        "color": "red",
+        "at": "Kroc wanted"
+       },
+       "bgBroll": "storm clouds city"
+      },
+      {
+       "type": "clip",
+       "broll": "empty office chair",
+       "tag": "1967: HE RESIGNED",
+       "cue": "resigned"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "His machine stayed. And today it's paying out on a scale he never saw.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "city lights aerial night",
+     "tag": "THE MACHINE STAYED"
+    }
+   },
+   {
+    "narration": "By the end of last year there were forty-five thousand McDonald's restaurants, and about ninety-five out of every hundred are run by owners like ours, not by the company.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "The machine today",
+    "visual": {
+     "shots": [
+      {
+       "type": "stat",
+       "value": "45,356",
+       "label": "McDonald's restaurants, end of 2025",
+       "bgBroll": "McDonalds restaurant exterior"
+      },
+      {
+       "type": "waffle",
+       "from": 0,
+       "to": 95,
+       "label": "run by franchise owners",
+       "bgBroll": "fast food workers",
+       "cue": "ninety-five"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "And here's the number that tells you what McDonald's really is. From those owners, it collected about six billion dollars in royalties for using the brand, and ten point four billion in rent.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Paid by owners to McDonald's, 2025",
+     "items": [
+      {
+       "label": "Royalties",
+       "value": 6.0,
+       "prefix": "$",
+       "at": "six"
+      },
+      {
+       "label": "Rent",
+       "value": 10.4,
+       "prefix": "$",
+       "color": "red",
+       "at": "ten point"
+      }
+     ],
+     "unit": "B",
+     "bgBroll": "money counting machine"
+    }
+   },
+   {
+    "narration": "It makes more as a landlord than as McDonald's.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "McDonald's golden arches sign",
+     "tag": "LANDLORD",
+     "move": "in"
+    }
+   },
+   {
+    "narration": "And it barely has to cook. The restaurants McDonald's runs itself made it one point four billion in profit, but the owners' restaurants made it thirteen point nine billion. That's ten times as much, for a fraction of the work.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Restaurant margins, 2025",
+     "items": [
+      {
+       "label": "Runs it",
+       "value": 1.4,
+       "prefix": "$",
+       "at": "one point"
+      },
+      {
+       "label": "Rents it",
+       "value": 13.9,
+       "prefix": "$",
+       "color": "red",
+       "at": "thirteen"
+      }
+     ],
+     "unit": "B",
+     "bgBroll": "fast food kitchen cook grill"
+    }
+   },
+   {
+    "narration": "But the real trick isn't how big the rent is. It's how it's calculated. Rent and royalties are both set as a percentage of the restaurant's sales, with a minimum floor.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "receipt printing close up",
+     "tag": "HOW IT'S CALCULATED"
+    }
+   },
+   {
+    "narration": "Not a percentage of profit. A percentage of sales.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "text",
+     "lines": [
+      {
+       "text": "NOT % OF PROFIT",
+       "at": "Not"
+      },
+      {
+       "text": "% OF SALES",
+       "at": "A percentage",
+       "color": "red"
+      }
+     ],
+     "bgBroll": "cash register sales"
+    }
+   },
+   {
+    "narration": "So when the price of your Big Mac goes up, sales go up, and McDonald's cut goes up automatically. The higher wages, the dearer beef, the paper cups? Those are the owner's problem.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "chain",
+       "steps": [
+        {
+         "label": "Price up"
+        },
+        {
+         "label": "Sales up"
+        },
+        {
+         "label": "McDonald's cut up",
+         "owned": true
+        }
+       ],
+       "tag": "AUTOMATIC",
+       "bgBroll": "burger on tray"
+      },
+      {
+       "type": "clip",
+       "broll": "tired restaurant worker",
+       "tag": "THE OWNER'S PROBLEM",
+       "cue": "higher wages"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "You'd think every franchise works this way. It doesn't. Chick-fil-A actually takes a bigger bite: fifteen percent of sales, plus half of whatever profit is left.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "chicken sandwich restaurant",
+       "tag": "CHICK-FIL-A"
+      },
+      {
+       "type": "stat",
+       "value": "15% + 50%",
+       "label": "of sales, plus half the profit",
+       "sub": "Chick-fil-A operator terms",
+       "bgBroll": "fried chicken sandwich",
+       "cue": "fifteen"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "That sounds worse. But look at what happens when costs rise. The owner's profit shrinks, and half of a smaller profit is smaller. Chick-fil-A feels the squeeze with its operators. McDonald's mostly doesn't.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "versus",
+     "left": {
+      "name": "CHICK-FIL-A",
+      "sub": "shares the squeeze",
+      "at": "Chick"
+     },
+     "right": {
+      "name": "McDONALD'S",
+      "sub": "paid off the top",
+      "color": "red",
+      "at": "McDonald's mostly"
+     },
+     "bgBroll": "drive thru line cars"
+    }
+   },
+   {
+    "narration": "One company shares the pain. The other is paid before the pain starts. And that brings us back to our owner.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "restaurant owner behind counter",
+     "tag": "BACK TO OUR OWNER"
+    }
+   },
+   {
+    "narration": "Remember her four million dollars? Let's see where it goes. Take ten dollars off her counter.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "Follow one dollar",
+    "visual": {
+     "type": "clip",
+     "broll": "ten dollar bill close up",
+     "tag": "TAKE $10"
+    }
+   },
+   {
+    "narration": "Food, paper, crew, utilities and advertising eat most of it, and in McDonald's own example restaurant, about two dollars and fifty cents is left before occupancy costs.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "bars",
+     "title": "Of $10 in sales (McDonald's example)",
+     "items": [
+      {
+       "label": "Sales",
+       "value": 10,
+       "prefix": "$",
+       "at": "Food"
+      },
+      {
+       "label": "Left",
+       "value": 2.54,
+       "prefix": "$",
+       "color": "red",
+       "at": "two dollars"
+      }
+     ],
+     "bgBroll": "fast food kitchen busy"
+    }
+   },
+   {
+    "narration": "Out of that two fifty comes her rent. McDonald's says effective rent across its owners runs from nothing up to a third of sales, so let's say hers is ten percent. That's a dollar, gone.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "paying rent cash hands"
+      },
+      {
+       "type": "stat",
+       "value": "-$1",
+       "label": "her rent at 10% of sales (example)",
+       "color": "red",
+       "bgBroll": "dollar bills falling",
+       "cue": "ten percent"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "And out of what's left, she pays back the loan for a restaurant that cost somewhere between one and a half and two point eight million dollars to open.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "stat",
+     "value": "$1.5M - $2.8M",
+     "label": "to open a US McDonald's",
+     "sub": "McDonald's FDD 2025",
+     "bgBroll": "bank loan documents"
+    }
+   },
+   {
+    "narration": "Then, in twenty twenty-four, McDonald's raised the royalty on new US restaurants from four percent to five, which on a typical store is about thirty-six thousand dollars a year.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "photo",
+       "image": "McDonald's restaurant drive-thru",
+       "tag": "ROYALTY 4% → 5%",
+       "move": "right"
+      },
+      {
+       "type": "stat",
+       "value": "+$36,000",
+       "label": "a year, on a typical store",
+       "color": "red",
+       "bgBroll": "calculator bills",
+       "cue": "thirty-six"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "And the next bill is already on its way. Owners expect a remodel cycle from around twenty twenty-seven, at four hundred to seven hundred thousand dollars per restaurant. Paid by them, on buildings McDonald's often owns.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "restaurant renovation construction",
+       "tag": "THE 2027 REMODEL"
+      },
+      {
+       "type": "stat",
+       "value": "$400K - $700K",
+       "label": "per restaurant, paid by owners",
+       "bgBroll": "construction scaffolding",
+       "cue": "four hundred"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "Asked about the pressure, chief executive Chris Kempczinski said owners still have a lot of borrowing capacity.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "quote",
+     "text": "a lot of *borrowing capacity*",
+     "who": "Chris Kempczinski, McDonald's CEO",
+     "bgBroll": "corporate office building"
+    }
+   },
+   {
+    "narration": "To be fair, plenty of owners do well. McDonald's says about two thirds beat the benchmark in that example, and for a lot of people this is still a very good business.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "waffle",
+     "from": 0,
+     "to": 66,
+     "label": "beat McDonald's benchmark",
+     "bgBroll": "happy restaurant staff"
+    }
+   },
+   {
+    "narration": "But in a twenty twenty-six survey by an independent owners' group, nearly eight in ten said their cash flow can't cover the reinvestment McDonald's requires.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "waffle",
+     "from": 0,
+     "to": 79,
+     "label": "say cash flow can't cover reinvestment",
+     "color": "red",
+     "bgBroll": "worried man paperwork"
+    }
+   },
+   {
+    "narration": "And one answer stood out more than the rest. Remember that letter saying the owners set the prices?",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "smartphone scrolling news at night",
+     "tag": "REMEMBER THE LETTER?"
+    }
+   },
+   {
+    "narration": "In that same survey, ninety-seven percent of owners said their control over pricing had been weakened, or taken away.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "Who really sets the price?",
+    "visual": {
+     "type": "stat",
+     "value": "97%",
+     "label": "of owners: pricing control weakened or removed",
+     "sub": "independent owners' survey, 2026",
+     "color": "red",
+     "bgBroll": "menu board fast food prices"
+    }
+   },
+   {
+    "narration": "McDonald's runs national deals, value menus and app offers that owners are pushed to join. So the letter said owners set the prices, but almost all of them say they don't, not really.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "fast food app phone order",
+       "tag": "NATIONAL DEALS"
+      },
+      {
+       "type": "quote",
+       "text": "Our owners *set the prices*.",
+       "who": "the letter, May 2024. 97% of owners disagree.",
+       "bgBroll": "fast food counter",
+       "cue": "So the letter"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "And that works out neatly for the company. Raise prices, and its cut rises with sales. Cut prices with a value deal, and the owner's margin takes the hit first. Either way, you blame the person behind the counter.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "versus",
+       "left": {
+        "name": "PRICES UP",
+        "sub": "McDonald's cut rises",
+        "at": "Raise"
+       },
+       "right": {
+        "name": "PRICES DOWN",
+        "sub": "owner takes the hit",
+        "color": "red",
+        "at": "Cut prices"
+       },
+       "bgBroll": "fast food counter customers"
+      },
+      {
+       "type": "clip",
+       "broll": "cashier fast food counter",
+       "tag": "YOU BLAME THE COUNTER",
+       "cue": "Either way"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "But customers noticed anyway. In mid twenty twenty-four, McDonald's global sales at existing restaurants fell for the first time since the pandemic, and Kempczinski admitted that price increases had made people rethink their habits.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "line",
+       "direction": "down",
+       "label": "Global same-store sales, mid-2024",
+       "tag": "FIRST DROP SINCE COVID",
+       "bgBroll": "empty drive thru"
+      },
+      {
+       "type": "clip",
+       "broll": "people walking past restaurant",
+       "cue": "Kempczinski"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "So the five-dollar meal deals arrived, then Extra Value Meals, about fifteen percent cheaper. And they did bring people back.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "stat",
+       "value": "$5",
+       "label": "meal deal, summer 2024",
+       "bgBroll": "burger fries meal"
+      },
+      {
+       "type": "clip",
+       "broll": "busy drive thru cars",
+       "tag": "THEY CAME BACK",
+       "cue": "did bring"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "Which leaves one last question. If customers pay more, and owners keep less, where did the money go?",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "dollar bill on table close up",
+     "tag": "WHERE DID THE MONEY GO?"
+    }
+   },
+   {
+    "narration": "Some of it went exactly where McDonald's says. Wages, food and paper really do cost more, and nobody in this story is making that up.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "The verdict",
+    "visual": {
+     "type": "clip",
+     "broll": "restaurant kitchen busy",
+     "tag": "COSTS ARE REAL"
+    }
+   },
+   {
+    "narration": "But look at the design. The owner carries the costs and the blame, you carry the price, and McDonald's takes its slice off the top of every sale before anyone knows if there's a profit.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "chain",
+     "steps": [
+      {
+       "label": "You: the price"
+      },
+      {
+       "label": "Owner: costs + blame"
+      },
+      {
+       "label": "McDonald's: off the top",
+       "owned": true
+      }
+     ],
+     "tag": "THE DESIGN",
+     "bgBroll": "fast food counter customers"
+    }
+   },
+   {
+    "narration": "So who made McDonald's so expensive? Not one greedy decision last year. A very clever one, in nineteen fifty-seven.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "photo",
+     "image": "1950s contract document signing",
+     "tag": "1957",
+     "move": "in"
+    }
+   },
+   {
+    "narration": "Harry Sonneborn left the company because he thought it was building too much. It kept building anyway, and today his idea brings in ten billion dollars a year in rent.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "city lights aerial night"
+      },
+      {
+       "type": "stat",
+       "value": "$10.4B",
+       "label": "rent a year, from his idea",
+       "color": "red",
+       "bgBroll": "highway restaurants aerial",
+       "cue": "ten billion"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "Back when a hamburger cost fifteen cents, the burger was the business. Now the burger pays the rent.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "photo",
+       "image": "McDonald's San Bernardino 1950s",
+       "tag": "15¢",
+       "move": "out"
+      },
+      {
+       "type": "photo",
+       "image": "McDonald's golden arches sign",
+       "tag": "THE BURGER PAYS THE RENT",
+       "move": "in",
+       "cue": "Now"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "And the next test is already scheduled. When that remodel bill lands from twenty twenty-seven, someone will have to pay for it, so next time you order, watch the menu board.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "shots": [
+      {
+       "type": "clip",
+       "broll": "restaurant renovation construction"
+      },
+      {
+       "type": "clip",
+       "broll": "menu board fast food prices",
+       "tag": "WATCH THE MENU BOARD",
+       "cue": "watch"
+      }
+     ]
+    }
+   },
+   {
+    "narration": "Because once you start following the percentage instead of the price, you'll see the same design in a lot of the businesses you use every day.",
+    "broll_query": "fast food restaurant",
+    "on_screen": "",
+    "chapter": "",
+    "visual": {
+     "type": "clip",
+     "broll": "city street shops night"
+    }
+   }
+  ],
+  "sources": [
+   "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+   "https://fourweekmba.com/mcdonalds-revenue-breakdown/",
+   "https://corporate.mcdonalds.com/corpmcd/our-stories/article/providing-meaningful-value-to-our-fans-with-a-side-of-facts.html",
+   "https://www.nbcdfw.com/news/national-international/mcdonalds-exec-says-average-menu-item-costs-40-more-than-2019/3553945/",
+   "https://corporate.mcdonalds.com/corpmcd/our-company/who-we-are/our-history",
+   "https://en.wikipedia.org/wiki/Ray_Kroc",
+   "https://en.wikipedia.org/wiki/Harry_J._Sonneborn",
+   "https://www.restfinance.com/restaurant-finance-across-america/ray-kroc-not-the-founder-but-a-financial-engineer/article_a3d94b01-60db-5a81-9ac9-6e1ec10d8d28.html",
+   "https://www.franchisechatter.com/2026/10/11/mcdonalds-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/",
+   "https://thetakeout.com/mcdonalds-new-location-franchises-higher-royalty-fees-1850871196",
+   "https://lexpress-franchise.com/en-us/news/mcdonalds-franchisees-flag-falling-profits-as-remodel-costs-loom/",
+   "https://www.nrn.com/quick-service/consumer-pullback-turns-mcdonald-s-sales-negative-first-time-covid",
+   "https://fortune.com/2025/09/02/mcdonalds-slashes-prices-extra-value-meals-lower-income-consumer",
+   "https://www.dir.ca.gov/dlse/Fast-Food-Minimum-Wage-FAQ.htm",
+   "https://thehustle.co/why-it-only-costs-10k-to-own-a-chick-fil-a-franchise"
+  ],
+  "uses_realistic_ai_media": false,
+  "originality_note": "Original script and analysis (deep-round-2 rewrite): own structure, worked $10 example, Chick-fil-A foil, labelled example owner; narration by TTS; visuals from licensed stock and Wikimedia Commons with credits."
+ }
+}

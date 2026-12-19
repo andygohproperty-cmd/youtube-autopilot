@@ -22,7 +22,7 @@ def narrate(channel: Channel, texts: list[str], out_wav: Path,
 
     A segment's duration includes its lead-in silence (`leads`, e.g. a beat before a
     chapter card) and the pause after it."""
-    speak = {"chatterbox": _chatterbox, "chatterbox-turbo": _chatterbox_turbo}.get(channel.tts, _kokoro)(channel)
+    speak = _speaker(channel)
     pieces, durations, sr = [], [], 24000
     leads = leads or [0.0] * len(texts)
     for text, lead in zip(texts, leads):
@@ -33,6 +33,54 @@ def narrate(channel: Channel, texts: list[str], out_wav: Path,
         durations.append(len(samples) / sr)
     sf.write(out_wav, polish(np.concatenate(pieces), sr), sr)
     return durations
+
+
+def _split(text: str) -> list[str]:
+    """A segment's sentences (models rush or drag long inputs; short ones stay stable)."""
+    parts = [p for p in re.split(r"(?<=[.!?])(?<!\bMr\.)(?<!\bMrs\.)(?<!\bMs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bvs\.)(?<!\.[A-Z]\.)\s+(?=[A-Z0-9\"'“‘€$£])", text.strip()) if p]
+    return parts or [text]
+
+
+def _speaker(channel: Channel):
+    """speak(text) -> (samples, sr). With SENTENCE_CACHE set, each spoken sentence is kept there by its
+    words and voice settings, so parallel jobs can each voice a share (narrate_shard) and the render
+    job joins them without speaking again. The model only loads when a sentence is missing."""
+    import hashlib
+    import os
+
+    make = {"chatterbox": _chatterbox, "chatterbox-turbo": _chatterbox_turbo}.get(channel.tts, _kokoro)
+    model = []
+    cache = os.environ.get("SENTENCE_CACHE")
+
+    def speak(text):
+        f = None
+        if cache:
+            key = hashlib.sha1(repr((text, channel.tts, channel.voice, channel.speed, channel.exaggeration,
+                                     "s1")).encode()).hexdigest()[:20]
+            f = Path(cache) / f"{key}.wav"
+            if f.exists():
+                samples, sr = sf.read(f, dtype="float32")
+                return samples, sr
+        if not model:
+            model.append(make(channel))
+        samples, sr = model[0](text)
+        if f is not None:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            sf.write(f, np.asarray(samples, dtype=np.float32), sr, subtype="FLOAT")
+        return samples, sr
+
+    return speak
+
+
+def narrate_shard(channel: Channel, texts: list[str], shard: int, of: int) -> int:
+    """Voice every `of`-th sentence starting at `shard` into SENTENCE_CACHE (one of `of` parallel jobs)."""
+    speak = _speaker(channel)
+    parts = [p for t in texts for p in _split(t)]
+    mine = parts[shard::of]
+    for k, part in enumerate(mine):
+        print(f"sentence {k + 1}/{len(mine)}", flush=True)
+        speak(part)
+    return len(mine)
 
 
 def _trim(x: np.ndarray, sr: int, keep: float = 0.04) -> np.ndarray:
@@ -47,9 +95,9 @@ def _trim(x: np.ndarray, sr: int, keep: float = 0.04) -> np.ndarray:
 def _sentences(speak, text: str) -> tuple[np.ndarray, int]:
     """Speak a segment sentence by sentence, with the same short breath between sentences
     (models otherwise rush or drag the joins, and short inputs keep them stable)."""
-    parts = [p for p in re.split(r"(?<=[.!?])(?<!\bMr\.)(?<!\bMrs\.)(?<!\bMs\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bvs\.)(?<!\.[A-Z]\.)\s+(?=[A-Z0-9\"'“‘€$£])", text.strip()) if p]
+    parts = _split(text)
     out, sr = [], 24000
-    for k, part in enumerate(parts or [text]):
+    for k, part in enumerate(parts):
         samples, sr = speak(part)
         out.append(_trim(samples.astype(np.float32), sr))
         if k < len(parts) - 1:

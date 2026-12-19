@@ -47,7 +47,7 @@ export const Captions = ({words, hookEnd, hidden}: {words: Word[]; hookEnd: numb
     // Hook: big kinetic words that punch in as they are spoken
     return (
       <AbsoluteFill style={{justifyContent: "flex-end", alignItems: "center", paddingBottom: 120}}>
-        <div style={{display: "flex", gap: "0px 26px", flexWrap: "wrap", justifyContent: "center", maxWidth: 1500}}>
+        <div style={{display: "flex", gap: "0px 38px", flexWrap: "wrap", justifyContent: "center", maxWidth: 1500}}>
           {page.words.map((w, i) => {
             const at = Math.round((w.start - page.start) * fps);
             const s = spring({frame: local - at, fps, config: {damping: 13, stiffness: 220, mass: 0.6}});
@@ -62,7 +62,7 @@ export const Captions = ({words, hookEnd, hidden}: {words: Word[]; hookEnd: numb
                   textTransform: "uppercase",
                   color: active ? C.gold : C.ink,
                   opacity: local >= at ? 1 : 0,
-                  scale: interpolate(s, [0, 1], [1.18, 1]),
+                  scale: interpolate(s, [0, 1], [1.08, 1]),
                   translate: `0px ${interpolate(s, [0, 1], [30, 0])}px`,
                   textShadow: "0 6px 0 rgba(0,0,0,0.85), 0 0 40px rgba(0,0,0,0.6)",
                   WebkitTextStroke: "3px rgba(0,0,0,0.9)",

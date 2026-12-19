@@ -25,13 +25,17 @@ export const Photo = ({scene, index}: SceneProps) => {
   const focus = scene.focus || (tall ? "50% 30%" : "50% 50%");
 
   if (!framed) {
+    // camera life (deep round 2 visuals): a slow handheld drift and a quick focus pull on arrival
+    const dx = Math.sin(t * 0.9 + index) * 4 + Math.sin(t * 2.3) * 1.5;
+    const dy = Math.cos(t * 0.7 + index * 2) * 3;
+    const pull = scene.enter ? 0 : interpolate(t, [0, 0.45], [7, 0], {...clamp, easing: inOut});
     return (
       <AbsoluteFill style={{backgroundColor: C.bg, overflow: "hidden"}}>
         <AbsoluteFill
           style={{
-            scale: interpolate(k, [0, 1], [s0, s1]),
-            translate: `${x0 + (x1 - x0) * k}% ${y0 + (y1 - y0) * k}%`,
-            filter: GRADE,
+            scale: interpolate(k, [0, 1], [s0, s1]) * 1.02,
+            translate: `calc(${x0 + (x1 - x0) * k}% + ${dx}px) calc(${y0 + (y1 - y0) * k}% + ${dy}px)`,
+            filter: pull > 0.05 ? `${GRADE} blur(${pull}px)` : GRADE,
           }}
         >
           <Img src={img} style={{width: "100%", height: "100%", objectFit: "cover", objectPosition: focus}} />

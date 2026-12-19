@@ -283,7 +283,7 @@ export const Bars = ({scene}: SceneProps) => {
                   <div style={{height: "100%", width: `${(it.value / max) * 100 * k}%`, backgroundColor: it.color === "muted" ? C.muted : it.color === "gold" ? C.gold : C.red}} />
                 </div>
                 <div style={{width: 200, textAlign: "right", fontFamily: F.display, fontSize: 76, color: C.ink}}>
-                  {it.prefix || ""}{(it.value * k).toFixed(it.decimals || 0)}{scene.unit || ""}
+                  {it.prefix || ""}{(it.value * k).toFixed(it.decimals || 0)}{it.suffix ?? (it.prefix ? "" : scene.unit || "")}
                 </div>
               </div>
             );
@@ -298,7 +298,7 @@ export const Bars = ({scene}: SceneProps) => {
 /** A 10x10 grid of squares: `from` lit at the start, filling to `to` when `at` is said. */
 export const Waffle = ({scene}: SceneProps) => {
   const {t, at} = useScene(scene);
-  const k = prog(t, at(scene.at, 1.2), 1.4, inOut);
+  const k = prog(t, at(scene.at, 0.4), 1.4, inOut);
   const lit = Math.round(scene.from + (scene.to - scene.from) * k);
   const size = 62, gap = 10;
   return (
@@ -335,7 +335,7 @@ export const Donut = ({scene}: SceneProps) => {
           <circle cx={320} cy={320} r={r} fill="none" stroke="#ffffff16" strokeWidth={70} />
           <circle cx={320} cy={320} r={r} fill="none" stroke={C.red} strokeWidth={70} strokeDasharray={`${(c * scene.value * k) / 100} ${c}`} transform="rotate(-90 320 320)" />
           <text x={320} y={355} textAnchor="middle" fontFamily="Anton" fontSize={130} fill={C.ink}>
-            {scene.approx ? "~" : ""}{Math.round(scene.value * k)}%
+            {scene.approx ? "~" : ""}{Number.isInteger(scene.value) ? Math.round(scene.value * k) : (scene.value * k).toFixed(1)}%
           </text>
         </svg>
         <div style={{maxWidth: 700}}>

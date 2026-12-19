@@ -99,6 +99,7 @@ jobs:
           # Real-ESRGAN upscaling + forced alignment (torchaudio < 2.9 still has forced_align)
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0
           pip install spandrel
+          pip install "rembg[cpu]" || echo "rembg unavailable: desk photos stay framed"   # evidence-desk cut-outs
           python -m playwright install --with-deps chromium
           cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
       - name: Cache voice model
@@ -110,26 +111,39 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh label create approval --color FBCA04 --description "Video waiting for approval" --force
-      - name: Render and upload (private, with an approval issue)
+      - name: Render only (andy watches first; "Upload reviewed video" uploads after his OK)
         env:
           NARRATION_CACHE: narration-cache
           GH_TOKEN: ${{ github.token }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN_BIZ: ${{ secrets.YT_REFRESH_TOKEN_BIZ }}
-          YT_REFRESH_TOKEN_FACTS: ${{ secrets.YT_REFRESH_TOKEN_FACTS }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-        run: python -m autopilot.run produce --plan-file "versions/${{ matrix.file }}"
+        run: |
+          name=$(basename "${{ matrix.file }}" .json)
+          # *-sfx-preview plans keep voice / music / effects stems for an old-vs-new effects A/B
+          case "$name" in *sfx-preview*) export SFX_STEMS="$PWD/stems/$name";; esac
+          python -m autopilot.run produce --plan-file "versions/${{ matrix.file }}" --review
+          d=$(dirname "$(ls -t out/*/*/upload.json | head -1)")
+          mkdir -p review && cp -r "$d" "review/$name"
+      - name: Keep the render for upload after review
+        uses: actions/upload-artifact@v4
+        with:
+          name: review
+          path: review/
+          retention-days: 30
       - name: Push a small preview copy (branch previews) for checking
         if: success()
         run: |
-          f=$(ls -t out/*/*/final.mp4 2>/dev/null | head -1); [ -n "$f" ] || exit 0
           name=$(basename "${{ matrix.file }}" .json)
-          ffmpeg -loglevel error -y -i "$f" -vf scale=854:-2 -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k "/tmp/$name.mp4"
+          f="review/$name/$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['video'])" "review/$name/upload.json")"
+          for w in 1280 854; do   # GitHub refuses files over 100 MB
+            ffmpeg -loglevel error -y -i "$f" -vf scale=$w:-2 -c:v libx264 -preset veryfast -crf 28 -c:a aac -b:a 128k "/tmp/$name.mp4"
+            [ $(stat -c %s "/tmp/$name.mp4") -lt 95000000 ] && break
+          done
           git config user.name "autopilot"; git config user.email "autopilot@users.noreply.github.com"
           git fetch -q origin previews && git worktree add -q -B previews /tmp/pv origin/previews
           cp "/tmp/$name.mp4" /tmp/pv/
-          d=$(dirname "$f"); for t in thumbnail thumbnail-b; do [ -f "$d/$t.jpg" ] && cp "$d/$t.jpg" "/tmp/pv/$name-$t.jpg"; done
+          if [ -d "stems/$name" ]; then mkdir -p "/tmp/pv/$name-stems" && cp stems/$name/* "/tmp/pv/$name-stems/"; fi
+          for t in thumbnail thumbnail-b; do [ -f "review/$name/$t.jpg" ] && cp "review/$name/$t.jpg" "/tmp/pv/$name-$t.jpg"; done
           cd /tmp/pv && git add "$name"* && git commit -qm "preview: $name"
           for i in 1 2 3 4 5; do git pull -q --rebase origin previews 2>/dev/null; git push -q origin previews && break; sleep $((i * 5)); done
       - name: Save history

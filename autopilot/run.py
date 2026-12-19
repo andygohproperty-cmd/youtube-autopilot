@@ -127,6 +127,50 @@ def _packaging_problems(channel, plan) -> list[str]:
     return out
 
 
+BANNED_OPENERS = ("in this video", "today", "welcome", "have you ever wondered", "hey guys", "what's up")
+
+
+def _script_problems(channel, plan) -> tuple[list[str], list[str]]:
+    """Writer rulebook (research/writer-rulebook-2026-12-16.md) lint: (problems that block, warnings)."""
+    out, warn = [], []
+    if channel.is_short:
+        return out, warn
+    texts = [s.narration for s in plan.segments]
+    full = " ".join(texts)
+    words = full.split()
+    n = max(1, len(words))
+    first = texts[0].strip().lower() if texts else ""
+    if first.startswith(BANNED_OPENERS):
+        out.append(f"line 1 opens with a banned opener ({first[:30]!r}): start on a scene, a person or a paradox")
+    # like + subscribe (andy, 2026-12-18): one short spoken ask about a third in, never the last line
+    at, said = 0, []
+    for t in texts:
+        if re.search(r"\bsubscri", t, re.I):
+            said.append(at / n)
+        at += len(t.split())
+    if not said:
+        out.append("no like/subscribe line: add one short line about 25-45% in, right after a payoff "
+                   "(e.g. \"If this is useful, a like and a subscribe really help the channel.\")")
+    elif not any(0.2 <= x <= 0.5 for x in said):
+        out.append(f"the subscribe line is at {said[0]:.0%}; put it 25-45% in, right after a payoff")
+    if texts and re.search(r"\bsubscri", texts[-1], re.I):
+        out.append("the last line asks to subscribe: end on a story line (irony callback or a new loop)")
+    buts = len(re.findall(r"\b(but|yet|except|however)\b", full, re.I)) * 1000 / n
+    if buts < 6:
+        warn.append(f"'but/yet' {buts:.1f} per 1,000 words (aim 6+): join beats with but/therefore, not 'and then'")
+    nums = len(re.findall(r"\$?\d[\d,.]*%?|\b(?:thousand|million|billion|percent)\b", full)) * 1000 / n
+    if nums > 35:
+        warn.append(f"{nums:.0f} numbers per 1,000 words (aim at most 35): one number per beat, always paired")
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", full) if x.strip()]
+    avg = n / max(1, len(sents))
+    if not 11 <= avg <= 18:
+        warn.append(f"sentences average {avg:.1f} words (aim 12-16): mix long lines with short punches")
+    yous = len(re.findall(r"\byou(r|'re|'ve)?\b", full, re.I)) * 1000 / n
+    if yous < 6:
+        warn.append(f"'you' {yous:.1f} per 1,000 words (aim 8-15)")
+    return out, warn
+
+
 def _visual_problems(channel, plan) -> list[str]:
     """Animated channels: every segment needs a `visual` from ANIMATION.md, using icons that exist."""
     from .animate import icon_exists
@@ -163,7 +207,7 @@ def _names(x) -> set[str]:
     return found
 
 
-def _thumbnail(channel, plan, durations, leads, work, segment, text, dest, fallback=0.3):
+def _thumbnail(channel, plan, durations, leads, work, segment, text, dest, fallback=0.3, spec=None):
     """A thumbnail from a frame late in `segment` (or `fallback` of the way in), with `text` on it."""
     from .thumbnail import make_thumbnail
 
@@ -178,6 +222,20 @@ def _thumbnail(channel, plan, durations, leads, work, segment, text, dest, fallb
         from .remotion import remotion_still
         src, at = remotion_still(work, sum(durations) * fallback if at is None else at,
                                  dest.with_name(dest.stem + "-src.png")), 0.0
+        if not channel.is_short:
+            # thumbkit (thumbnail study, 16 Dec 2026): full-bleed scene, 1-3 words in the TOP band, the *word* on tape.
+            # A plan can pick another template with thumbnail_spec / alt_thumbnail_spec.
+            from . import thumbkit
+            import re as _re
+            spec = dict(spec or {})
+            spec.setdefault("template", "scene_text")
+            spec.setdefault("background", str(src))
+            if "text" not in spec:
+                spec["text"] = text.replace("*", "").upper()
+                hi = _re.search(r"\*([^*]+)\*", text)
+                if hi:
+                    spec["highlight"] = hi.group(1).upper()
+            return thumbkit.render(spec, dest)
     return make_thumbnail(src, text, dest, at, side)
 
 
@@ -211,7 +269,9 @@ def _share_thumbnails(video_id: str, files: list) -> list[str]:
 
 
 def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str | None = None,
-            review: bool = False) -> None:
+            review: bool = False, stage: str = "", work_dir: str = "") -> None:
+    """stage "prepare" stops once the picture is ready to draw (out/STAGED names its folder);
+    stage "finish" (with work_dir) joins the parts drawn on other machines and does the rest."""
     from .render import render
     from .voice import narrate_cached as narrate
 
@@ -225,25 +285,34 @@ def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str |
             return
         notes = research(channel)
         plan = write_plan(channel, notes)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
-    work = OUT_DIR / channel.id / f"{stamp}-{_slug(plan.title)}"
-    work.mkdir(parents=True, exist_ok=True)
-    (work / "research.md").write_text(notes)
-    (work / "plan.json").write_text(plan.model_dump_json(indent=2))
+    if stage == "finish":
+        work = Path(work_dir)
+        durations, leads = [], []   # filled from stage.json by render
+    else:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+        work = OUT_DIR / channel.id / f"{stamp}-{_slug(plan.title)}"
+        work.mkdir(parents=True, exist_ok=True)
+        (work / "research.md").write_text(notes)
+        (work / "plan.json").write_text(plan.model_dump_json(indent=2))
 
-    from .render import leads_for
-    texts = [s.narration for s in plan.segments]
-    leads = leads_for(channel, plan.segments)
-    durations = narrate(channel, texts, work / "narration.wav", leads)
+        from .render import leads_for
+        texts = [s.narration for s in plan.segments]
+        leads = leads_for(channel, plan.segments)
+        durations = narrate(channel, texts, work / "narration.wav", leads)
     video, tracks, photo_credits = render(channel, plan.segments, durations, leads, work / "narration.wav", work,
-                                          hook_text=plan.thumbnail_text.replace("*", ""), title=plan.title)
+                                          hook_text=plan.thumbnail_text.replace("*", ""), title=plan.title,
+                                          stage=stage)
+    if stage == "prepare":
+        (OUT_DIR / "STAGED").write_text(str(work))
+        print(f"prepared {work}")
+        return
     thumb = _thumbnail(channel, plan, durations, leads, work, plan.thumbnail_segment, plan.thumbnail_text,
-                       work / "thumbnail.jpg")
+                       work / "thumbnail.jpg", spec=plan.thumbnail_spec)
     thumb_b = None
     if plan.alt_thumbnail_text:   # option B for YouTube's thumbnail Test & Compare
         seg = plan.alt_thumbnail_segment if plan.alt_thumbnail_segment >= 0 else plan.thumbnail_segment
         thumb_b = _thumbnail(channel, plan, durations, leads, work, seg, plan.alt_thumbnail_text,
-                             work / "thumbnail-b.jpg", fallback=0.55)
+                             work / "thumbnail-b.jpg", fallback=0.55, spec=plan.alt_thumbnail_spec)
     music = tracks
     if not dry_run:   # booked at render time, so videos waiting for review never share a track
         append_record("music", channel.id, {"title": plan.title, "music": music})
@@ -267,6 +336,8 @@ def produce(channel_id: str | None, dry_run: bool, force: bool, plan_file: str |
         "tags": plan.tags, "synthetic": plan.uses_realistic_ai_media, "seconds": round(sum(durations)),
         "music": music, "voice": f"{channel.tts}:{channel.voice}", "alt_titles": plan.alt_titles,
         "originality_note": plan.originality_note, "sources": plan.sources,
+        "subscribe_at": (json.loads((work / "remotion-props.json").read_text()).get("cta", [])
+                         if (work / "remotion-props.json").exists() else []),
     }, indent=1))
     if dry_run or review:
         return
@@ -378,6 +449,18 @@ def main() -> None:
     pr.add_argument("--dry-run", action="store_true")
     pr.add_argument("--force", action="store_true")
     pr.add_argument("--review", action="store_true", help="render only; upload later with upload-rendered")
+    pr.add_argument("--stage", choices=["", "prepare", "finish"], default="",
+                    help="split render: prepare, then `chunk` on several machines, then finish --work")
+    pr.add_argument("--work", default="", help="with --stage finish: the folder prepare made")
+    ns = sub.add_parser("narrate-shard")   # voice every Nth sentence into SENTENCE_CACHE (parallel jobs)
+    ns.add_argument("--plan-file", required=True)
+    ns.add_argument("--index", type=int, required=True)
+    ns.add_argument("--of", type=int, required=True)
+    ck = sub.add_parser("chunk")           # draw one part of a prepared Remotion picture
+    ck.add_argument("--work", required=True)
+    ck.add_argument("--index", type=int, required=True)
+    ck.add_argument("--of", type=int, required=True)
+    ck.add_argument("--prev", default="", help="last render's parts (+ .key files): unchanged parts are reused")
     ur = sub.add_parser("upload-rendered")
     ur.add_argument("workdir")
     ap = sub.add_parser("approve")
@@ -394,7 +477,17 @@ def main() -> None:
     if a.cmd == "produce":
         if not (a.channel or a.plan_file):
             p.error("produce needs --channel or --plan-file")
-        produce(a.channel, a.dry_run, a.force, a.plan_file, a.review)
+        if a.stage == "finish" and not a.work:
+            p.error("--stage finish needs --work")
+        produce(a.channel, a.dry_run, a.force, a.plan_file, a.review, a.stage, a.work)
+    elif a.cmd == "narrate-shard":
+        from .voice import narrate_shard
+        channel, plan, _ = load_plan_file(a.plan_file)
+        n = narrate_shard(channel, [s.narration for s in plan.segments], a.index, a.of)
+        print(f"voiced {n} sentences (part {a.index + 1} of {a.of})")
+    elif a.cmd == "chunk":
+        from .remotion import render_chunk
+        print(f"drew {render_chunk(Path(a.work), a.index, a.of, Path(a.prev) if a.prev else None)}")
     elif a.cmd == "upload-rendered":
         publish(Path(a.workdir))
     elif a.cmd == "narrate":
@@ -408,6 +501,10 @@ def main() -> None:
     elif a.cmd == "check-plan":
         channel, plan, _ = load_plan_file(a.plan_file)
         problems = _packaging_problems(channel, plan)
+        script_blockers, warnings = _script_problems(channel, plan)
+        problems += script_blockers
+        for w in warnings:
+            print(f"warning: {w}")
         problems += _visual_problems(channel, plan) if channel.visual_style == "animated" else []
         if channel.visual_style == "remotion":
             from .remotion import plan_problems

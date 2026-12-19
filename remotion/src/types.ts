@@ -20,4 +20,5 @@ export type DocProps = {
   scenes: Scene[];
   words: Word[];
   cuts: number[];         // times of hard cuts that get a flash/whoosh treatment
+  cta?: number[];         // like + subscribe nudges (seconds), see overlays/Subscribe.tsx
 };

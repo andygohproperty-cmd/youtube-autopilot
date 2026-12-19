@@ -165,3 +165,34 @@ answers ("So if the food barely makes money, what does?"). Name real decisions a
 **Pacing.** About 160-200 spoken words per minute, conversational. Top channels change the picture every
 2-4 s with a chart, map, stat or reaction on every number; our renderer does this from `visual` / `on_screen`,
 so give every number its own segment and visual.
+
+## Deep round 2 rules (studies of 16 Dec 2026, built in 18 Dec 2026)
+Full rulebook: `research/writer-rulebook-2026-12-16.md` (36 rules from 22 full beat maps). Hook study:
+`research/hooks-study-2026-12-16.md`. `check-plan` enforces the starred ones and warns on the rest.
+These override older advice above where they differ (e.g. line 1 is now a scene, not a question).
+- **One central question**, answerable, the answer withheld past 50% and fully paid by ~85%. Pick one
+  structure (investigation, villain/underdog, rise-fall, broken promises, mystery, official vs real story)
+  and don't repeat the previous video's.
+- **Hook (≤60 s):** ★ line 1 is a scene (date + place + person, present tense), a person, or a paradox with a
+  picture. Never "In this video / Today / Welcome / Have you ever wondered". Then stakes (one paired number),
+  a turn ("But…") by ~15 s, the question by ~30 s, a specific promise, and one bridge line that says the title
+  promise. Name the mystery by category ("a deal from 1957") and reveal the name minutes later. Plant 2-3 loops
+  and pay them at about 30%, 55% and 75%. Max 3 numbers in the hook.
+- **Body:** join beats with "but/therefore" (6+ per 1,000 words); a twist every 60-90 s; concede the official
+  story first, then sting; one foil company; one recurring person (real, or "a typical owner (example)");
+  a worked example with round numbers for every mechanism; ≤35 numbers per 1,000 words, each paired;
+  say plants out loud ("remember that") and pay them by name; end every chapter on a forward tease, never a
+  summary; open chapters with a scene, date or outcome. Fair-witness beat at 70-85%; re-ask the title question
+  at 60-85%.
+- **Voice:** sentences average 12-16 words, mixed with 2-5 word punches; "you" 8-15 per 1,000 words, first by
+  line 3; translate jargon in one line; one dry aside per 2-3 min.
+- ★ **Like + subscribe (andy, 2026-12-18: "add a cta in all videos to like and subscribe"):** one short spoken
+  line 25-45% in, right after a payoff or cliffhanger, e.g. "If this is useful, a like and a subscribe really
+  help the channel." The renderer shows an animated like/subscribe button when the word "subscribe" is said.
+  Never in the hook. ★ The last line is never the subscribe ask.
+- **Ending (last 60-90 s):** no recap. Answer in one line, an irony callback to the hook or an early detail,
+  then open one new loop and bridge to a related video ("…wait until you see…").
+- **Thumbnails** now use thumbkit (`autopilot/thumbkit.py`): the words sit in the TOP band over a full-bleed
+  scene, the `*word*` on yellow tape. 1-3 words that add to the title. For a chart or a big number, set
+  `thumbnail_spec` (e.g. `{"template": "big_number", ...}`, see `research/thumbnail-specs-example.json`).
+  Pick `thumbnail_segment` = a busy real photo scene. Option B must be a different concept.

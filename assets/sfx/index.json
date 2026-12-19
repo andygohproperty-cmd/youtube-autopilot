@@ -1,0 +1,1040 @@
+{
+ "_licence": "Pixabay Content License (free commercial use, no attribution). Every file checked hasYoutubeContentId=false and isAiGenerated=false on 2026-12-16.",
+ "_level": "each file normalised to -14 LUFS momentary max; sound.py sets the level per family",
+ "sounds": [
+  {
+   "file": "bass_boom/bass_boom-451863.mp3",
+   "family": "bass_boom",
+   "len": 3.007,
+   "peak": 1.526,
+   "lowness": 0.998,
+   "source": "pixabay:451863",
+   "url": "https://cdn.pixabay.com/audio/2025/12/15/audio_11ae6bf966.mp3"
+  },
+  {
+   "file": "bass_boom/bass_boom-487858.mp3",
+   "family": "bass_boom",
+   "len": 2.057,
+   "peak": 0.268,
+   "lowness": 0.936,
+   "source": "pixabay:487858",
+   "url": "https://cdn.pixabay.com/audio/2026/02/20/audio_bc61563c9b.mp3"
+  },
+  {
+   "file": "camera/camera-13695.mp3",
+   "family": "camera",
+   "len": 0.391,
+   "peak": 0.035,
+   "lowness": 0.006,
+   "source": "pixabay:13695",
+   "url": "https://cdn.pixabay.com/audio/2022/01/07/audio_3d596edfd7.mp3"
+  },
+  {
+   "file": "camera/camera-199580.mp3",
+   "family": "camera",
+   "len": 0.36,
+   "peak": 0.098,
+   "lowness": 0.001,
+   "source": "pixabay:199580",
+   "url": "https://cdn.pixabay.com/audio/2024/04/01/audio_33755565ea.mp3"
+  },
+  {
+   "file": "camera/camera-314056.mp3",
+   "family": "camera",
+   "len": 0.458,
+   "peak": 0.085,
+   "lowness": 0.005,
+   "source": "pixabay:314056",
+   "url": "https://cdn.pixabay.com/audio/2025/03/16/audio_993bcda3ce.mp3"
+  },
+  {
+   "file": "camera/camera-36931.mp3",
+   "family": "camera",
+   "len": 1.421,
+   "peak": 0.793,
+   "lowness": 0.007,
+   "source": "pixabay:36931",
+   "url": "https://cdn.pixabay.com/audio/2022/03/10/audio_6e745c2f94.mp3",
+   "use": false
+  },
+  {
+   "file": "camera/camera-6305.mp3",
+   "family": "camera",
+   "len": 0.315,
+   "peak": 0.114,
+   "lowness": 0.007,
+   "source": "pixabay:6305",
+   "url": "https://cdn.pixabay.com/audio/2021/08/04/audio_c61ad10486.mp3"
+  },
+  {
+   "file": "cash/cash-376867.mp3",
+   "family": "cash",
+   "len": 0.993,
+   "peak": 0.333,
+   "lowness": 0.0,
+   "source": "pixabay:376867",
+   "url": "https://cdn.pixabay.com/audio/2025/07/18/audio_f1c1d0ad73.mp3"
+  },
+  {
+   "file": "cash/cash-513922.mp3",
+   "family": "cash",
+   "len": 1.919,
+   "peak": 0.362,
+   "lowness": 0.032,
+   "source": "pixabay:513922",
+   "url": "https://cdn.pixabay.com/audio/2026/04/03/audio_87d6ca8b40.mp3"
+  },
+  {
+   "file": "cash/cash-7053.mp3",
+   "family": "cash",
+   "len": 2.5,
+   "peak": 0.908,
+   "lowness": 0.006,
+   "source": "pixabay:7053",
+   "url": "https://cdn.pixabay.com/audio/2021/08/09/audio_9659856a03.mp3"
+  },
+  {
+   "file": "cash/cash-87313.mp3",
+   "family": "cash",
+   "len": 1.923,
+   "peak": 0.362,
+   "lowness": 0.037,
+   "source": "pixabay:87313",
+   "url": "https://cdn.pixabay.com/audio/2022/03/15/audio_79fff979bc.mp3"
+  },
+  {
+   "file": "cash/cash-88639.mp3",
+   "family": "cash",
+   "len": 1.447,
+   "peak": 0.304,
+   "lowness": 0.063,
+   "source": "pixabay:88639",
+   "url": "https://cdn.pixabay.com/audio/2022/03/15/audio_1c64470d91.mp3"
+  },
+  {
+   "file": "click/click-104737.mp3",
+   "family": "click",
+   "len": 0.308,
+   "peak": 0.069,
+   "lowness": 0.062,
+   "source": "pixabay:104737",
+   "url": "https://cdn.pixabay.com/audio/2022/03/24/audio_719bb3b0e5.mp3"
+  },
+  {
+   "file": "click/click-290204.mp3",
+   "family": "click",
+   "len": 0.187,
+   "peak": 0.018,
+   "lowness": 0.005,
+   "source": "pixabay:290204",
+   "url": "https://cdn.pixabay.com/audio/2025/01/20/audio_9afb73ceb5.mp3"
+  },
+  {
+   "file": "click/click-351398.mp3",
+   "family": "click",
+   "len": 0.282,
+   "peak": 0.194,
+   "lowness": 0.001,
+   "source": "pixabay:351398",
+   "url": "https://cdn.pixabay.com/audio/2025/05/29/audio_ea96cedc40.mp3"
+  },
+  {
+   "file": "click/click-352734.mp3",
+   "family": "click",
+   "len": 0.276,
+   "peak": 0.018,
+   "lowness": 0.002,
+   "source": "pixabay:352734",
+   "url": "https://cdn.pixabay.com/audio/2025/06/01/audio_d2ccbb367a.mp3"
+  },
+  {
+   "file": "click/click-383961.mp3",
+   "family": "click",
+   "len": 0.179,
+   "peak": 0.018,
+   "lowness": 0.0,
+   "source": "pixabay:383961",
+   "url": "https://cdn.pixabay.com/audio/2025/08/03/audio_1df12d5efc.mp3"
+  },
+  {
+   "file": "coin/coin-229314.mp3",
+   "family": "coin",
+   "len": 0.972,
+   "peak": 0.106,
+   "lowness": 0.001,
+   "source": "pixabay:229314",
+   "url": "https://cdn.pixabay.com/audio/2024/08/03/audio_87adbd41ef.mp3"
+  },
+  {
+   "file": "coin/coin-352448.mp3",
+   "family": "coin",
+   "len": 1.381,
+   "peak": 0.105,
+   "lowness": 0.005,
+   "source": "pixabay:352448",
+   "url": "https://cdn.pixabay.com/audio/2025/05/31/audio_2895d0eabb.mp3"
+  },
+  {
+   "file": "coin/coin-384921.mp3",
+   "family": "coin",
+   "len": 0.658,
+   "peak": 0.059,
+   "lowness": 0.0,
+   "source": "pixabay:384921",
+   "url": "https://cdn.pixabay.com/audio/2025/08/05/audio_92c853a122.mp3"
+  },
+  {
+   "file": "coin/coin-404409.mp3",
+   "family": "coin",
+   "len": 1.817,
+   "peak": 0.392,
+   "lowness": 0.004,
+   "source": "pixabay:404409",
+   "url": "https://cdn.pixabay.com/audio/2025/09/14/audio_05ffa0af62.mp3"
+  },
+  {
+   "file": "coin/coin-478359.mp3",
+   "family": "coin",
+   "len": 0.821,
+   "peak": 0.099,
+   "lowness": 0.003,
+   "source": "pixabay:478359",
+   "url": "https://cdn.pixabay.com/audio/2026/02/02/audio_91e5d0ebe6.mp3"
+  },
+  {
+   "file": "crowd_gasp/crowd_gasp-320975.mp3",
+   "family": "crowd_gasp",
+   "len": 0.865,
+   "peak": 0.274,
+   "lowness": 0.0,
+   "source": "pixabay:320975",
+   "url": "https://cdn.pixabay.com/audio/2025/03/31/audio_98d8f51178.mp3"
+  },
+  {
+   "file": "crowd_gasp/crowd_gasp-352766.mp3",
+   "family": "crowd_gasp",
+   "len": 2.481,
+   "peak": 0.667,
+   "lowness": 0.011,
+   "source": "pixabay:352766",
+   "url": "https://cdn.pixabay.com/audio/2025/06/02/audio_0b6227c9d4.mp3"
+  },
+  {
+   "file": "crowd_gasp/crowd_gasp-383751.mp3",
+   "family": "crowd_gasp",
+   "len": 0.726,
+   "peak": 0.141,
+   "lowness": 0.0,
+   "source": "pixabay:383751",
+   "url": "https://cdn.pixabay.com/audio/2025/08/02/audio_35bd9d8620.mp3"
+  },
+  {
+   "file": "crowd_gasp/crowd_gasp-6253.mp3",
+   "family": "crowd_gasp",
+   "len": 1.494,
+   "peak": 0.703,
+   "lowness": 0.005,
+   "source": "pixabay:6253",
+   "url": "https://cdn.pixabay.com/audio/2021/08/04/audio_209174bd86.mp3"
+  },
+  {
+   "file": "crowd_gasp/crowd_gasp-6272.mp3",
+   "family": "crowd_gasp",
+   "len": 3.0,
+   "peak": 2.593,
+   "lowness": 0.0,
+   "source": "pixabay:6272",
+   "url": "https://cdn.pixabay.com/audio/2021/08/04/audio_fa3b2a8c50.mp3",
+   "use": false
+  },
+  {
+   "file": "ding/ding-101492.mp3",
+   "family": "ding",
+   "len": 1.839,
+   "peak": 0.083,
+   "lowness": 0.0,
+   "source": "pixabay:101492",
+   "url": "https://cdn.pixabay.com/audio/2022/03/24/audio_4ff823c44c.mp3"
+  },
+  {
+   "file": "ding/ding-126626.mp3",
+   "family": "ding",
+   "len": 1.029,
+   "peak": 0.042,
+   "lowness": 0.001,
+   "source": "pixabay:126626",
+   "url": "https://cdn.pixabay.com/audio/2022/11/21/audio_1b7f7e3ca3.mp3"
+  },
+  {
+   "file": "ding/ding-346093.mp3",
+   "family": "ding",
+   "len": 0.879,
+   "peak": 0.027,
+   "lowness": 0.0,
+   "source": "pixabay:346093",
+   "url": "https://cdn.pixabay.com/audio/2025/05/23/audio_fa20fa3c72.mp3"
+  },
+  {
+   "file": "ding/ding-36029.mp3",
+   "family": "ding",
+   "len": 1.455,
+   "peak": 0.116,
+   "lowness": 0.0,
+   "source": "pixabay:36029",
+   "url": "https://cdn.pixabay.com/audio/2022/03/10/audio_56b9fd99e8.mp3"
+  },
+  {
+   "file": "ding/ding-402325.mp3",
+   "family": "ding",
+   "len": 0.708,
+   "peak": 0.055,
+   "lowness": 0.0,
+   "source": "pixabay:402325",
+   "url": "https://cdn.pixabay.com/audio/2025/09/09/audio_2556e69436.mp3"
+  },
+  {
+   "file": "glitch/glitch-312910.mp3",
+   "family": "glitch",
+   "len": 1.342,
+   "peak": 0.632,
+   "lowness": 0.497,
+   "source": "pixabay:312910",
+   "url": "https://cdn.pixabay.com/audio/2025/03/13/audio_fccf3d28e4.mp3"
+  },
+  {
+   "file": "glitch/glitch-379465.mp3",
+   "family": "glitch",
+   "len": 1.057,
+   "peak": 0.744,
+   "lowness": 0.162,
+   "source": "pixabay:379465",
+   "url": "https://cdn.pixabay.com/audio/2025/07/24/audio_80472f5d2c.mp3"
+  },
+  {
+   "file": "glitch/glitch-379466.mp3",
+   "family": "glitch",
+   "len": 1.858,
+   "peak": 1.614,
+   "lowness": 0.0,
+   "source": "pixabay:379466",
+   "url": "https://cdn.pixabay.com/audio/2025/07/24/audio_449f93605f.mp3",
+   "use": false
+  },
+  {
+   "file": "glitch/glitch-397982.mp3",
+   "family": "glitch",
+   "len": 2.5,
+   "peak": 0.742,
+   "lowness": 0.331,
+   "source": "pixabay:397982",
+   "url": "https://cdn.pixabay.com/audio/2025/09/01/audio_b5effe8cf7.mp3"
+  },
+  {
+   "file": "glitch/glitch-96251.mp3",
+   "family": "glitch",
+   "len": 2.5,
+   "peak": 0.247,
+   "lowness": 0.577,
+   "source": "pixabay:96251",
+   "url": "https://cdn.pixabay.com/audio/2022/03/19/audio_82015f1754.mp3"
+  },
+  {
+   "file": "heartbeat/heartbeat-151928.mp3",
+   "family": "heartbeat",
+   "len": 4.0,
+   "peak": 0.248,
+   "lowness": 0.999,
+   "source": "pixabay:151928",
+   "url": "https://cdn.pixabay.com/audio/2023/05/31/audio_22e858c19c.mp3"
+  },
+  {
+   "file": "heartbeat/heartbeat-225058.mp3",
+   "family": "heartbeat",
+   "len": 4.0,
+   "peak": 0.091,
+   "lowness": 0.984,
+   "source": "pixabay:225058",
+   "url": "https://cdn.pixabay.com/audio/2024/07/16/audio_26d0b6ca23.mp3"
+  },
+  {
+   "file": "heartbeat/heartbeat-225103.mp3",
+   "family": "heartbeat",
+   "len": 4.0,
+   "peak": 3.027,
+   "lowness": 1.0,
+   "source": "pixabay:225103",
+   "url": "https://cdn.pixabay.com/audio/2024/07/16/audio_349cb270cb.mp3",
+   "use": false
+  },
+  {
+   "file": "heartbeat/heartbeat-372487.mp3",
+   "family": "heartbeat",
+   "len": 4.0,
+   "peak": 0.031,
+   "lowness": 1.0,
+   "source": "pixabay:372487",
+   "url": "https://cdn.pixabay.com/audio/2025/07/09/audio_5ce966c181.mp3"
+  },
+  {
+   "file": "heartbeat/heartbeat-415837.mp3",
+   "family": "heartbeat",
+   "len": 4.0,
+   "peak": 1.9,
+   "lowness": 0.998,
+   "source": "pixabay:415837",
+   "url": "https://cdn.pixabay.com/audio/2025/10/13/audio_78c856a6f3.mp3",
+   "use": false
+  },
+  {
+   "file": "impact_boom/impact_boom-294435.mp3",
+   "family": "impact_boom",
+   "len": 2.503,
+   "peak": 0.029,
+   "lowness": 0.976,
+   "source": "pixabay:294435",
+   "url": "https://cdn.pixabay.com/audio/2025/01/29/audio_3a40fcc997.mp3"
+  },
+  {
+   "file": "impact_boom/impact_boom-352465.mp3",
+   "family": "impact_boom",
+   "len": 2.001,
+   "peak": 0.106,
+   "lowness": 0.982,
+   "source": "pixabay:352465",
+   "url": "https://cdn.pixabay.com/audio/2025/05/31/audio_be1e4daf3e.mp3"
+  },
+  {
+   "file": "impact_boom/impact_boom-352702.mp3",
+   "family": "impact_boom",
+   "len": 2.625,
+   "peak": 0.063,
+   "lowness": 0.989,
+   "source": "pixabay:352702",
+   "url": "https://cdn.pixabay.com/audio/2025/06/02/audio_316d8e1c15.mp3"
+  },
+  {
+   "file": "impact_boom/impact_boom-464937.mp3",
+   "family": "impact_boom",
+   "len": 4.0,
+   "peak": 2.353,
+   "lowness": 0.957,
+   "source": "pixabay:464937",
+   "url": "https://cdn.pixabay.com/audio/2026/01/12/audio_d28ffad47b.mp3",
+   "use": false
+  },
+  {
+   "file": "impact_boom/impact_boom-567216.mp3",
+   "family": "impact_boom",
+   "len": 3.645,
+   "peak": 0.442,
+   "lowness": 0.951,
+   "source": "pixabay:567216",
+   "url": "https://cdn.pixabay.com/audio/2026/07/14/audio_8f98537420.mp3"
+  },
+  {
+   "file": "notification/notification-352705.mp3",
+   "family": "notification",
+   "len": 0.709,
+   "peak": 0.182,
+   "lowness": 0.0,
+   "source": "pixabay:352705",
+   "url": "https://cdn.pixabay.com/audio/2025/06/02/audio_f91dce208a.mp3"
+  },
+  {
+   "file": "notification/notification-352755.mp3",
+   "family": "notification",
+   "len": 1.005,
+   "peak": 0.084,
+   "lowness": 0.0,
+   "source": "pixabay:352755",
+   "url": "https://cdn.pixabay.com/audio/2025/06/02/audio_a1fabf1d84.mp3"
+  },
+  {
+   "file": "notification/notification-372475.mp3",
+   "family": "notification",
+   "len": 1.036,
+   "peak": 0.019,
+   "lowness": 0.0,
+   "source": "pixabay:372475",
+   "url": "https://cdn.pixabay.com/audio/2025/07/09/audio_121db7b43f.mp3"
+  },
+  {
+   "file": "notification/notification-398649.mp3",
+   "family": "notification",
+   "len": 0.487,
+   "peak": 0.049,
+   "lowness": 0.003,
+   "source": "pixabay:398649",
+   "url": "https://cdn.pixabay.com/audio/2025/09/02/audio_4e70a465f7.mp3"
+  },
+  {
+   "file": "notification/notification-494246.mp3",
+   "family": "notification",
+   "len": 1.623,
+   "peak": 0.152,
+   "lowness": 0.0,
+   "source": "pixabay:494246",
+   "url": "https://cdn.pixabay.com/audio/2026/03/02/audio_0ff77f8b5d.mp3"
+  },
+  {
+   "file": "paper/paper-172688.mp3",
+   "family": "paper",
+   "len": 1.297,
+   "peak": 0.522,
+   "lowness": 0.558,
+   "source": "pixabay:172688",
+   "url": "https://cdn.pixabay.com/audio/2023/10/22/audio_5412aae58e.mp3"
+  },
+  {
+   "file": "paper/paper-172689.mp3",
+   "family": "paper",
+   "len": 0.946,
+   "peak": 0.583,
+   "lowness": 0.195,
+   "source": "pixabay:172689",
+   "url": "https://cdn.pixabay.com/audio/2023/10/22/audio_5e9c63292e.mp3"
+  },
+  {
+   "file": "paper/paper-186598.mp3",
+   "family": "paper",
+   "len": 0.344,
+   "peak": 0.183,
+   "lowness": 0.0,
+   "source": "pixabay:186598",
+   "url": "https://cdn.pixabay.com/audio/2024/01/17/audio_cc1fc3ab48.mp3"
+  },
+  {
+   "file": "paper/paper-478835.mp3",
+   "family": "paper",
+   "len": 0.585,
+   "peak": 0.202,
+   "lowness": 0.003,
+   "source": "pixabay:478835",
+   "url": "https://cdn.pixabay.com/audio/2026/02/03/audio_5d6c980794.mp3"
+  },
+  {
+   "file": "paper/paper-89980.mp3",
+   "family": "paper",
+   "len": 1.399,
+   "peak": 0.597,
+   "lowness": 0.847,
+   "source": "pixabay:89980",
+   "url": "https://cdn.pixabay.com/audio/2022/03/15/audio_160c87d772.mp3"
+  },
+  {
+   "file": "pop/pop-328170.mp3",
+   "family": "pop",
+   "len": 0.057,
+   "peak": 0.015,
+   "lowness": 0.003,
+   "source": "pixabay:328170",
+   "url": "https://cdn.pixabay.com/audio/2025/04/16/audio_e64f22fd21.mp3"
+  },
+  {
+   "file": "pop/pop-351337.mp3",
+   "family": "pop",
+   "len": 0.531,
+   "peak": 0.02,
+   "lowness": 0.003,
+   "source": "pixabay:351337",
+   "url": "https://cdn.pixabay.com/audio/2025/05/29/audio_145c0e7b22.mp3"
+  },
+  {
+   "file": "pop/pop-402323.mp3",
+   "family": "pop",
+   "len": 0.355,
+   "peak": 0.105,
+   "lowness": 0.008,
+   "source": "pixabay:402323",
+   "url": "https://cdn.pixabay.com/audio/2025/09/09/audio_10ba79d05f.mp3"
+  },
+  {
+   "file": "pop/pop-402324.mp3",
+   "family": "pop",
+   "len": 0.153,
+   "peak": 0.02,
+   "lowness": 0.007,
+   "source": "pixabay:402324",
+   "url": "https://cdn.pixabay.com/audio/2025/09/09/audio_3023b9bde2.mp3"
+  },
+  {
+   "file": "pop/pop-423717.mp3",
+   "family": "pop",
+   "len": 0.145,
+   "peak": 0.016,
+   "lowness": 0.001,
+   "source": "pixabay:423717",
+   "url": "https://cdn.pixabay.com/audio/2025/10/21/audio_3880ed67e2.mp3"
+  },
+  {
+   "file": "record_scratch/record_scratch-100415.mp3",
+   "family": "record_scratch",
+   "len": 0.916,
+   "peak": 0.124,
+   "lowness": 0.949,
+   "source": "pixabay:100415",
+   "url": "https://cdn.pixabay.com/audio/2022/03/24/audio_e33af3c338.mp3"
+  },
+  {
+   "file": "record_scratch/record_scratch-108233.mp3",
+   "family": "record_scratch",
+   "len": 1.323,
+   "peak": 0.636,
+   "lowness": 0.273,
+   "source": "pixabay:108233",
+   "url": "https://cdn.pixabay.com/audio/2022/03/26/audio_7d318dd030.mp3"
+  },
+  {
+   "file": "record_scratch/record_scratch-390302.mp3",
+   "family": "record_scratch",
+   "len": 1.4,
+   "peak": 1.294,
+   "lowness": 0.056,
+   "source": "pixabay:390302",
+   "url": "https://cdn.pixabay.com/audio/2025/08/15/audio_28edaf16ef.mp3"
+  },
+  {
+   "file": "record_scratch/record_scratch-87179.mp3",
+   "family": "record_scratch",
+   "len": 1.823,
+   "peak": 0.161,
+   "lowness": 0.097,
+   "source": "pixabay:87179",
+   "url": "https://cdn.pixabay.com/audio/2022/03/15/audio_3d753e7e81.mp3"
+  },
+  {
+   "file": "record_scratch/record_scratch-87371.mp3",
+   "family": "record_scratch",
+   "len": 0.723,
+   "peak": 0.274,
+   "lowness": 0.207,
+   "source": "pixabay:87371",
+   "url": "https://cdn.pixabay.com/audio/2022/03/15/audio_c3617df420.mp3"
+  },
+  {
+   "file": "reverse_swell/reverse_swell-100577.mp3",
+   "family": "reverse_swell",
+   "len": 1.52,
+   "peak": 0.868,
+   "lowness": 0.0,
+   "source": "pixabay:100577",
+   "url": "https://cdn.pixabay.com/audio/2022/03/24/audio_af201998a8.mp3"
+  },
+  {
+   "file": "reverse_swell/reverse_swell-239951.mp3",
+   "family": "reverse_swell",
+   "len": 2.251,
+   "peak": 1.404,
+   "lowness": 0.0,
+   "source": "pixabay:239951",
+   "url": "https://cdn.pixabay.com/audio/2024/09/12/audio_aa218b5f26.mp3"
+  },
+  {
+   "file": "reverse_swell/reverse_swell-359400.mp3",
+   "family": "reverse_swell",
+   "len": 4.129,
+   "peak": 4.053,
+   "lowness": 0.0,
+   "source": "pixabay:359400",
+   "url": "https://cdn.pixabay.com/audio/2025/06/12/audio_14b6d7e012.mp3"
+  },
+  {
+   "file": "reverse_swell/reverse_swell-451412.mp3",
+   "family": "reverse_swell",
+   "len": 3.865,
+   "peak": 3.725,
+   "lowness": 0.001,
+   "source": "pixabay:451412",
+   "url": "https://cdn.pixabay.com/audio/2025/12/22/audio_448ef6eb38.mp3"
+  },
+  {
+   "file": "reverse_swell/reverse_swell-92231.mp3",
+   "family": "reverse_swell",
+   "len": 3.074,
+   "peak": 2.938,
+   "lowness": 0.146,
+   "source": "pixabay:92231",
+   "url": "https://cdn.pixabay.com/audio/2022/03/15/audio_70c8439028.mp3"
+  },
+  {
+   "file": "riser/riser-130954.mp3",
+   "family": "riser",
+   "len": 2.304,
+   "peak": 2.157,
+   "lowness": 0.624,
+   "source": "pixabay:130954",
+   "url": "https://cdn.pixabay.com/audio/2022/12/24/audio_05ee34bad6.mp3"
+  },
+  {
+   "file": "riser/riser-130957.mp3",
+   "family": "riser",
+   "len": 4.015,
+   "peak": 1.987,
+   "lowness": 0.883,
+   "source": "pixabay:130957",
+   "url": "https://cdn.pixabay.com/audio/2022/12/24/audio_74f3679d6a.mp3"
+  },
+  {
+   "file": "riser/riser-390309.mp3",
+   "family": "riser",
+   "len": 6.045,
+   "peak": 1.651,
+   "lowness": 0.693,
+   "source": "pixabay:390309",
+   "url": "https://cdn.pixabay.com/audio/2025/08/15/audio_ef53277d11.mp3"
+  },
+  {
+   "file": "riser/riser-414575.mp3",
+   "family": "riser",
+   "len": 3.587,
+   "peak": 2.579,
+   "lowness": 0.895,
+   "source": "pixabay:414575",
+   "url": "https://cdn.pixabay.com/audio/2025/10/10/audio_cda4228686.mp3"
+  },
+  {
+   "file": "stamp/stamp-102627.mp3",
+   "family": "stamp",
+   "len": 0.519,
+   "peak": 0.021,
+   "lowness": 0.099,
+   "source": "pixabay:102627",
+   "url": "https://cdn.pixabay.com/audio/2022/03/24/audio_b2d18a43b8.mp3"
+  },
+  {
+   "file": "stamp/stamp-44189.mp3",
+   "family": "stamp",
+   "len": 1.107,
+   "peak": 0.078,
+   "lowness": 0.665,
+   "source": "pixabay:44189",
+   "url": "https://cdn.pixabay.com/audio/2022/03/10/audio_c082c74781.mp3"
+  },
+  {
+   "file": "stamp/stamp-47307.mp3",
+   "family": "stamp",
+   "len": 1.761,
+   "peak": 1.273,
+   "lowness": 0.12,
+   "source": "pixabay:47307",
+   "url": "https://cdn.pixabay.com/audio/2022/03/10/audio_a1bce9a142.mp3"
+  },
+  {
+   "file": "stamp/stamp-81635.mp3",
+   "family": "stamp",
+   "len": 0.55,
+   "peak": 0.075,
+   "lowness": 0.173,
+   "source": "pixabay:81635",
+   "url": "https://cdn.pixabay.com/audio/2022/03/15/audio_582d76dd0c.mp3"
+  },
+  {
+   "file": "stamp/stamp-93279.mp3",
+   "family": "stamp",
+   "len": 1.4,
+   "peak": 0.038,
+   "lowness": 0.008,
+   "source": "pixabay:93279",
+   "url": "https://cdn.pixabay.com/audio/2022/03/15/audio_cb29664c17.mp3"
+  },
+  {
+   "file": "sub_drop/sub_drop-14706.mp3",
+   "family": "sub_drop",
+   "len": 2.807,
+   "peak": 1.016,
+   "lowness": 0.985,
+   "source": "pixabay:14706",
+   "url": "https://cdn.pixabay.com/audio/2022/01/18/audio_a2c00acbf8.mp3"
+  },
+  {
+   "file": "sub_drop/sub_drop-240472.mp3",
+   "family": "sub_drop",
+   "len": 1.279,
+   "peak": 0.216,
+   "lowness": 0.993,
+   "source": "pixabay:240472",
+   "url": "https://cdn.pixabay.com/audio/2024/09/13/audio_7d578bc9ca.mp3"
+  },
+  {
+   "file": "sub_drop/sub_drop-302682.mp3",
+   "family": "sub_drop",
+   "len": 2.822,
+   "peak": 0.565,
+   "lowness": 0.999,
+   "source": "pixabay:302682",
+   "url": "https://cdn.pixabay.com/audio/2025/02/18/audio_c17d97124d.mp3"
+  },
+  {
+   "file": "sub_drop/sub_drop-463664.mp3",
+   "family": "sub_drop",
+   "len": 2.579,
+   "peak": 2.052,
+   "lowness": 1.0,
+   "source": "pixabay:463664",
+   "url": "https://cdn.pixabay.com/audio/2026/01/09/audio_42a69cd2f9.mp3"
+  },
+  {
+   "file": "sub_drop/sub_drop-6879.mp3",
+   "family": "sub_drop",
+   "len": 2.614,
+   "peak": 0.103,
+   "lowness": 0.993,
+   "source": "pixabay:6879",
+   "url": "https://cdn.pixabay.com/audio/2021/08/09/audio_56d8f0400b.mp3"
+  },
+  {
+   "file": "swipe_ui/swipe_ui-236674.mp3",
+   "family": "swipe_ui",
+   "len": 0.059,
+   "peak": 0.036,
+   "lowness": 0.0,
+   "source": "pixabay:236674",
+   "url": "https://cdn.pixabay.com/audio/2024/08/30/audio_23308074ab.mp3",
+   "use": false
+  },
+  {
+   "file": "swipe_ui/swipe_ui-358179.mp3",
+   "family": "swipe_ui",
+   "len": 0.362,
+   "peak": 0.104,
+   "lowness": 0.934,
+   "source": "pixabay:358179",
+   "url": "https://cdn.pixabay.com/audio/2025/06/11/audio_f641217fd8.mp3"
+  },
+  {
+   "file": "swipe_ui/swipe_ui-522217.mp3",
+   "family": "swipe_ui",
+   "len": 0.924,
+   "peak": 0.152,
+   "lowness": 0.0,
+   "source": "pixabay:522217",
+   "url": "https://cdn.pixabay.com/audio/2026/05/07/audio_1c223e26ed.mp3"
+  },
+  {
+   "file": "swipe_ui/swipe_ui-522221.mp3",
+   "family": "swipe_ui",
+   "len": 0.355,
+   "peak": 0.079,
+   "lowness": 0.0,
+   "source": "pixabay:522221",
+   "url": "https://cdn.pixabay.com/audio/2026/05/07/audio_8855762a6a.mp3"
+  },
+  {
+   "file": "swipe_ui/swipe_ui-523625.mp3",
+   "family": "swipe_ui",
+   "len": 0.712,
+   "peak": 0.053,
+   "lowness": 0.0,
+   "source": "pixabay:523625",
+   "url": "https://cdn.pixabay.com/audio/2026/04/23/audio_1db4b8ae52.mp3"
+  },
+  {
+   "file": "swoosh_soft/swoosh_soft-149890.mp3",
+   "family": "swoosh_soft",
+   "len": 0.266,
+   "peak": 0.062,
+   "lowness": 0.0,
+   "source": "pixabay:149890",
+   "url": "https://cdn.pixabay.com/audio/2023/05/15/audio_0a21fc7692.mp3"
+  },
+  {
+   "file": "swoosh_soft/swoosh_soft-351043.mp3",
+   "family": "swoosh_soft",
+   "len": 0.912,
+   "peak": 0.419,
+   "lowness": 0.977,
+   "source": "pixabay:351043",
+   "url": "https://cdn.pixabay.com/audio/2025/05/28/audio_06c890ad4c.mp3"
+  },
+  {
+   "file": "swoosh_soft/swoosh_soft-383768.mp3",
+   "family": "swoosh_soft",
+   "len": 0.757,
+   "peak": 0.218,
+   "lowness": 0.133,
+   "source": "pixabay:383768",
+   "url": "https://cdn.pixabay.com/audio/2025/08/02/audio_8b2071fb75.mp3"
+  },
+  {
+   "file": "swoosh_soft/swoosh_soft-383769.mp3",
+   "family": "swoosh_soft",
+   "len": 0.727,
+   "peak": 0.347,
+   "lowness": 0.817,
+   "source": "pixabay:383769",
+   "url": "https://cdn.pixabay.com/audio/2025/08/02/audio_6f4893deae.mp3"
+  },
+  {
+   "file": "swoosh_soft/swoosh_soft-390289.mp3",
+   "family": "swoosh_soft",
+   "len": 0.439,
+   "peak": 0.304,
+   "lowness": 0.966,
+   "source": "pixabay:390289",
+   "url": "https://cdn.pixabay.com/audio/2025/08/15/audio_334183ece2.mp3"
+  },
+  {
+   "file": "tension_hit/tension_hit-131801.mp3",
+   "family": "tension_hit",
+   "len": 4.0,
+   "peak": 1.284,
+   "lowness": 0.0,
+   "source": "pixabay:131801",
+   "url": "https://cdn.pixabay.com/audio/2023/01/01/audio_415381e3af.mp3"
+  },
+  {
+   "file": "tension_hit/tension_hit-443980.mp3",
+   "family": "tension_hit",
+   "len": 2.014,
+   "peak": 0.117,
+   "lowness": 0.892,
+   "source": "pixabay:443980",
+   "url": "https://cdn.pixabay.com/audio/2025/11/28/audio_1d878bbfe5.mp3"
+  },
+  {
+   "file": "tension_hit/tension_hit-454675.mp3",
+   "family": "tension_hit",
+   "len": 1.708,
+   "peak": 0.296,
+   "lowness": 0.539,
+   "source": "pixabay:454675",
+   "url": "https://cdn.pixabay.com/audio/2025/12/20/audio_17c6893a1d.mp3"
+  },
+  {
+   "file": "tension_hit/tension_hit-454854.mp3",
+   "family": "tension_hit",
+   "len": 2.25,
+   "peak": 0.239,
+   "lowness": 0.903,
+   "source": "pixabay:454854",
+   "url": "https://cdn.pixabay.com/audio/2025/12/21/audio_fa23ab09ac.mp3"
+  },
+  {
+   "file": "tension_hit/tension_hit-567238.mp3",
+   "family": "tension_hit",
+   "len": 3.528,
+   "peak": 0.373,
+   "lowness": 0.827,
+   "source": "pixabay:567238",
+   "url": "https://cdn.pixabay.com/audio/2026/07/14/audio_b7b3f19573.mp3"
+  },
+  {
+   "file": "tick/tick-323078.mp3",
+   "family": "tick",
+   "len": 4.0,
+   "peak": 3.054,
+   "lowness": 0.0,
+   "source": "pixabay:323078",
+   "url": "https://cdn.pixabay.com/audio/2025/04/05/audio_708c18bfbd.mp3"
+  },
+  {
+   "file": "tick/tick-357979.mp3",
+   "family": "tick",
+   "len": 4.0,
+   "peak": 3.051,
+   "lowness": 0.0,
+   "source": "pixabay:357979",
+   "url": "https://cdn.pixabay.com/audio/2025/06/10/audio_63b6707ae6.mp3"
+  },
+  {
+   "file": "tick/tick-376897.mp3",
+   "family": "tick",
+   "len": 4.0,
+   "peak": 2.081,
+   "lowness": 0.0,
+   "source": "pixabay:376897",
+   "url": "https://cdn.pixabay.com/audio/2025/07/18/audio_b13a736038.mp3"
+  },
+  {
+   "file": "tick/tick-405471.mp3",
+   "family": "tick",
+   "len": 4.0,
+   "peak": 0.047,
+   "lowness": 0.001,
+   "source": "pixabay:405471",
+   "url": "https://cdn.pixabay.com/audio/2025/09/16/audio_1a80196897.mp3"
+  },
+  {
+   "file": "tick/tick-467486.mp3",
+   "family": "tick",
+   "len": 4.0,
+   "peak": 3.751,
+   "lowness": 0.0,
+   "source": "pixabay:467486",
+   "url": "https://cdn.pixabay.com/audio/2026/01/16/audio_71592b7f17.mp3"
+  },
+  {
+   "file": "typing/typing-381781.mp3",
+   "family": "typing",
+   "len": 4.0,
+   "peak": 2.648,
+   "lowness": 0.719,
+   "source": "pixabay:381781",
+   "url": "https://cdn.pixabay.com/audio/2025/07/28/audio_fd9e5d2871.mp3"
+  },
+  {
+   "file": "typing/typing-393912.mp3",
+   "family": "typing",
+   "len": 2.751,
+   "peak": 0.771,
+   "lowness": 0.365,
+   "source": "pixabay:393912",
+   "url": "https://cdn.pixabay.com/audio/2025/08/23/audio_da69f0971f.mp3"
+  },
+  {
+   "file": "typing/typing-435489.mp3",
+   "family": "typing",
+   "len": 4.0,
+   "peak": 3.191,
+   "lowness": 0.035,
+   "source": "pixabay:435489",
+   "url": "https://cdn.pixabay.com/audio/2025/11/12/audio_560447ce2b.mp3"
+  },
+  {
+   "file": "whoosh/whoosh-161021.mp3",
+   "family": "whoosh",
+   "len": 2.005,
+   "peak": 0.425,
+   "lowness": 0.895,
+   "source": "pixabay:161021",
+   "url": "https://cdn.pixabay.com/audio/2023/08/06/audio_766a043a34.mp3"
+  },
+  {
+   "file": "whoosh/whoosh-376875.mp3",
+   "family": "whoosh",
+   "len": 1.87,
+   "peak": 0.819,
+   "lowness": 0.788,
+   "source": "pixabay:376875",
+   "url": "https://cdn.pixabay.com/audio/2025/07/18/audio_f5a010a2d7.mp3"
+  },
+  {
+   "file": "whoosh/whoosh-376889.mp3",
+   "family": "whoosh",
+   "len": 2.5,
+   "peak": 0.556,
+   "lowness": 0.58,
+   "source": "pixabay:376889",
+   "url": "https://cdn.pixabay.com/audio/2025/07/18/audio_1b80f67556.mp3"
+  },
+  {
+   "file": "whoosh/whoosh-382717.mp3",
+   "family": "whoosh",
+   "len": 0.49,
+   "peak": 0.077,
+   "lowness": 0.0,
+   "source": "pixabay:382717",
+   "url": "https://cdn.pixabay.com/audio/2025/07/30/audio_9b5f822de1.mp3"
+  },
+  {
+   "file": "whoosh/whoosh-382724.mp3",
+   "family": "whoosh",
+   "len": 0.339,
+   "peak": 0.11,
+   "lowness": 0.001,
+   "source": "pixabay:382724",
+   "url": "https://cdn.pixabay.com/audio/2025/07/30/audio_b3087a581e.mp3"
+  }
+ ],
+ "_skipped": "use=false: two bursts or a long lead-in, checked on the spectrogram sheet (tools/sfx_kit.py)"
+}

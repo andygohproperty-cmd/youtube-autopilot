@@ -1,5 +1,6 @@
 """Free stock footage from Pexels (primary) and Pixabay (backup)."""
 import os
+import re
 import time
 from pathlib import Path
 
@@ -29,7 +30,9 @@ def _pexels(query: str, portrait: bool) -> list[dict]:
         if not hd:
             continue
         best = min(hd, key=lambda f: f["width"] * f["height"])
-        out.append({"id": f"pexels-{v['id']}", "url": best["link"], "duration": v.get("duration", 0)})
+        slug = (v.get("url") or "").rstrip("/").rsplit("/", 1)[-1]          # e.g. "people-walking-on-street-855564"
+        words = " ".join([slug.replace("-", " ")] + [t if isinstance(t, str) else t.get("title", "") for t in v.get("tags") or []])
+        out.append({"id": f"pexels-{v['id']}", "url": best["link"], "duration": v.get("duration", 0), "words": words})
     return out
 
 
@@ -57,20 +60,65 @@ def _pixabay(query: str, portrait: bool) -> list[dict]:
         best = min(ok, key=lambda f: f.get("size") or f["width"] * f["height"])
         if (best.get("size") or 0) > 150_000_000:
             continue
-        out.append({"id": f"pixabay-{v['id']}", "url": best["url"], "duration": v.get("duration", 0)})
+        out.append({"id": f"pixabay-{v['id']}", "url": best["url"], "duration": v.get("duration", 0),
+                    "words": v.get("tags", "")})
     return out
 
 
-def find_clips(query: str, portrait: bool, used: set[str], n: int) -> list[dict]:
-    """Up to n unused clips for a query, falling back to a broader query."""
-    picks = []
+_STOP = {"a", "an", "the", "of", "on", "in", "at", "and", "with", "to", "for", "close", "up", "closeup", "shot",
+         "view", "video", "footage", "stock", "busy", "old", "new", "big", "small"}
+
+
+def _stem(w: str) -> str:
+    w = w.lower()
+    for end in ("ing", "es", "s"):
+        if len(w) > 4 and w.endswith(end):
+            return w[: -len(end)]
+    return w
+
+
+def relevance(query: str, words: str) -> float:
+    """Share of the query's content words found in a clip's title/tags (0..1). Stock search ranks by its own
+    idea of relevance; "restaurant kitchen busy" once returned a crowd walking (andy, 2026-12-19)."""
+    want = {_stem(w) for w in re.findall(r"[a-z]+", query.lower()) if w not in _STOP}
+    have = {_stem(w) for w in re.findall(r"[a-z]+", (words or "").lower())}
+    return len(want & have) / len(want) if want else 1.0
+
+
+def find_clips(query: str, portrait: bool, used: set[str], n: int, strict: bool = False) -> list[dict]:
+    """Up to n unused clips for a query whose title/tags match it: first clips matching at least half the
+    query's words (full query, then its first two words), then any partial match, and only then whatever
+    the search ranked first (so a shot is never left without footage)."""
+    seen, pool = set(), []
     for q in dict.fromkeys((query, " ".join(query.split()[:2]))):   # single words match too loosely
         for clip in _pexels(q, portrait) + _pixabay(q, portrait):
-            if clip["id"] not in used and clip["duration"] >= 3:
-                picks.append(clip)
-                used.add(clip["id"])
-                if len(picks) == n:
-                    return picks
+            if clip["id"] not in used and clip["id"] not in seen and clip["duration"] >= 3:
+                seen.add(clip["id"])
+                pool.append(clip)
+        if sum(relevance(query, c.get("words", "")) >= 0.5 for c in pool) >= n:
+            break                                                    # enough good matches: save API calls
+    # head noun: last word before any "on/in/with..." ("fast food WORKER", "BURGER on tray"); a pizza
+    # tagged "fast food" or a teapot on a tray isn't it
+    lead = re.split(r"\b(?:on|in|at|with|of|for|under|over|from|by)\b", query.lower())[0]
+    content = [_stem(w) for w in re.findall(r"[a-z]+", lead) if w not in _STOP]
+    head = content[-1] if content else ""
+
+    def has_head(clip: dict) -> bool:
+        return not head or head in {_stem(w) for w in re.findall(r"[a-z]+", clip.get("words", "").lower())}
+
+    picks = []
+    # every word first ("fast food worker" -> a bee tagged "food, worker" only scores 2/3)
+    tiers = ((1.0, True), (0.5, True), (0.5, False), (0.01, False), (-1.0, False))
+    for floor, need_head in (tiers[:1] if strict else tiers):     # strict: only real matches
+        for clip in pool:
+            if len(picks) == n:
+                break
+            if clip["id"] in used or relevance(query, clip.get("words", "")) < floor or (need_head and not has_head(clip)):
+                continue
+            if floor < 0:
+                print(f"clip for {query!r}: no title match, using search's first pick {clip['id']}")
+            picks.append(clip)
+            used.add(clip["id"])
     return picks
 
 
@@ -128,7 +176,15 @@ def commons_image(query: str, dest: Path, used: set[str], min_width: int = 1600)
     if pages is None:
         return None
     if not pages:
-        print(f"commons search {query!r}: no results")
+        print(f"commons search {query!r}: no results; response: {r.text[:300]!r}")
+        if not query.startswith("File:") and params.get("gsrsearch", "").endswith(" filetype:bitmap"):
+            try:   # retry the plain search (no CirrusSearch keyword)
+                params["gsrsearch"] = query
+                r = requests.get(COMMONS_API, params=params, headers=UA, timeout=30)
+                pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+                print(f"commons plain search {query!r}: {len(pages)} results")
+            except (requests.RequestException, ValueError) as e:
+                print(f"commons plain search {query!r} failed: {str(e)[:160]}")
     for p in pages:
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
