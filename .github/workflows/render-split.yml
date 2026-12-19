@@ -44,6 +44,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: read      # patch renders download the last render's artifacts
 
 env:
   PARTS: 16
