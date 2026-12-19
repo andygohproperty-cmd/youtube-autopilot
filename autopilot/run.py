@@ -460,6 +460,7 @@ def main() -> None:
     ck.add_argument("--work", required=True)
     ck.add_argument("--index", type=int, required=True)
     ck.add_argument("--of", type=int, required=True)
+    ck.add_argument("--prev", default="", help="last render's parts (+ .key files): unchanged parts are reused")
     ur = sub.add_parser("upload-rendered")
     ur.add_argument("workdir")
     ap = sub.add_parser("approve")
@@ -486,7 +487,7 @@ def main() -> None:
         print(f"voiced {n} sentences (part {a.index + 1} of {a.of})")
     elif a.cmd == "chunk":
         from .remotion import render_chunk
-        print(f"drew {render_chunk(Path(a.work), a.index, a.of)}")
+        print(f"drew {render_chunk(Path(a.work), a.index, a.of, Path(a.prev) if a.prev else None)}")
     elif a.cmd == "upload-rendered":
         publish(Path(a.workdir))
     elif a.cmd == "narrate":

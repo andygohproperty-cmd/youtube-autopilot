@@ -18,6 +18,14 @@ on:
         description: "review (andy watches first), upload, or test (render only, no queue moves)"
         type: string
         default: review
+      patch_from:
+        description: "Patch: run id of the last render of this same video. Its voice, pictures and unchanged parts are reused; only changed parts are drawn again"
+        type: string
+        default: ""
+      refetch:
+        description: "Patch: comma-separated searches to fetch fresh footage/photos for (e.g. a bad clip's search)"
+        type: string
+        default: ""
   workflow_dispatch:
     inputs:
       plan:
@@ -26,6 +34,12 @@ on:
       mode:
         description: "review, upload or test"
         default: test
+      patch_from:
+        description: "Patch: run id of the last render of this video (reuse its voice, pictures, unchanged parts)"
+        default: ""
+      refetch:
+        description: "Patch: comma-separated searches to fetch again (bad clips)"
+        default: ""
 
 permissions:
   contents: write
@@ -80,6 +94,16 @@ jobs:
           base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
           [ -f models/kokoro-v1.0.int8.onnx ] || curl -sSL -o models/kokoro-v1.0.int8.onnx $base/kokoro-v1.0.int8.onnx
           [ -f models/voices-v1.0.bin ] || curl -sSL -o models/voices-v1.0.bin $base/voices-v1.0.bin
+      - name: Sentences already spoken in the last render (patch)
+        if: inputs.patch_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ needs.meta.outputs.name }}-sent-*
+          path: sent
+          merge-multiple: true
+          run-id: ${{ inputs.patch_from }}
+          github-token: ${{ github.token }}
       - name: Speak my share of the sentences
         env:
           SENTENCE_CACHE: sent
@@ -88,7 +112,7 @@ jobs:
         with:
           name: ${{ needs.meta.outputs.name }}-sent-${{ matrix.index }}
           path: sent/
-          retention-days: 2
+          retention-days: 14   # patch renders reuse these
           if-no-files-found: ignore
 
   prepare:
@@ -125,9 +149,20 @@ jobs:
           pattern: ${{ needs.meta.outputs.name }}-sent-*
           path: sent
           merge-multiple: true
+      - name: Pictures and footage from the last render (patch)
+        if: inputs.patch_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.meta.outputs.name }}-work
+          path: prev
+          run-id: ${{ inputs.patch_from }}
+          github-token: ${{ github.token }}
       - name: Narration, pictures and props (no drawing)
         id: prep
         env:
+          PATCH_ASSETS: ${{ inputs.patch_from != '' && 'prev/remotion/public/run' || '' }}
+          PATCH_REFETCH: ${{ inputs.refetch }}
           SENTENCE_CACHE: sent
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -140,7 +175,7 @@ jobs:
           path: |
             out/
             remotion/public/run/
-          retention-days: 2
+          retention-days: 14
 
   draw:
     needs: [meta, prepare]
@@ -161,21 +196,47 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: remotion/package-lock.json
-      - name: Install
+      - name: Install (Python)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -r requirements.txt
-          cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
       - uses: actions/download-artifact@v4
         with:
           name: ${{ needs.meta.outputs.name }}-work
-      - name: Draw my stretch
-        run: python -m autopilot.run chunk --work "${{ needs.prepare.outputs.work }}" --index ${{ matrix.index }} --of $PARTS
+      - name: My part from the last render (patch)
+        if: inputs.patch_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.meta.outputs.name }}-part-${{ matrix.index }}
+          path: prev_parts
+          run-id: ${{ inputs.patch_from }}
+          github-token: ${{ github.token }}
+      - name: Unchanged since the last render?
+        id: same
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from autopilot.remotion import chunk_digest
+          i, work = ${{ matrix.index }}, Path("${{ needs.prepare.outputs.work }}")
+          key = Path(f"prev_parts/{i:03d}.key")
+          same = key.exists() and Path(f"prev_parts/{i:03d}.mp4").exists() and key.read_text().strip() == chunk_digest(work, i, int(os.environ["PARTS"]))
+          print("reusing the last render's part" if same else "drawing")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"same={'true' if same else 'false'}\n")
+          PY
+      - name: Install (Remotion)
+        if: steps.same.outputs.same != 'true'
+        run: cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Draw my stretch (or copy it when unchanged)
+        run: python -m autopilot.run chunk --work "${{ needs.prepare.outputs.work }}" --index ${{ matrix.index }} --of $PARTS --prev prev_parts
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ needs.meta.outputs.name }}-part-${{ matrix.index }}
-          path: ${{ needs.prepare.outputs.work }}/chunks/*.mp4
-          retention-days: 2
+          path: |
+            ${{ needs.prepare.outputs.work }}/chunks/*.mp4
+            ${{ needs.prepare.outputs.work }}/chunks/*.key
+          retention-days: 14   # patch renders reuse unchanged parts
           if-no-files-found: ignore
 
   finish:

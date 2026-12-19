@@ -135,15 +135,61 @@ class Assets:
         self.credits: list[str] = []
         self.photos: dict[str, dict] = {}
         self.n = 0
+        # Patch renders (andy, 2026-12-19: "only render the parts that are bad"): reuse the pictures and
+        # footage the previous render of this video fetched, so only changed shots search and download.
+        self.manifest: dict = {"photo": {}, "clip": {}}
+        self.asked: dict[str, int] = {}
+        prev = os.environ.get("PATCH_ASSETS")
+        self.prev_dir = Path(prev) if prev else None
+        self.prev: dict = {"photo": {}, "clip": {}}
+        if self.prev_dir and (self.prev_dir / "assets.json").exists():
+            self.prev = json.loads((self.prev_dir / "assets.json").read_text())
+            self.clips_used |= {c["id"] for c in self.prev["clip"].values() if c.get("id")}
+            self.photos_used |= {e["used"] for e in self.prev["photo"].values() if e.get("used")}
+            print(f"patch: {len(self.prev['photo'])} photos and {len(self.prev['clip'])} clips from the last render")
+
+    def _reuse(self, rel: str, stem: str) -> str:
+        """Copy a previous render's file into this run under a fresh name; '' if it's gone."""
+        src = self.prev_dir / Path(rel).name if self.prev_dir else None
+        if not src or not src.exists():
+            return ""
+        self.n += 1
+        dest = self.dir / f"{stem}_{self.n}{src.suffix}"
+        shutil.copy2(src, dest)
+        return f"run/{dest.name}"
+
+    @staticmethod
+    def _redo(key: str) -> bool:
+        """PATCH_REFETCH="worker bee search, teapot": searches containing any of these are fetched again
+        (the old pick stays excluded, so the bad clip can't come back)."""
+        bad = [x.strip().lower() for x in os.environ.get("PATCH_REFETCH", "").split(",") if x.strip()]
+        return any(b in key.lower() for b in bad)
+
+    def save(self) -> None:
+        (self.dir / "assets.json").write_text(json.dumps(self.manifest, indent=1))
 
     def photo(self, query: str) -> dict:
         if query in self.photos:              # the same photo can return later in the video
             return self.photos[query]
+        old = self.prev["photo"].get(query)
+        if old is not None and not self._redo(query):
+            if not old:                       # it had no photo last time either
+                self.photos[query] = {}
+                return {}
+            rel = self._reuse(old["photo"], "img")
+            if rel:
+                self.credits.append(old["full_credit"])
+                self.photos[query] = dict(old["entry"], photo=rel)
+                self.manifest["photo"][query] = dict(old, photo=rel)
+                return self.photos[query]
         self.n += 1
+        before = set(self.photos_used)
         got = commons_image(query, self.dir / f"img_{self.n}.jpg", self.photos_used)
+        new_used = sorted(self.photos_used - before)
         if not got:
             print(f"no photo for {query!r}")
             self.photos[query] = {}
+            self.manifest["photo"][query] = {}
             return {}
         path, credit = got
         self.credits.append(credit)
@@ -154,11 +200,22 @@ class Assets:
             w, h = im.size
         self.photos[query] = {"photo": f"run/{path.name}", "pw": w, "ph": h,
                               "credit": "Photo: " + credit.split(" (")[0][:90]}
+        self.manifest["photo"][query] = {"photo": f"run/{path.name}", "entry": self.photos[query],
+                                         "full_credit": credit, "used": new_used[-1] if new_used else ""}
         return self.photos[query]
 
     def clip(self, query: str, seconds: float, alt: list[str] = ()) -> str:
         """Footage for `query`; with `alt` (broader searches), a clip that really matches one of them beats a
         loose match for the first ("fast food worker" once gave a worker bee)."""
+        base = "|".join([query, *alt])
+        self.asked[base] = self.asked.get(base, 0) + 1
+        key = f"{base}#{self.asked[base]}"     # the same search twice in a video = two different clips
+        old = self.prev["clip"].get(key)
+        if old and not self._redo(key) and old.get("seconds", 0) >= seconds - 0.05:
+            rel = self._reuse(old["clip"], "clip")
+            if rel:
+                self.manifest["clip"][key] = dict(old, clip=rel)
+                return rel
         self.n += 1
         found = []
         if alt:
@@ -176,6 +233,8 @@ class Assets:
                         "-vf", f"fps={FPS},scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080",
                         "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", str(dest)],
                        check=True)
+        self.manifest["clip"][key] = {"clip": f"run/{dest.name}", "id": found[0]["id"],
+                                                         "seconds": seconds}
         return f"run/{dest.name}"
 
     def cutout(self, info: dict) -> dict:
@@ -482,6 +541,7 @@ def build_props(channel: Channel, segments: list[Segment], durations: list[float
         "channel": channel.name.upper(), "hookEnd": round(hook_end if hook_end is not None else min(30.0, total), 3),
         "noCaptions": quiet, "scenes": scenes, "words": words, "cuts": cuts, "cta": cta,
     }
+    assets.save()
     return props, cues, assets.credits
 
 
@@ -605,14 +665,62 @@ def chunk_range(workdir: Path, index: int, of: int) -> tuple[int, int]:
     return a, min(total, a + step) - 1
 
 
-def render_chunk(workdir: Path, index: int, of: int) -> Path | None:
-    """Draw part `index` of `of` of the prepared picture (one machine each) to workdir/chunks/."""
+def chunk_digest(workdir: Path, index: int, of: int) -> str:
+    """Fingerprint of everything that decides how part `index` looks: its frames, the scenes, words and
+    overlays near it (asset files by content, not name) and the Remotion code. Same fingerprint = the old
+    drawing of that part can be reused."""
+    import hashlib
+    a, b = chunk_range(workdir, index, of)
+    props = json.loads((workdir / "remotion-props.json").read_text())
+    t0, t1 = a / FPS - 1.0, (b + 1) / FPS + 1.0
+    files: dict[str, str] = {}
+
+    def fh(v):
+        if isinstance(v, dict):
+            return {k: fh(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [fh(x) for x in v]
+        if isinstance(v, str) and v.startswith("run/"):
+            if v not in files:
+                f = RDIR / "public" / v
+                files[v] = hashlib.sha1(f.read_bytes()).hexdigest() if f.exists() else "missing"
+            return files[v]
+        return v
+
+    near = lambda x: x["start"] < t1 and x["end"] > t0
+    span = lambda x: x[0] < t1 and x[1] > t0
+    code = hashlib.sha1()
+    for f in sorted((RDIR / "src").rglob("*")) + [RDIR / "package-lock.json"]:
+        if f.is_file():
+            code.update(f.read_bytes())
+    key = {"frames": [a, b], "code": code.hexdigest(),
+           "props": {k: v for k, v in props.items() if k not in ("scenes", "words", "noCaptions", "cuts", "cta", "duration")},
+           "scenes": fh([s for s in props["scenes"] if near(s)]),
+           "words": [w for w in props.get("words", []) if t0 < w["start"] < t1],
+           "quiet": [q for q in props.get("noCaptions", []) if span(q)],
+           "cuts": [c for c in props.get("cuts", []) if t0 < c < t1],
+           "cta": [c for c in props.get("cta", []) if t0 - 4 < c < t1]}
+    return hashlib.sha1(json.dumps(key, sort_keys=True).encode()).hexdigest()
+
+
+def render_chunk(workdir: Path, index: int, of: int, prev: Path | None = None) -> Path | None:
+    """Draw part `index` of `of` of the prepared picture (one machine each) to workdir/chunks/.
+    With `prev` (that part from the last render of this video, plus its .key), an unchanged part is
+    copied instead of drawn again."""
     a, b = chunk_range(workdir, index, of)
     if a > b:
         return None
     dest = workdir / "chunks" / f"{index:03d}.mp4"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    _draw(workdir / "remotion-props.json", dest, f"{a}-{b}")
+    digest = chunk_digest(workdir, index, of)
+    old = prev / f"{index:03d}.mp4" if prev else None
+    if old and old.exists() and (prev / f"{index:03d}.key").exists() \
+            and (prev / f"{index:03d}.key").read_text().strip() == digest:
+        shutil.copy2(old, dest)
+        print(f"part {index}: unchanged since the last render, reused")
+    else:
+        _draw(workdir / "remotion-props.json", dest, f"{a}-{b}")
+    dest.with_suffix(".key").write_text(digest)
     return dest
 
 

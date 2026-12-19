@@ -97,8 +97,11 @@ def find_clips(query: str, portrait: bool, used: set[str], n: int, strict: bool 
                 pool.append(clip)
         if sum(relevance(query, c.get("words", "")) >= 0.5 for c in pool) >= n:
             break                                                    # enough good matches: save API calls
-    content = [_stem(w) for w in re.findall(r"[a-z]+", query.lower()) if w not in _STOP]
-    head = content[-1] if content else ""       # "fast food WORKER": a pizza tagged "fast food" isn't it
+    # head noun: last word before any "on/in/with..." ("fast food WORKER", "BURGER on tray"); a pizza
+    # tagged "fast food" or a teapot on a tray isn't it
+    lead = re.split(r"\b(?:on|in|at|with|of|for|under|over|from|by)\b", query.lower())[0]
+    content = [_stem(w) for w in re.findall(r"[a-z]+", lead) if w not in _STOP]
+    head = content[-1] if content else ""
 
     def has_head(clip: dict) -> bool:
         return not head or head in {_stem(w) for w in re.findall(r"[a-z]+", clip.get("words", "").lower())}
