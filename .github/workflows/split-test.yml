@@ -12,4 +12,6 @@ jobs:
     with:
       plan: versions/biz_explainers-20261102-v4.json
       mode: review
+      patch_from: "50451588378"
+      refetch: "fast food worker"
     secrets: inherit

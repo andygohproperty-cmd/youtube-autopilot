@@ -107,7 +107,8 @@ def find_clips(query: str, portrait: bool, used: set[str], n: int, strict: bool 
         return not head or head in {_stem(w) for w in re.findall(r"[a-z]+", clip.get("words", "").lower())}
 
     picks = []
-    tiers = ((0.5, True), (0.5, False), (0.01, False), (-1.0, False))
+    # every word first ("fast food worker" -> a bee tagged "food, worker" only scores 2/3)
+    tiers = ((1.0, True), (0.5, True), (0.5, False), (0.01, False), (-1.0, False))
     for floor, need_head in (tiers[:1] if strict else tiers):     # strict: only real matches
         for clip in pool:
             if len(picks) == n:
