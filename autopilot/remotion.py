@@ -156,9 +156,17 @@ class Assets:
                               "credit": "Photo: " + credit.split(" (")[0][:90]}
         return self.photos[query]
 
-    def clip(self, query: str, seconds: float) -> str:
+    def clip(self, query: str, seconds: float, alt: list[str] = ()) -> str:
+        """Footage for `query`; with `alt` (broader searches), a clip that really matches one of them beats a
+        loose match for the first ("fast food worker" once gave a worker bee)."""
         self.n += 1
-        found = find_clips(query, False, self.clips_used, 1)
+        found = []
+        if alt:
+            for q in [query, *alt]:
+                found = find_clips(q, False, self.clips_used, 1, strict=True)
+                if found:
+                    break
+        found = found or find_clips(query, False, self.clips_used, 1)
         src = download(found[0], self.raw / f"src_{self.n}.mp4") if found else None
         if not src:
             print(f"no clip for {query!r}")
@@ -236,7 +244,7 @@ class Assets:
             if not s["bgPhoto"] and not s.get("bgBroll") and not query.startswith("File:"):
                 s["bgBroll"] = query
         if s.get("broll"):
-            s["clip"] = self.clip(s.pop("broll"), seconds)
+            s["clip"] = self.clip(s.pop("broll"), seconds, s.pop("brollAlt", []))
         if s.get("bgBroll"):
             s["bgClip"] = self.clip(s.pop("bgBroll"), seconds)
         if s.get("items") and s.get("type") == "desk":
@@ -510,7 +518,8 @@ def _cap_holds(shots: list[dict], bounds: list[float], seg: Segment, seg_words: 
                     t = a + j * step
                     starts = [w["start"] for w in seg_words if cut[-1] + 1.5 < w["start"] < b - 1.5]
                     cut.append(min(starts, key=lambda s: abs(s - t)) if starts else t)
-                out.append(sh if j % 2 == 0 else {"type": "clip", "broll": queries[(j // 2) % len(queries)]})
+                q = queries[(j // 2) % len(queries)]
+                out.append(sh if j % 2 == 0 else {"type": "clip", "broll": q, "brollAlt": [x for x in queries if x != q]})
             cut.append(b)
             continue
         if kind not in STILL_TYPES or b - a <= cap + 0.5:
@@ -526,7 +535,8 @@ def _cap_holds(shots: list[dict], bounds: list[float], seg: Segment, seg_words: 
             if starts:
                 t = min(starts, key=lambda s: abs(s - t))
             cut.append(t)
-            out.append({"type": "clip", "broll": queries[(j - 1) % len(queries)]})
+            q = queries[(j - 1) % len(queries)]
+            out.append({"type": "clip", "broll": q, "brollAlt": [x for x in queries if x != q]})
         cut.append(b)
     return out, cut
 

@@ -85,7 +85,7 @@ def relevance(query: str, words: str) -> float:
     return len(want & have) / len(want) if want else 1.0
 
 
-def find_clips(query: str, portrait: bool, used: set[str], n: int) -> list[dict]:
+def find_clips(query: str, portrait: bool, used: set[str], n: int, strict: bool = False) -> list[dict]:
     """Up to n unused clips for a query whose title/tags match it: first clips matching at least half the
     query's words (full query, then its first two words), then any partial match, and only then whatever
     the search ranked first (so a shot is never left without footage)."""
@@ -104,7 +104,8 @@ def find_clips(query: str, portrait: bool, used: set[str], n: int) -> list[dict]
         return not head or head in {_stem(w) for w in re.findall(r"[a-z]+", clip.get("words", "").lower())}
 
     picks = []
-    for floor, need_head in ((0.5, True), (0.5, False), (0.01, False), (-1.0, False)):
+    tiers = ((0.5, True), (0.5, False), (0.01, False), (-1.0, False))
+    for floor, need_head in (tiers[:1] if strict else tiers):     # strict: only real matches
         for clip in pool:
             if len(picks) == n:
                 break
