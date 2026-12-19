@@ -1,5 +1,6 @@
 """Free stock footage from Pexels (primary) and Pixabay (backup)."""
 import os
+import re
 import time
 from pathlib import Path
 
@@ -29,7 +30,9 @@ def _pexels(query: str, portrait: bool) -> list[dict]:
         if not hd:
             continue
         best = min(hd, key=lambda f: f["width"] * f["height"])
-        out.append({"id": f"pexels-{v['id']}", "url": best["link"], "duration": v.get("duration", 0)})
+        slug = (v.get("url") or "").rstrip("/").rsplit("/", 1)[-1]          # e.g. "people-walking-on-street-855564"
+        words = " ".join([slug.replace("-", " ")] + [t if isinstance(t, str) else t.get("title", "") for t in v.get("tags") or []])
+        out.append({"id": f"pexels-{v['id']}", "url": best["link"], "duration": v.get("duration", 0), "words": words})
     return out
 
 
@@ -57,20 +60,54 @@ def _pixabay(query: str, portrait: bool) -> list[dict]:
         best = min(ok, key=lambda f: f.get("size") or f["width"] * f["height"])
         if (best.get("size") or 0) > 150_000_000:
             continue
-        out.append({"id": f"pixabay-{v['id']}", "url": best["url"], "duration": v.get("duration", 0)})
+        out.append({"id": f"pixabay-{v['id']}", "url": best["url"], "duration": v.get("duration", 0),
+                    "words": v.get("tags", "")})
     return out
 
 
+_STOP = {"a", "an", "the", "of", "on", "in", "at", "and", "with", "to", "for", "close", "up", "closeup", "shot",
+         "view", "video", "footage", "stock", "busy", "old", "new", "big", "small"}
+
+
+def _stem(w: str) -> str:
+    w = w.lower()
+    for end in ("ing", "es", "s"):
+        if len(w) > 4 and w.endswith(end):
+            return w[: -len(end)]
+    return w
+
+
+def relevance(query: str, words: str) -> float:
+    """Share of the query's content words found in a clip's title/tags (0..1). Stock search ranks by its own
+    idea of relevance; "restaurant kitchen busy" once returned a crowd walking (andy, 2026-12-19)."""
+    want = {_stem(w) for w in re.findall(r"[a-z]+", query.lower()) if w not in _STOP}
+    have = {_stem(w) for w in re.findall(r"[a-z]+", (words or "").lower())}
+    return len(want & have) / len(want) if want else 1.0
+
+
 def find_clips(query: str, portrait: bool, used: set[str], n: int) -> list[dict]:
-    """Up to n unused clips for a query, falling back to a broader query."""
-    picks = []
+    """Up to n unused clips for a query whose title/tags match it: first clips matching at least half the
+    query's words (full query, then its first two words), then any partial match, and only then whatever
+    the search ranked first (so a shot is never left without footage)."""
+    seen, pool = set(), []
     for q in dict.fromkeys((query, " ".join(query.split()[:2]))):   # single words match too loosely
         for clip in _pexels(q, portrait) + _pixabay(q, portrait):
-            if clip["id"] not in used and clip["duration"] >= 3:
-                picks.append(clip)
-                used.add(clip["id"])
-                if len(picks) == n:
-                    return picks
+            if clip["id"] not in used and clip["id"] not in seen and clip["duration"] >= 3:
+                seen.add(clip["id"])
+                pool.append(clip)
+        if sum(relevance(query, c.get("words", "")) >= 0.5 for c in pool) >= n:
+            break                                                    # enough good matches: save API calls
+    picks = []
+    for floor in (0.5, 0.01, -1.0):
+        for clip in pool:
+            if len(picks) == n:
+                break
+            if clip["id"] in used or relevance(query, clip.get("words", "")) < floor:
+                continue
+            if floor < 0:
+                print(f"clip for {query!r}: no title match, using search's first pick {clip['id']}")
+            picks.append(clip)
+            used.add(clip["id"])
     return picks
 
 
